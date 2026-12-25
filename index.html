@@ -1858,7 +1858,3301 @@ function getAllVocab() {
   return Array.from(map.values());
 }
 
+
+// Complete PDF Practice Exercises Supplement (Pages 3–318)
+const PDF_FULL_PRACTICE = {
+  3: [
+    { type: "translate", lo: "ເຈົ້າເປັນນັກຮຽນ. (a student)", ans: "You are a student." },
+    { type: "translate", lo: "ພວກເຂົາໂສດ. (single)", ans: "They are single." },
+    { type: "translate", lo: "ລາວ(ຜຊ)ຢູ່ບ່ອນເຮັດວຽກ. (at work)", ans: "He is at work." },
+  ],
+  4: [
+    { type: "translate", lo: "ຂ້ອຍແມ່ນອາຈານ. (a teacher)", ans: "I am a teacher." },
+    { type: "translate", lo: "ລາວ(ຜຍ)ແມ່ນແມ່ຄ້າ. (a vendor)", ans: "She is a vendor." },
+    { type: "translate", lo: "ຂ້ອຍບໍ່ແມ່ນຊາວນາ. (a farmer)", ans: "I am not a farmer." },
+    { type: "translate", lo: "ເຈົ້າເປັນຊາວນາບໍ? (a farmer)", ans: "Are you a farmer?" },
+    { type: "translate", lo: "ຂ້ອຍເປັນທະຫານ. (a soldier)", ans: "I am a soldier." },
+    { type: "translate", lo: "ລາວ(ຜຊ)ບໍ່ແມ່ນອາຈານ. (a teacher)", ans: "He is not a teacher." },
+  ],
+  6: [
+    { type: "translate", lo: "ປະສົມເລກ: 56", ans: "fifty-six" },
+    { type: "translate", lo: "ປະສົມເລກ: 83", ans: "eighty-three" },
+    { type: "translate", lo: "ປະສົມເລກ: 38", ans: "thirty-eight" },
+    { type: "translate", lo: "ປະສົມເລກ: 94", ans: "ninety-four" },
+    { type: "translate", lo: "ປະສົມເລກ: 45", ans: "forty-five" },
+    { type: "translate", lo: "ປະສົມເລກ: 99", ans: "ninety-nine" },
+    { type: "translate", lo: "ປະສົມເລກ: 69", ans: "sixty-nine" },
+    { type: "translate", lo: "ປະສົມເລກ: 77", ans: "seventy-seven" },
+    { type: "translate", lo: "ປະສົມເລກ: 72", ans: "seventy-two" },
+    { type: "translate", lo: "ປະສົມເລກ: 26", ans: "twenty-six" },
+    { type: "translate", lo: "ປະສົມເລກໃຫຍ່: 235", ans: "two hundred thirty-five" },
+    { type: "translate", lo: "ປະສົມເລກໃຫຍ່: 470", ans: "four hundred seventy" },
+    { type: "translate", lo: "ປະສົມເລກໃຫຍ່: 689", ans: "six hundred eighty-nine" },
+    { type: "translate", lo: "ປະສົມເລກໃຫຍ່: 999", ans: "nine hundred ninety-nine" },
+  ],
+  8: [
+    { type: "translate", lo: "ເດັກນ້ອຍພວກນີ້ເປັນຄົນດີ. (good)", ans: "These children are good." },
+    { type: "translate", lo: "ຂ້ອຍມັກລົດຄັນນີ້, ແຕ່ລົດຄັນນັ້ນແມ່ນງາມເຊັ່ນກັນ. (but / beautiful / too)", ans: "I like this car, but that car is beautiful too." },
+  ],
+  9: [
+    { type: "translate", lo: "ຂ້ອຍບໍ່ມີໝູ່. (a friend)", ans: "I don't have a friend." },
+    { type: "translate", lo: "ລາວ(ຜຍ)ມີລູກ. (children)", ans: "She has children." },
+    { type: "translate", lo: "ຂ້ອຍບໍ່ມີເຂົ້າ ແລະ ນ້ຳ. (rice and water)", ans: "I don't have rice and water." },
+    { type: "translate", lo: "ເຈົ້າມີລົດຈັກ ຫຼື ລົດຖີບ? (motorbike or bicycle)", ans: "Do you have a motorbike or a bicycle?" },
+    { type: "translate", lo: "ແຈັກມີແຟນບໍ? (Jack / a girlfriend)", ans: "Does Jack have a girlfriend?" },
+  ],
+  10: [
+    { type: "mcq", q: "John _____ any cars. (-)", opts: ["doesn't have", "don't have", "isn't"], ans: 0 },
+    { type: "mcq", q: "There _____ a computer here. (+)", opts: ["is", "are", "have"], ans: 0 },
+    { type: "mcq", q: "I _____ five friends. (+)", opts: ["have", "has", "am"], ans: 0 },
+    { type: "mcq", q: "My mother _____ a house. (+)", opts: ["have", "has", "is"], ans: 1 },
+    { type: "mcq", q: "_____ two motorbikes. (+)", opts: ["There is", "There are", "There have"], ans: 1 },
+    { type: "mcq", q: "You _____ a big family. (+)", opts: ["have", "has", "are"], ans: 0 },
+    { type: "mcq", q: "Our school _____ many students. (+)", opts: ["have", "has", "is"], ans: 1 },
+    { type: "mcq", q: "He _____ a TV. (-)", opts: ["don't have", "doesn't have", "aren't"], ans: 1 },
+    { type: "mcq", q: "_____ there any phones here? (?)", opts: ["Is", "Are", "Do"], ans: 1 },
+    { type: "mcq", q: "_____ you have a plane? (?)", opts: ["Do", "Does", "Are"], ans: 0 },
+    { type: "translate", lo: "ບໍ່ມີຄົນຈັກຄົນເລີຍ. (any people)", ans: "There aren't any people." },
+    { type: "translate", lo: "ທີ່ນີ້ມີແປັບຊີ້ບໍ? (any Pepsi / here)", ans: "Is there any Pepsi here?" },
+    { type: "translate", lo: "ມີນັກຮຽນບໍ? (any students)", ans: "Are there any students?" },
+    { type: "translate", lo: "ມີເດັກນ້ອຍສອງຄົນ. (child)", ans: "There are two children." },
+    { type: "translate", lo: "ທີ່ນີ້ບໍ່ມີວັດເລີຍ. (a temple)", ans: "There isn't a temple here." },
+    { type: "translate", lo: "ທີ່ນີ້ບໍ່ມີວັດເລີຍ. (any temples)", ans: "There aren't any temples here." },
+  ],
+  11: [
+    { type: "mcq", q: "Does she have _____ computers?", opts: ["some", "any", "a"], ans: 1 },
+    { type: "mcq", q: "There are _____ people at home.", opts: ["some", "any", "a"], ans: 0 },
+    { type: "mcq", q: "I don't have _____ dog.", opts: ["some", "any", "a"], ans: 2 },
+    { type: "mcq", q: "I don't have _____ dogs.", opts: ["some", "any", "a"], ans: 1 },
+    { type: "mcq", q: "John has _____ rice, but he doesn't have _____ water.", opts: ["some / any", "any / some", "a / a"], ans: 0 },
+    { type: "translate", lo: "ຂ້ອຍບໍ່ມີເງິນຢູ່ເລີຍ. (money)", ans: "I don't have any money." },
+    { type: "translate", lo: "ເຈົ້າມີແມວຢູ່ບໍ? (cats)", ans: "Do you have any cats?" },
+    { type: "translate", lo: "ບໍ່ມີຊົ່ວໂມງຮຽນເລີຍ. (any classes)", ans: "There aren't any classes." },
+    { type: "translate", lo: "ພວກເຮົາມີຊົ່ວໂມງຮຽນຢູ່ບໍ? (any classes)", ans: "Do we have any classes?" },
+    { type: "translate", lo: "ມີເຂົ້າຈຳນວນໜຶ່ງ. (rice)", ans: "There is some rice." },
+    { type: "translate", lo: "ມີລົດໃຫຍ່ຈຳນວນໜຶ່ງ. (cars)", ans: "There are some cars." },
+  ],
+  12: [
+    { type: "translate", lo: "ຕະຫຼາດແມ່ນໄກຈາກວັດ. (the market / the temple)", ans: "The market is far from the temple." },
+    { type: "translate", lo: "ຂ້ອຍຢູ່ຂ້າງໆເຈົ້າ. (next to)", ans: "I am next to you." },
+    { type: "translate", lo: "ຂ້ອຍຢູ່ໃນຫ້ອງນອນຂອງຂ້ອຍ. (my bedroom)", ans: "I am in my bedroom." },
+    { type: "translate", lo: "ພວກເຂົາແມ່ນຢູ່ທາງໜ້າໂຮງຮຽນ. (in front of)", ans: "They are in front of the school." },
+    { type: "translate", lo: "ເຮືອນຂອງຂ້ອຍແມ່ນໃກ້ໂຮງຮຽນ. (near)", ans: "My house is near the school." },
+    { type: "translate", lo: "ນາງຢູ່ທາງຫຼັງລົດໃຫຍ່. (behind)", ans: "She is behind the car." },
+    { type: "translate", lo: "ລາວ(ຜຊ)ແມ່ນບໍ່ໄດ້ຢູ່ບ້ານ. (at home)", ans: "He is not at home." },
+    { type: "translate", lo: "ເສືອໂຕນັ້ນແມ່ນຢູ່ລະຫວ່າງເຈນ ແລະ ຈອນ. (between)", ans: "That tiger is between Jane and John." },
+  ],
+  13: [
+    { type: "translate", lo: "ນີ້ແມ່ນປ້າຂອງນາງ. (aunt)", ans: "This is her aunt." },
+    { type: "translate", lo: "ພໍ່ຂອງແມ່ ແມ່ນພໍ່ເຖົ້າຂອງຂ້ອຍ.", ans: "My mother's father is my grandfather." },
+    { type: "translate", lo: "ແມ່ຂອງພໍ່ ແມ່ນຍ່າຂອງຂ້ອຍ.", ans: "My father's mother is my grandmother." },
+    { type: "translate", lo: "ແມ່ຂອງເຈນມີເງິນຈຳນວນໜຶ່ງ. (some money)", ans: "Jane's mother has some money." },
+    { type: "translate", lo: "ຫ້ອງຮຽນຂອງພວກເຮົາແມ່ນສະອາດ. (classroom / clean)", ans: "Our classroom is clean." },
+    { type: "translate", lo: "ນີ້ແມ່ນໂຮງຮຽນຂອງພວກເຂົາ. (school)", ans: "This is their school." },
+    { type: "translate", lo: "ເຮືອນຂອງຂ້ອຍໃກ້ເຮືອນຂອງເຈົ້າ. (near)", ans: "My house is near your house." },
+    { type: "translate", lo: "ປີເຕີ້ເປັນລູກຊາຍຂອງລາວ(ຜຊ). (son)", ans: "Peter is his son." },
+  ],
+  14: [
+    { type: "mcq", q: "My friend is a vendor. He has _____ money.", opts: ["some", "a lot of", "many"], ans: 1 },
+    { type: "mcq", q: "We need to buy more apples. There are _____ apples at home.", opts: ["a few", "a little"], ans: 0 },
+    { type: "translate", lo: "ມີໝາກແອັບເປີ້ນປະມານໜຶ່ງ. (some)", ans: "There are some apples." },
+    { type: "translate", lo: "ມີນັກຮຽນຈຳນວນຫຼາຍ. (a lot of)", ans: "There are a lot of students." },
+    { type: "translate", lo: "ຂ້ອຍມີລົດໃຫຍ່ສອງສາມຄັນ. (a few)", ans: "I have a few cars." },
+    { type: "translate", lo: "ພວກເຮົາມີເຮືອນຫຼາຍຫຼັງ. (many)", ans: "We have many houses." },
+    { type: "translate", lo: "ລາວ(ຜຍ)ມີເງິນໜ້ອຍ. (a little)", ans: "She has a little money." },
+  ],
+  15: [
+    { type: "translate", lo: "ຂ້ອຍຕ້ອງການເວລາເພີ່ມອີກ. (need / more time)", ans: "I need more time." },
+    { type: "translate", lo: "ເດັກນ້ອຍສ່ວນຫຼາຍມັກລົດຖີບ. (children / bicycles)", ans: "Most children like bicycles." },
+    { type: "translate", lo: "ຂ້ອຍຫຼິ້ນເກມໝົດຄືນ. (all night)", ans: "I play games all night." },
+    { type: "translate", lo: "ເຈົ້າມີເວລາພຽງພໍບໍ? (enough time)", ans: "Do you have enough time?" },
+    { type: "translate", lo: "ສາວໆສ່ວນຫຼາຍມັກຜູ້ຊາຍສູງ. (girls / tall boys)", ans: "Most girls like tall boys." },
+    { type: "translate", lo: "ຂ້ອຍຕ້ອງການລູກເພີ່ມອີກ. (more children)", ans: "I want more children." },
+  ],
+  16: [
+    { type: "translate", lo: "ເຈົ້າມີອ້າຍຈັກຄົນ? (brother)", ans: "How many brothers do you have?" },
+    { type: "translate", lo: "ຂ້ອຍມີອ້າຍສາມຄົນ.", ans: "I have three brothers." },
+    { type: "translate", lo: "ຂ້ອຍຕ້ອງການເງິນຈຳນວນໜຶ່ງເພາະວ່າຂ້ອຍຢາກຊື້ລົດຈັກໜຶ່ງຄັນ.", ans: "I need some money because I want to buy a motorbike." },
+    { type: "translate", lo: "ມີແມວຈັກໂຕຢູ່ໃນເຮືອນຄົວ? (in the kitchen)", ans: "How many cats are there in the kitchen?" },
+    { type: "translate", lo: "ມີແມວສອງສາມໂຕຢູ່ໃນເຮືອນຄົວ. (a few)", ans: "There are a few cats in the kitchen." },
+    { type: "translate", lo: "ມີນ້ຳດື່ມໜ້ອຍດຽວ. (a little)", ans: "There is a little drinking water." },
+  ],
+  17: [
+    { type: "translate", lo: "What time is it? (4:00)", ans: "It's four o'clock." },
+    { type: "translate", lo: "What time is it? (05:30)", ans: "It's five thirty." },
+    { type: "translate", lo: "What time is it? (6:50)", ans: "It's six fifty." },
+    { type: "translate", lo: "What time is it? (16:20)", ans: "It's four twenty." },
+  ],
+  19: [
+    { type: "mcq", q: "She is a girl. _____ name is Jenny.", opts: ["Him", "Her", "My"], ans: 1 },
+    { type: "mcq", q: "My teacher is a good man. All students like _____.", opts: ["you", "her", "him"], ans: 2 },
+    { type: "mcq", q: "I play on _____ computer.", opts: ["I", "my", "your"], ans: 1 },
+    { type: "mcq", q: "John likes to eat seafood. _____ is also a chef.", opts: ["She", "I", "He"], ans: 2 },
+    { type: "mcq", q: "Mr. Jack is teaching _____ students.", opts: ["their", "his", "her"], ans: 1 },
+  ],
+  20: [
+    { type: "translate", lo: "ຂ້ອຍມັກກິນກະແລ້ມ. (like / eat / ice-cream)", ans: "I like to eat ice-cream." },
+    { type: "translate", lo: "ນາງມັກເວົ້າພາສາອັງກິດ. (speak / English)", ans: "She likes to speak English." },
+    { type: "translate", lo: "ພວກເຂົາຕ້ອງການພວກເຮົາ. (need / us)", ans: "They need us." },
+    { type: "translate", lo: "ປີເຕີ້ພະຍາຍາມທີ່ຈະເຂົ້າໃຈຂ້ອຍ. (try / understand)", ans: "Peter tries to understand me." },
+  ],
+  22: [
+    { type: "translate", lo: "ເຈົ້າເຄີຍກິນເບຍບໍ່? (ever / drink beer)", ans: "Do you ever drink beer?" },
+    { type: "translate", lo: "ພໍ່ຂອງຂ້ອຍຫຼິ້ນກິລາເຕະບານເປັນບາງຄັ້ງ. (sometimes)", ans: "My father sometimes plays football." },
+    { type: "translate", lo: "ຂ້ອຍສະຜົມຂອງຂ້ອຍຢູ່ເລື້ອຍໆ. (usually / wash my hair)", ans: "I usually wash my hair." },
+    { type: "translate", lo: "ບາງຄັ້ງ, ຂ້ອຍກໍຄິດຮອດເຈົ້າ. (sometimes / miss)", ans: "Sometimes, I miss you." },
+    { type: "translate", lo: "ພວກເຂົາເບິ່ງໂທລະທັດຢູ່ເລື້ອຍໆ. (often / watch TV)", ans: "They often watch TV." },
+    { type: "translate", lo: "ຂ້ອຍຟັງເພັງຕອນກາງຄືນເປັນປະຈຳ. (usually / at night)", ans: "I usually listen to music at night." },
+    { type: "translate", lo: "ຂ້ອຍດື່ມນ້ຳທຸກໆມື້ເປັນປົກກະຕິ. (normally / every day)", ans: "I normally drink water every day." },
+    { type: "translate", lo: "ປົກກະຕິແລ້ວ, ລາວ(ຜຊ)ມາຢ້ຽມຢາມຂ້ອຍທຸກໆອາທິດ.", ans: "Normally, he visits me every week." },
+  ],
+  23: [
+    { type: "translate", lo: "ປົກກະຕິແລ້ວຂ້ອຍໄປຢ້ຽມຢາມພໍ່ເຖົ້າແມ່ເຖົ້າໃນວັນອາທິດ.", ans: "I usually visit my grandparents on Sunday." },
+    { type: "translate", lo: "ລາວ(ຜຊ)ກິນພິດຊ່າທຸກໆມື້.", ans: "He eats pizza every day." },
+    { type: "translate", lo: "ຂ້ອຍຕື່ນນອນຕອນ 7:30 ທຸກໆຕອນເຊົ້າ.", ans: "I get up at 7:30 every morning." },
+    { type: "translate", lo: "ຂ້ອຍບໍ່ເຄີຍອອກກຳລັງກາຍໃນຕອນເຊົ້າ.", ans: "I never exercise in the morning." },
+    { type: "translate", lo: "ພວກເຮົາພັກວຽກວັນຈັນເປັນປົກກະຕິ. (often / have a day off)", ans: "We often have a day off on Monday." },
+    { type: "translate", lo: "ລາວ(ຜຍ)ເດີນທາງທຸກໆອາທິດ.", ans: "She travels every week." },
+    { type: "translate", lo: "ພວກເຂົາເຮັດວຽກໃນທ້າຍອາທິດຕະຫຼອດເລີຍ.", ans: "They always work on the weekend." },
+    { type: "translate", lo: "ຂ້ອຍບໍ່ເຄີຍຮູ້ຈັກລາວ(ຜຍ).", ans: "I never know her." },
+  ],
+  24: [
+    { type: "translate", lo: "ປີເຕີ້ບໍ່ຄ່ອຍກິນຊີ້ນປານໃດ. (often / meat)", ans: "Peter doesn't often eat meat." },
+    { type: "translate", lo: "ເຈົ້າບໍ່ຮັກຂ້ອຍ.", ans: "You don't love me." },
+    { type: "translate", lo: "ຂ້ອຍບໍ່ຕ້ອງການທີ່ຈະຊື້ມັນ.", ans: "I don't want to buy it." },
+    { type: "translate", lo: "ພວກເຮົາບໍ່ໄດ້ເຮັດວຽກກັບພວກເຂົາ.", ans: "We don't work with them." },
+    { type: "translate", lo: "ພວກເຂົາບໍ່ໄດ້ຮຽນພາສາອັງກິດເປັນປົກກະຕິ.", ans: "They don't usually study English." },
+    { type: "translate", lo: "ພວກເຮົາບໍ່ໄດ້ພັກໃນວັນທ້າຍອາທິດ.", ans: "We don't have a day off on the weekends." },
+    { type: "translate", lo: "ຈອນບໍ່ມັກນອນ.", ans: "John doesn't like to sleep." },
+    { type: "translate", lo: "ລາວ(ຜຊ)ບໍ່ມີເງິນເລີຍ. (any)", ans: "He doesn't have any money." },
+  ],
+  25: [
+    { type: "translate", lo: "ເຈົ້າຢາກມາກັບຂ້ອຍບໍ?", ans: "Do you want to come with me?" },
+    { type: "translate", lo: "ພວກເຂົາຟັງເພັງຕະຫຼອດເລີຍຫວາ?", ans: "Do they always listen to music?" },
+    { type: "translate", lo: "ນາງເຮັດວຽກເຮືອນຢູ່ບໍໃນຕອນເຊົ້າ?", ans: "Does she do housework in the morning?" },
+    { type: "translate", lo: "ລາວ(ຜຊ)ຊ່ວຍເຈົ້າຢູ່ບໍ?", ans: "Does he help you?" },
+    { type: "translate", lo: "ເຈົ້າຕື່ນນອນ 5:00 ເປັນປົກກະຕິເລີຍຫວາ?", ans: "Do you normally get up at 5:00?" },
+    { type: "translate", lo: "ພວກເຂົາຮຽນພາສາອັງກິດທຸກໆອາທິດເລີຍບໍ?", ans: "Do they study English every week?" },
+    { type: "translate", lo: "ແມ່ຂອງເຈົ້າອາໄສຢູ່ທີ່ນີ້ບໍ?", ans: "Does your mother live here?" },
+    { type: "translate", lo: "ພໍ່ຂອງເຈົ້າຫຼິ້ນກິລາເຕະບານທຸກໆມື້ເລີຍບໍ?", ans: "Does your father play football every day?" },
+    { type: "translate", lo: "ເຈົ້າໄປຕ່າງປະເທດທຸກໆປີເລີຍບໍ? (go abroad)", ans: "Do you go abroad every year?" },
+  ],
+  27: [
+    { type: "translate", lo: "ເຈົ້າຫາເງິນແນວໃດ? (make money)", ans: "How do you make money?" },
+    { type: "translate", lo: "ເຈົ້າຊື້ບິກຈັກກ້ານ? (pen)", ans: "How many pens do you buy?" },
+    { type: "translate", lo: "ລາວ(ຜຍ)ອອກໄປເມື່ອໃດ? (leave)", ans: "When does she leave?" },
+    { type: "translate", lo: "ເຈົ້າຕ້ອງການເງິນຫຼາຍປານໃດ?", ans: "How much money do you need?" },
+    { type: "translate", lo: "ປົກກະຕິແລ້ວເຈົ້າແຕ່ງອາຫານຫຍັງ?", ans: "What food do you normally cook?" },
+    { type: "translate", lo: "ປົກກະຕິແລ້ວເຈົ້ານອນຢູ່ໃສ?", ans: "Where do you usually sleep?" },
+    { type: "translate", lo: "ເປັນຫຍັງຜູ້ຄົນຕ່າງກໍເດີນຕາມຄວາມຝັນ?", ans: "Why do people follow dreams?" },
+    { type: "translate", lo: "ເຈົ້າຄິດຮອດໃຜ? (miss)", ans: "Who do you miss?" },
+  ],
+  28: [
+    { type: "translate", lo: "ຂ້ອຍລຸກນອນເຊົ້າ. (early)", ans: "I get up early." },
+    { type: "translate", lo: "ຂ້ອຍເຂົ້ານອນເດິກ. (late)", ans: "I go to bed late." },
+    { type: "translate", lo: "ນາງມາຮອດເຮືອນໄວ. (arrive home early)", ans: "She arrives home early." },
+    { type: "translate", lo: "ຂ້ອຍມາໂຮງຮຽນຊ້າເປັນປົກກະຕິ.", ans: "I usually come to school late." },
+    { type: "translate", lo: "ຂ້ອຍບໍ່ເຄີຍອອກບ້ານໄວ.", ans: "I never leave home early." },
+    { type: "translate", lo: "ລາວ(ຜຊ)ໄປວຽກຊ້າຕະຫຼອດເລີຍ.", ans: "He always goes to work late." },
+    { type: "translate", lo: "ຂ້ອຍເຮັດວຽກຊ້າ. (slowly)", ans: "I work slowly." },
+    { type: "translate", lo: "ຂ້ອຍກິນເຂົ້າເຊົ້າໄວ. (fast)", ans: "I eat breakfast fast." },
+  ],
+  29: [
+    { type: "translate", lo: "ເມື່ອຂ້ອຍນອນ, ຂ້ອຍມັກຈະຝັນເຫັນເຈົ້າ. (dream of)", ans: "When I sleep, I usually dream of you." },
+    { type: "translate", lo: "ຫຼັງຈາກທີ່ຂ້ອຍເດີນທາງ, ຂ້ອຍຮູ້ສຶກເມື່ອຍຕະຫຼອດເລີຍ.", ans: "After I travel, I always feel tired." },
+    { type: "translate", lo: "ປົກກະຕິແລ້ວຂ້ອຍອະນາໄມເຮືອນກ່ອນທີ່ຂ້ອຍຈະລ້າງລົດໃຫຍ່.", ans: "I usually clean my house before I wash my car." },
+    { type: "translate", lo: "ຂ້ອຍຮູ້ສຶກຢາກນອນຕະຫຼອດເມື່ອຂ້ອຍອ່ານປື້ມ. (sleepy)", ans: "I always feel sleepy when I read a book." },
+    { type: "translate", lo: "ຂ້ອຍເບິ່ງໂທລະທັດບາງຄັ້ງຫຼັງຈາກເຮັດວຽກບ້ານແລ້ວ.", ans: "I sometimes watch TV after I finish homework." },
+    { type: "translate", lo: "ກ່ອນຂ້ອຍອອກບ້ານ, ຂ້ອຍມັກກວດທຸກຢ່າງກ່ອນ.", ans: "Before I leave home, I usually check everything." },
+    { type: "translate", lo: "ເຈົ້າຈະໄດ້ເງິນເດືອນສູງຖ້າເຈົ້າເຮັດວຽກທີ່ນີ້.", ans: "You will get a high salary if you work here." },
+  ],
+  30: [
+    { type: "translate", lo: "ຂ້ອຍຈຳເປັນຕ້ອງອອກໄປຕອນນີ້ແລ້ວ.", ans: "I need to leave now." },
+    { type: "translate", lo: "ຂ້ອຍຮັກການຮຽນພາສາອັງກິດ.", ans: "I love to study English." },
+    { type: "translate", lo: "ລາວ(ຜຍ)ບໍ່ຢາກເປັນທະຫານ.", ans: "She doesn't want to be a soldier." },
+    { type: "translate", lo: "ລາວ(ຜຊ)ຮັກສະຖານທີ່ແຫ່ງນີ້.", ans: "He loves this place." },
+    { type: "translate", lo: "ຂ້ອຍຢາກຖ່າຍຮູບກັບເຈົ້າ. (take a picture)", ans: "I want to take a picture with you." },
+    { type: "translate", lo: "ພໍ່ແມ່ຂອງຂ້ອຍຮັກດອກໄມ້.", ans: "My parents love flowers." },
+    { type: "translate", lo: "ຂ້ອຍມັກຢູ່ຄົນດຽວ. (alone)", ans: "I like to be alone." },
+    { type: "translate", lo: "ຂ້ອຍຕ້ອງການເງິນຫຼາຍໆ.", ans: "I need a lot of money." },
+  ],
+  31: [
+    { type: "mcq", q: "He is my friend _____ I help him.", opts: ["but", "so", "because"], ans: 1 },
+    { type: "mcq", q: "You are late for school _____ you get up at 8:30.", opts: ["but", "so", "because"], ans: 2 },
+  ],
+  32: [
+    { type: "translate", lo: "ພວກເຮົາແຄ່ຢາກຊ່ວຍລາວ(ຜຍ).", ans: "We just want to help her." },
+    { type: "translate", lo: "ຂ້ອຍຍັງເຮັດວຽກຢູ່ທີ່ນີ້ຢູ່.", ans: "I still work here." },
+    { type: "translate", lo: "ຂ້ອຍແຄ່ຢາກຢູ່ກັບເຈົ້າ.", ans: "I just want to be with you." },
+  ],
+  33: [
+    { type: "translate", lo: "ຂ້ອຍກິນເຂົ້າເຊົ້າແລ້ວຂ້ອຍກໍແຕ່ງຕົວ. (then)", ans: "I have breakfast, then I get dressed." },
+    { type: "translate", lo: "ຖ້າເຈົ້າບໍ່ຟັງຂ້ອຍ, ຄັນຊັ້ນຂ້ອຍກໍຈະບໍ່ຊ່ວຍເຈົ້າ.", ans: "If you don't listen to me, then I will not help you." },
+    { type: "translate", lo: "ຂ້ອຍອາບນ້ຳແລ້ວຂ້ອຍກໍແຕ່ງໜ້າ. (and then)", ans: "I take a shower, and then I make up my face." },
+    { type: "translate", lo: "ຂ້ອຍເຮັດວຽກເຮືອນແລ້ວຂ້ອຍກໍກິນເຂົ້າແລງ.", ans: "I do housework, and then I have dinner." },
+    { type: "translate", lo: "ຖ້ານາງຢູ່ບ້ານ, ຄັນຊັ້ນຂ້ອຍຈະອອກໄປ.", ans: "If she is at home, then I will go out." },
+    { type: "translate", lo: "ຂ້ອຍເກືອໝາແລ້ວຂ້ອຍກໍເຂົ້ານອນ.", ans: "I feed the dog, then I go to bed." },
+    { type: "translate", lo: "ເຈົ້າຕ້ອງເຂົ້ານອນໃຫ້ໄວເດີ້ຄັນຊັ້ນ.", ans: "You have to go to bed early then." },
+  ],
+  34: [
+    { type: "translate", lo: "ຂ້ອຍບໍ່ມີຫຍັງໃຫ້ເຮັດເລີຍ. (any...)", ans: "I don't have anything to do." },
+    { type: "translate", lo: "ຂ້ອຍສາມາດເຮັດອີ່ຫຍັງບາງຢ່າງໃຫ້ເຈົ້າໄດ້.", ans: "I can do something for you." },
+    { type: "translate", lo: "ລາວມີທຸກຢ່າງທີ່ເຈົ້າຕ້ອງການ.", ans: "He has everything that you want." },
+    { type: "translate", lo: "ທຸກໆຄົນສາມາດເວົ້າພາສາອັງກິດໄດ້.", ans: "Everyone can speak English." },
+    { type: "translate", lo: "ໃຜບາງຄົນສາມາດຊ່ວຍເຈົ້າໄດ້.", ans: "Someone can help you." },
+    { type: "translate", lo: "ຂ້ອຍບໍ່ຕ້ອງການເວົ້າກັບໃຜ. (any...)", ans: "I don't want to talk to anyone." },
+    { type: "translate", lo: "ເຈົ້າບໍ່ເຮັດອີ່ຫຍັງໝົດມື້ເລີຍ. (no...)", ans: "You do nothing all day." },
+    { type: "translate", lo: "ບໍ່ມີໃຜສາມາດເຮັດມັນໄດ້. (no...)", ans: "No one can do it." },
+  ],
+  36: [
+    { type: "translate", lo: "ຂ້ອຍຈະບອກແມ່ຂອງຂ້ອຍກ່ຽວກັບທຸກຢ່າງ.", ans: "I am telling my mother about everything." },
+    { type: "translate", lo: "ເຈົ້າບໍ່ໄດ້ກຳລັງເຮັດອີ່ຫຍັງເລີຍ.", ans: "You are not doing anything." },
+    { type: "translate", lo: "ຕອນນີ້ຂ້ອຍກຳລັງໂທຫາແຟນສາວຂອງຂ້ອຍ. (right now)", ans: "I am calling my girlfriend right now." },
+    { type: "translate", lo: "ແມ່ຂອງຂ້ອຍກຳລັງແຕ່ງກິນຢູ່ໃນເຮືອນຄົວ.", ans: "My mother is cooking in the kitchen." },
+    { type: "translate", lo: "ພວກເຮົາກຳລັງລໍຖ້າປີເຕີ້ຢູ່.", ans: "We are waiting for Peter." },
+    { type: "translate", lo: "ຄືນນີ້ພວກເຮົາຈະອອກໄປຫຼິ້ນນອກ.", ans: "We are hanging out tonight." },
+    { type: "translate", lo: "ລູກໆຂອງພວກເຮົາກຳລັງເບິ່ງໂທລະທັດຕອນນີ້.", ans: "Our children are watching TV now." },
+    { type: "translate", lo: "ພໍ່ຂອງຂ້ອຍບໍ່ໄດ້ກຳລັງເວົ້າພາສາອັງກິດ.", ans: "My father is not speaking English." },
+    { type: "translate", lo: "ພວກເຂົາຈະເລີ່ມໄວໆນີ້.", ans: "They are starting soon." },
+    { type: "translate", lo: "ແລງນີ້ປີເຕີ້ຈະມີງານລ້ຽງກັບເພື່ອນໆ.", ans: "Peter is having a party with his friends this evening." },
+    { type: "translate", lo: "ຕອນນີ້ຂ້ອຍກຳລັງເຮັດວຽກເຮືອນ. (at the moment)", ans: "I am doing housework at the moment." },
+    { type: "translate", lo: "ພໍ່ແມ່ຂອງຂ້ອຍຈະບໍ່ອອກຈາກທີ່ນີ້ໃນມື້ອື່ນ.", ans: "My parents are not leaving here tomorrow." },
+  ],
+  37: [
+    { type: "translate", lo: "ເຈົ້າກຳລັງເຮັດຫຍັງຢູ່?", ans: "What are you doing?" },
+    { type: "translate", lo: "ເຈົ້າກຳລັງຈະໄປໃສ?", ans: "Where are you going?" },
+    { type: "translate", lo: "ເຈົ້າຈະເດີນທາງຈັ່ງໃດ?", ans: "How are you traveling?" },
+    { type: "translate", lo: "ຕອນນີ້ລາວ(ຜຊ)ກຳລັງນອນຢູ່ໃສ?", ans: "Where is he sleeping right now?" },
+    { type: "translate", lo: "ເຈົ້າກຳລັງຟັງຂ້ອຍຢູ່ບໍ?", ans: "Are you listening to me?" },
+    { type: "translate", lo: "ມື້ອື່ນເຈົ້າຈະເຮັດຫຍັງແນ່?", ans: "What are you doing tomorrow?" },
+    { type: "translate", lo: "ເປັນຫຍັງເຈົ້າຈຶ່ງກຳລັງຮຽນພາສາອັງກິດ?", ans: "Why are you studying English?" },
+    { type: "translate", lo: "ເຈົ້າຈະເລີ່ມຈັກໂມງ?", ans: "What time are you starting?" },
+    { type: "translate", lo: "ລາວ(ຜຊ)ຈະມາຮອດຕອນໃດ?", ans: "When is he arriving?" },
+    { type: "translate", lo: "ລາວ(ຜຍ)ຈະອອກໄປຫຼິ້ນຢູ່ບໍຄືນນີ້?", ans: "Is she hanging out tonight?" },
+    { type: "translate", lo: "ມື້ອື່ນຂ້ອຍຈະບໍ່ເຮັດອີ່ຫຍັງເລີຍ.", ans: "I am not doing anything tomorrow." },
+    { type: "translate", lo: "ເຈົ້າຈະຊື້ໂທລະສັບໜ່ວຍໃໝ່ຢູ່ໃສ?", ans: "Where are you buying a new phone?" },
+  ],
+  38: [
+    { type: "translate", lo: "ຂ້ອຍນອນຕັ້ງແຕ່ 11 ໂມງ ຫາ 6 ໂມງເຊົ້າ.", ans: "I sleep from 11 to 6 in the morning." },
+    { type: "translate", lo: "ຂ້ອຍກຳລັງຮຽນເວົ້າພາສາອັງກິດຢູ່.", ans: "I am learning to speak English." },
+    { type: "translate", lo: "ພວກເຮົາຍ້າຍໄປປະເທດອັງກິດອາທິດໜ້າ.", ans: "We are moving to England next week." },
+    { type: "translate", lo: "ພວກເຂົາຂັບລົດໄປໂຮງຮຽນທຸກມື້.", ans: "They drive to school every day." },
+    { type: "translate", lo: "ຂ້ອຍກຳລັງເຮັດວຽກເພື່ອທ້ອນເງິນ.", ans: "I am working to save money." },
+    { type: "translate", lo: "ພໍ່ຂອງຂ້ອຍເຮັດວຽກຕັ້ງແຕ່ວັນຈັນຫາວັນພະຫັດ.", ans: "My father works from Monday to Thursday." },
+    { type: "translate", lo: "ຂ້ອຍຢາກທ່ອງທ່ຽວທົ່ວໂລກ.", ans: "I want to travel around the world." },
+  ],
+  39: [
+    { type: "translate", lo: "ຂ້ອຍຄິດວ່າລາວ(ຜຍ)ຈະເສັງບໍ່ຜ່ານ.", ans: "I think she will not pass the exam." },
+    { type: "translate", lo: "ເຈົ້າຈະແຕ່ງງານກັບຂ້ອຍບໍ?", ans: "Will you marry me?" },
+    { type: "translate", lo: "ຂ້ອຍສັນຍາວ່າຂ້ອຍຈະເປັນນັກຮຽນທີ່ດີ.", ans: "I promise I will be a good student." },
+    { type: "translate", lo: "ຂ້ອຍຄິດວ່າຝົນຈະຕົກຈັກໜ່ອຍ.", ans: "I think it will rain soon." },
+    { type: "translate", lo: "ເຈົ້າຈະຊື້ຫຍັງໃຫ້ພໍ່ແມ່ຂອງເຈົ້າ?", ans: "What will you buy for your parents?" },
+    { type: "translate", lo: "ບາງທີ, ຂ້ອຍອາດຈະປ່ຽນໃຈໄດ້. (change my mind)", ans: "Maybe, I will change my mind." },
+    { type: "translate", lo: "ເຈົ້າຈະກິນຢູ່ໃສສຳລັບງານວັນເກີດ?", ans: "Where will you eat for your birthday party?" },
+    { type: "translate", lo: "ຂ້ອຍຄິດວ່າປີເຕີ້ຈະບໍ່ຊ່ວຍເຈົ້າດອກ.", ans: "I think Peter won't help you." },
+    { type: "translate", lo: "ເຈົ້າຈະໄປນອນຈັກໂມງ?", ans: "What time will you go to bed?" },
+  ],
+  40: [
+    { type: "translate", lo: "ເປັນຫຍັງເຈົ້າຈຶ່ງຊິເຮັດອັນນັ້ນ?", ans: "Why are you going to do that?" },
+    { type: "translate", lo: "ເຈນຈະສອນຂ້ອຍວິທີແຕ່ງກິນ.", ans: "Jane is going to teach me how to cook." },
+    { type: "translate", lo: "ພວກເຮົາຈະບໍ່ກັບຮອດບ້ານຊ້າຢ່າງແນ່ນອນ.", ans: "We are not going to arrive home late for sure." },
+    { type: "translate", lo: "ເຈົ້າຈະເຮັດມັນດ້ວຍຕົວເອງບໍ?", ans: "Are you going to do it by yourself?" },
+    { type: "translate", lo: "ເຈົ້າຈະເຮັດຫຍັງຕອນນີ້?", ans: "What are you going to do right now?" },
+    { type: "translate", lo: "ພໍ່ຂອງຂ້ອຍຈະເຊົາສູບຢາຕັ້ງແຕ່ນີ້ເປັນຕົ້ນໄປ.", ans: "My father is going to stop smoking from now on." },
+    { type: "translate", lo: "ເຈົ້າຈະເສັງຜ່ານໄດ້ແນວໃດ?", ans: "How are you going to pass the exam?" },
+  ],
+  41: [
+    { type: "translate", lo: "ຂ້ອຍສາມາດແລ່ນໄວໄດ້.", ans: "I can run fast." },
+    { type: "translate", lo: "ລາວ(ຜຊ)ແຕ້ມຮູບບໍ່ເປັນ.", ans: "He can't draw a picture." },
+    { type: "translate", lo: "ເຈົ້າບໍ່ສາມາດສູບຢາທີ່ນີ້ໄດ້.", ans: "You can't smoke here." },
+    { type: "translate", lo: "ຂ້ອຍຂໍພົບລາວ(ຜຍ)ໄດ້ບໍ?", ans: "Can I meet her?" },
+    { type: "translate", lo: "ຂ້ອຍສາມາດກິນຫຍັງໄດ້ແດ່?", ans: "What can I eat?" },
+    { type: "translate", lo: "ພໍ່ຂອງຂ້ອຍສາມາດເວົ້າພາສາອັງກິດໄດ້ຢ່າງຄ່ອງແຄ້ວ.", ans: "My father can speak English fluently." },
+    { type: "translate", lo: "ເອື້ອຍຂອງຂ້ອຍແຕ່ງອາຫານແຊບບໍ່ເປັນ.", ans: "My sister can't cook delicious food." },
+    { type: "translate", lo: "ເຈົ້າເຮັດມັນໄດ້ບໍ?", ans: "Can you do it?" },
+    { type: "translate", lo: "ເຈົ້າສາມາດເຮັດທຸກຢ່າງທີ່ເຈົ້າຕ້ອງການ.", ans: "You can do everything that you want." },
+    { type: "translate", lo: "ຂ້ອຍສາມາດຊື້ເຄື່ອງດື່ມໄດ້ຢູ່ໃສ?", ans: "Where can I buy a drink?" },
+    { type: "translate", lo: "ເຈົ້າຫ້າມກິນມັນ.", ans: "You can't eat it." },
+    { type: "translate", lo: "ເຈົ້າສາມາດເຫັນຫຍັງແນ່?", ans: "What can you see?" },
+    { type: "translate", lo: "ຂ້ອຍຂໍອະນຸຍາດເວົ້າໄວໄດ້ບໍ?", ans: "Can I speak fast?" },
+    { type: "translate", lo: "ຂ້ອຍສາມາດກັບບ້ານໄດ້ຕອນໃດ?", ans: "When can I go home?" },
+  ],
+  42: [
+    { type: "translate", lo: "ຂ້ອຍຄິດວ່າເຈົ້າຄວນເຄົາລົບຂ້ອຍຫຼາຍກວ່ານີ້.", ans: "I think you should respect me more." },
+    { type: "translate", lo: "ເຈົ້າບໍ່ຄວນເປີດເພັງດັງຕອນຂ້ອຍເຮັດວຽກ.", ans: "You shouldn't play loud music when I am working." },
+    { type: "translate", lo: "ຂ້ອຍຄິດວ່າເຈົ້າຄວນເຊົາສູບຢາໄດ້ແລ້ວ.", ans: "I think you should stop smoking." },
+    { type: "translate", lo: "ຂ້ອຍຄວນເຮັດຫຍັງດີເພື່ອເອົາຊະນະໃຈເຈົ້າ?", ans: "What should I do to win your heart?" },
+    { type: "translate", lo: "ຂ້ອຍຄວນນອນຢູ່ທີ່ນີ້ບໍ?", ans: "Should I sleep here?" },
+    { type: "translate", lo: "ຂ້ອຍຄວນຈອດລົດຂອງຂ້ອຍໄວ້ໃສ?", ans: "Where should I park my car?" },
+    { type: "translate", lo: "ຂ້ອຍຄວນເຮັດແນວໃດ?", ans: "What should I do?" },
+    { type: "translate", lo: "ຂ້ອຍຄວນປະພຶດຕົນແນວໃດ?", ans: "How should I behave?" },
+    { type: "translate", lo: "ຂ້ອຍຄວນຟັງອາຈານຂອງຂ້ອຍ ຫຼື ບໍ່?", ans: "Should I listen to my teacher or not?" },
+    { type: "translate", lo: "ເປັນຫຍັງຂ້ອຍຈຶ່ງຄວນເຮັດຕາມເຈົ້າ?", ans: "Why should I follow you?" },
+    { type: "translate", lo: "ຖ້າເຈົ້າເຈັບຫົວ, ເຈົ້າຄວນພັກຜ່ອນ.", ans: "If you have a headache, you should take a rest." },
+  ],
+  43: [
+    { type: "translate", lo: "ເຈົ້າຕ້ອງນຸ່ງເຄື່ອງແບບນັກຮຽນ. (have to)", ans: "You have to wear a student uniform." },
+    { type: "translate", lo: "ຂ້ອຍຕ້ອງໄປຮອດຈັກໂມງ?", ans: "What time do I have to arrive?" },
+    { type: "translate", lo: "ຂ້ອຍບໍ່ຈຳເປັນຕ້ອງໄປວຽກ ເພາະສາມາດເຮັດວຽກອອນໄລນ໌.", ans: "I don't have to go to work because I can work online." },
+    { type: "translate", lo: "ເຈົ້າຕ້ອງໄດ້ຕື່ນແຕ່ເຊົ້າບໍ?", ans: "Do you have to get up early?" },
+    { type: "translate", lo: "ຂ້ອຍຕ້ອງໄດ້ເຮັດຫຍັງແນ່?", ans: "What do I have to do?" },
+    { type: "translate", lo: "ລາວ(ຜຊ)ຕ້ອງດື່ມນົມກ່ອນເຂົ້ານອນ. (has to)", ans: "He has to drink milk before he goes to bed." },
+    { type: "translate", lo: "ລາວ(ຜຍ)ຕ້ອງປະຕິບັດກົດລະບຽບ.", ans: "She has to follow the rule." },
+    { type: "translate", lo: "ເປັນຫຍັງຂ້ອຍຈຶ່ງຕ້ອງຊ່ວຍເຈົ້າ?", ans: "Why do I have to help you?" },
+    { type: "translate", lo: "ຂ້ອຍຕ້ອງໄດ້ເຮັດວຽກໝົດຄືນບໍ?", ans: "Do I have to work all night?" },
+    { type: "translate", lo: "ເຈົ້າຕ້ອງຊ່ວຍຂ້ອຍ. (must)", ans: "You must help me." },
+  ],
+};
+
+const PDF_LESSON_PAGES = {
+  "1": [
+    {
+      "p": 4,
+      "title": "ໂຄງສ້າງປະໂຫຍກ (Subject + Verb + Object)",
+      "lines": [
+        "S (Subject / ຕົວຕັ້ງ ຫຼື ປະທານ) + V (Verb / ຄຳກຳມະ ຫຼື ກິລິຍາ) + O (Object / ຕົວປະກອບ ຫຼື ຕົວກຳ)"
+      ],
+      "ex": [
+        "I am a student.",
+        "You like cake."
+      ]
+    },
+    {
+      "p": 5,
+      "title": "ໝາຍເຫດສຳຄັນກ່ຽວກັບປະໂຫຍກ",
+      "lines": [
+        "1. ຖ້າປະໂຫຍກໃດບໍ່ມີຄຳກຳມະ (Verb) ຈະຖືວ່າບໍ່ແມ່ນປະໂຫຍກ.",
+        "2. ຖ້າແມ່ນປະໂຫຍກ ຈະຈ້ຳເມັດ (.) ທາງທ້າຍ; ແຕ່ຖ້າບໍ່ແມ່ນ ຫຼື ມີເຄື່ອງໝາຍອື່ນ (?) ກໍຈະບໍ່ຈ້ຳ.",
+        "3. ທຸກໆການເລີ່ມຂຽນປະໂຫຍກ ແມ່ນຂຶ້ນຕົ້ນດ້ວຍພິມໃຫຍ່ຕະຫຼອດ."
+      ],
+      "ex": [
+        "I like English.",
+        "My cat (ບໍ່ແມ່ນປະໂຫຍກ)",
+        "What is your name?"
+      ]
+    },
+    {
+      "p": 6,
+      "title": "ປະໂຫຍກ 3 ຊະນິດ",
+      "lines": [
+        "1. ປະໂຫຍກບອກເລົ່າ (+): ບອກຂໍ້ມູນທົ່ວໄປ",
+        "2. ປະໂຫຍກປະຕິເສດ (-): ມີຄຳວ່າ not",
+        "3. ປະໂຫຍກຄຳຖາມ (?) ສັ້ນ ແລະ ຍາວ"
+      ],
+      "ex": [
+        "(+) I am a student.",
+        "(-) I am not a student.",
+        "(?) Are you a student?",
+        "(?) What is your name?"
+      ]
+    }
+  ],
+  "2": [
+    {
+      "p": 8,
+      "title": "ເປັນຫຍັງຈຶ່ງມີ ຄຳແທນນາມຕົວຕັ້ງ?",
+      "lines": [
+        "ໃຊ້ແທນຊື່ຄົນ, ສັດ ຫຼື ສິ່ງຂອງ ເພື່ອບໍ່ໃຫ້ເວົ້າຊື່ຊ້ຳ."
+      ],
+      "ex": [
+        "Jane is my friend. → She is a student."
+      ]
+    },
+    {
+      "p": 9,
+      "title": "7 ຕົວຕັ້ງ ຄຳແທນນາມ (Subject Pronouns)",
+      "table": {
+        "headers": [
+          "Subject",
+          "ຄຳອ່ານ",
+          "ຄຳແປ"
+        ],
+        "rows": [
+          [
+            "I",
+            "(ໄອ)",
+            "ຂ້ອຍ"
+          ],
+          [
+            "You",
+            "(ຢູ)",
+            "ເຈົ້າ, ພວກເຈົ້າ"
+          ],
+          [
+            "We",
+            "(ວີ)",
+            "ພວກເຮົາ"
+          ],
+          [
+            "They",
+            "(ເດ)",
+            "ພວກເຂົາ, ພວກມັນ"
+          ],
+          [
+            "He",
+            "(ຮີ)",
+            "ລາວ (ຜຊ)"
+          ],
+          [
+            "She",
+            "(ຊີ)",
+            "ລາວ (ຜຍ)"
+          ],
+          [
+            "It",
+            "(ອິທ໌)",
+            "ມັນ"
+          ]
+        ]
+      }
+    }
+  ],
+  "3": [
+    {
+      "p": 11,
+      "title": "ມາຮູ້ຈັກ Verb to Be",
+      "lines": [
+        "Verb to Be ແປວ່າ: ເປັນ - ຢູ່ - ຄື - ແມ່ນ.",
+        "ໃນເບື້ອງຕົ້ນຂອງການນຳໃຊ້, ເຮົາຈະແຈກມັນເປັນ is / am / are."
+      ]
+    },
+    {
+      "p": 12,
+      "title": "ແຈກ Be ໃສ່ຄຳຕົວຕັ້ງ",
+      "table": {
+        "headers": [
+          "Subject",
+          "Verb to Be"
+        ],
+        "rows": [
+          [
+            "I",
+            "am"
+          ],
+          [
+            "You / We / They",
+            "are"
+          ],
+          [
+            "He / She / It",
+            "is"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 13,
+      "title": "ບາງສຳນວນທີ່ຈຳເປັນໃຊ້",
+      "table": {
+        "headers": [
+          "Expression",
+          "ຄຳອ່ານ",
+          "ຄຳແປ"
+        ],
+        "rows": [
+          [
+            "at home",
+            "(ແອັດ ໂຮມ)",
+            "ຢູ່ເຮືອນ"
+          ],
+          [
+            "a student",
+            "(ອະ ສະຕູເດັນ)",
+            "ນັກຮຽນ"
+          ],
+          [
+            "single",
+            "(ຊິງ ໂກລ໌)",
+            "ໂສດ"
+          ],
+          [
+            "at school",
+            "(ແອັດ ສະກູລ໌)",
+            "ຢູ່ໂຮງຮຽນ"
+          ],
+          [
+            "at work",
+            "(ແອັດ ເວີກ)",
+            "ຢູ່ວຽກ"
+          ],
+          [
+            "tired",
+            "(ທາຍ ເອີດ)",
+            "ເມື່ອຍ"
+          ],
+          [
+            "happy",
+            "(ແຮັບ ປີ)",
+            "ມີຄວາມສຸກ"
+          ]
+        ]
+      }
+    }
+  ],
+  "4": [
+    {
+      "p": 17,
+      "title": "ເພີ່ມເຕີມກ່ຽວກັບ Be: ປະໂຫຍກປະຕິເສດ (-)",
+      "lines": [
+        "ການປະຕິເສດ Verb to Be ແມ່ນເອົາ not ມາຊ່ວຍ (ວາງຫຼັງ is/am/are).",
+        "ສາມາດຫຍໍ້ not ກັບ is ແລະ are ໄດ້ (isn't / aren't) ຍົກເວັ້ນ am."
+      ],
+      "ex": [
+        "I am a student. => I am not a student.",
+        "She is single. => She is not single.",
+        "He is happy. => He isn't happy.",
+        "You are tired. => You aren't tired."
+      ]
+    },
+    {
+      "p": 18,
+      "title": "ປະໂຫຍກຄຳຖາມ (?)",
+      "lines": [
+        "ພຽງແຕ່ຍ້າຍ is / am / are ຂຶ້ນໜ້າປະທານ ແລ້ວຕື່ມໝາຍຖາມ (?)."
+      ],
+      "ex": [
+        "I am a student. => Am I a student?",
+        "She is single. => Is she single?",
+        "You are happy. => Are you happy?"
+      ]
+    },
+    {
+      "p": 19,
+      "title": "ການຖາມ-ຕອບກ່ຽວກັບອາຊີບ",
+      "lines": [
+        "Q: What is your job?",
+        "A: I am a ... / I am an ..."
+      ],
+      "ex": [
+        "What is your job? → I am a doctor."
+      ]
+    },
+    {
+      "p": 20,
+      "title": "ຄຳສັບອາຊີບທີ່ຈຳເປັນ (Job)",
+      "table": {
+        "headers": [
+          "Job",
+          "ຄຳອ່ານ",
+          "ຄຳແປ"
+        ],
+        "rows": [
+          [
+            "a teacher",
+            "(ອະ ທິດເຊີ)",
+            "ອາຈານ"
+          ],
+          [
+            "a doctor",
+            "(ອະ ດ໋ອກເຕີ)",
+            "ທ່ານໝໍ"
+          ],
+          [
+            "a soldier",
+            "(ອະ ໂຊນເຢີ)",
+            "ທະຫານ"
+          ],
+          [
+            "a police",
+            "(ອະ ໂພລີສ໌)",
+            "ຕຳຫຼວດ"
+          ],
+          [
+            "an employee",
+            "(ແອນ ເອັມພອຍຢີ)",
+            "ພະນັກງານ"
+          ],
+          [
+            "a farmer",
+            "(ອະ ຟາມເມີ)",
+            "ຊາວໄຮ່ຊາວນາ"
+          ],
+          [
+            "a vendor",
+            "(ອະ ເວັນເດີ)",
+            "ພໍ່ຄ້າແມ່ຄ້າ"
+          ]
+        ]
+      }
+    }
+  ],
+  "5": [
+    {
+      "p": 25,
+      "title": "Days | ວັນຕ່າງໆໃນພາສາອັງກິດ",
+      "table": {
+        "headers": [
+          "Day",
+          "ຄຳອ່ານ",
+          "ຄຳແປ"
+        ],
+        "rows": [
+          [
+            "Monday",
+            "(ມັນ ເດ)",
+            "ວັນຈັນ"
+          ],
+          [
+            "Tuesday",
+            "(ທູສ ເດ)",
+            "ວັນອັງຄານ"
+          ],
+          [
+            "Wednesday",
+            "(ເວັ້ນສ໌ ເດ)",
+            "ວັນພຸດ"
+          ],
+          [
+            "Thursday",
+            "(ເຕີສ໌ ເດ)",
+            "ວັນພະຫັດ"
+          ],
+          [
+            "Friday",
+            "(ຟຣາຍ ເດ)",
+            "ວັນສຸກ"
+          ],
+          [
+            "Saturday",
+            "(ແຊັດ ເທີ ເດ)",
+            "ວັນເສົາ"
+          ],
+          [
+            "Sunday",
+            "(ຊັນ ເດ)",
+            "ວັນອາທິດ"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 26,
+      "title": "Months | ເດືອນຕ່າງໆໃນພາສາອັງກິດ",
+      "table": {
+        "headers": [
+          "ເດືອນ 1–6",
+          "ເດືອນ 7–12"
+        ],
+        "rows": [
+          [
+            "January (ເຈນຢູແອຣີ)",
+            "July (ຈູລາຍ)"
+          ],
+          [
+            "February (ເຟັບບຣູແອຣີ)",
+            "August (ອໍເກີ້ສ໌ທ໌)"
+          ],
+          [
+            "March (ມາດຈ໌)",
+            "September (ເຊັບແທມເບີ)"
+          ],
+          [
+            "April (ເອບພຣິວ)",
+            "October (ອ໋ອກໂທເບີ)"
+          ],
+          [
+            "May (ເມ)",
+            "November (ໂນແວມເບີ)"
+          ],
+          [
+            "June (ຈູນ)",
+            "December (ດີແຊມເບີ)"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 27,
+      "title": "ໝາຍເຫດການຂຽນວັນ ແລະ ເດືອນ",
+      "lines": [
+        "ທຸກຄັ້ງທີ່ຂຽນ ວັນ ຫຼື ເດືອນ ບໍ່ວ່າຈະຢູ່ຕົ້ນປະໂຫຍກ ຫຼື ຢູ່ໃສກໍແລ້ວແຕ່ ຕ້ອງຂຶ້ນຕົ້ນດ້ວຍພິມໃຫຍ່ຕະຫຼອດ (ຖ້າພິມນ້ອຍຂຶ້ນໜ້າຈະຜິດ)."
+      ],
+      "ex": [
+        "✗ I play football on monday. → ✓ I play football on Monday.",
+        "✗ I will go to Thailand in july. → ✓ I will go to Thailand in July."
+      ]
+    }
+  ],
+  "6": [
+    {
+      "p": 29,
+      "title": "Number (0–10)",
+      "table": {
+        "headers": [
+          "0–5",
+          "6–10"
+        ],
+        "rows": [
+          [
+            "0 zero",
+            "6 six"
+          ],
+          [
+            "1 one",
+            "7 seven"
+          ],
+          [
+            "2 two",
+            "8 eight"
+          ],
+          [
+            "3 three",
+            "9 nine"
+          ],
+          [
+            "4 four",
+            "10 ten"
+          ],
+          [
+            "5 five",
+            ""
+          ]
+        ]
+      }
+    },
+    {
+      "p": 30,
+      "title": "Number (11–900)",
+      "table": {
+        "headers": [
+          "11–21",
+          "30–900"
+        ],
+        "rows": [
+          [
+            "11 eleven",
+            "30 thirty"
+          ],
+          [
+            "12 twelve",
+            "40 forty"
+          ],
+          [
+            "13 thirteen",
+            "50 fifty"
+          ],
+          [
+            "14 fourteen",
+            "60 sixty"
+          ],
+          [
+            "15 fifteen",
+            "70 seventy"
+          ],
+          [
+            "16 sixteen",
+            "80 eighty"
+          ],
+          [
+            "17 seventeen",
+            "90 ninety"
+          ],
+          [
+            "18 eighteen",
+            "100 one hundred"
+          ],
+          [
+            "19 nineteen",
+            "300 three hundred"
+          ],
+          [
+            "20 twenty",
+            "500 five hundred"
+          ],
+          [
+            "21 twenty-one",
+            "900 nine hundred"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 31,
+      "title": "-teen (ທີນ) Vs. -ty (ຕີ້)",
+      "table": {
+        "headers": [
+          "-teen (ສິບ...)",
+          "-ty (...ສິບ)"
+        ],
+        "rows": [
+          [
+            "13 thirteen",
+            "30 thirty"
+          ],
+          [
+            "14 fourteen",
+            "40 forty"
+          ],
+          [
+            "15 fifteen",
+            "50 fifty"
+          ],
+          [
+            "16 sixteen",
+            "60 sixty"
+          ],
+          [
+            "17 seventeen",
+            "70 seventy"
+          ],
+          [
+            "18 eighteen",
+            "80 eighty"
+          ],
+          [
+            "19 nineteen",
+            "90 ninety"
+          ]
+        ]
+      }
+    }
+  ],
+  "7": [
+    {
+      "p": 35,
+      "title": "ທຳຄວາມເຂົ້າໃຈກັບ ຄຳນາມ (Noun)",
+      "lines": [
+        "ຄຳນາມ ແມ່ນຄຳທີ່ໃຊ້ບອກ: ຊື່, ຄົນ, ສັດ, ວັດຖຸ, ສະຖານທີ່ (ພື້ນຖານ)."
+      ],
+      "table": {
+        "headers": [
+          "ປະເພດ",
+          "ຕົວຢ່າງ"
+        ],
+        "rows": [
+          [
+            "Name (ຊື່)",
+            "John, Phoutsavanh, Somsy ..."
+          ],
+          [
+            "People (ຄົນ)",
+            "Father, mother, student ..."
+          ],
+          [
+            "Animal (ສັດ)",
+            "Dog, cat, bird ..."
+          ],
+          [
+            "Thing (ວັດຖຸ)",
+            "Table, TV, phone, computer ..."
+          ],
+          [
+            "Place (ສະຖານທີ່)",
+            "School, house, temple, market ..."
+          ]
+        ]
+      }
+    },
+    {
+      "p": 36,
+      "title": "ຄຳນາມຈຳນວນໜ້ອຍ (Singular) & ຈຳນວນຫຼາຍ (Plural)",
+      "lines": [
+        "• ຄຳນາມຈຳນວນໜ້ອຍ (Singular Noun): ໝາຍເຖິງອັນດຽວ ສິ່ງດຽວ ມັກຈະມີ a / an ຫຼື one ນຳໜ້າ.",
+        "• ຄຳນາມຈຳນວນຫຼາຍ (Plural Noun): ໝາຍເຖິງສອງອັນຂຶ້ນໄປ ຈະມີການຕື່ມ s ຫຼື es; ນອກນີ້ຍັງສາມາດເອົາເລກຈຳນວນມາໃສ່ທາງໜ້າ (ແລະ ບໍ່ມີ a / an / one)."
+      ],
+      "ex": [
+        "Singular: a student / an orange / a car",
+        "Plural: students / two boxes / dogs"
+      ]
+    },
+    {
+      "p": 37,
+      "title": "ຂໍ້ຄວນລະວັງ: ບາງຄຳນາມຕື່ມ s/es ບໍ່ໄດ້ (ປ່ຽນຮູບ)",
+      "lines": [
+        "ຖ້າຈະເຮັດເປັນຈຳນວນຫຼາຍ ເຮົາຕ້ອງປ່ຽນຮູບໄປເລີຍ ໂດຍທີ່ບໍ່ມີຫຼັກການ:"
+      ],
+      "table": {
+        "headers": [
+          "ຈຳນວນໜ້ອຍ (Singular)",
+          "ຈຳນວນຫຼາຍ (Plural)"
+        ],
+        "rows": [
+          [
+            "a child",
+            "children"
+          ],
+          [
+            "a person",
+            "people"
+          ],
+          [
+            "a man",
+            "men"
+          ],
+          [
+            "a woman",
+            "women"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 38,
+      "title": "ຫຼັກການຕື່ມ -es / -ies ໃສ່ຄຳນາມ",
+      "lines": [
+        "ນອກເໜືອຈາກກົດລຸ່ມນີ້ ແມ່ນຕື່ມ -s ປົກກະຕິ:",
+        "• ຕື່ມ -es ເມື່ອລົງທ້າຍດ້ວຍ ch / sh / x / e",
+        "• ຕື່ມ -ies ເມື່ອລົງທ້າຍດ້ວຍ y (ໃຫ້ລົບ y ອອກກ່ອນ)"
+      ],
+      "ex": [
+        "watch => watches",
+        "dish => dishes",
+        "box => boxes",
+        "house => houses",
+        "baby => babies",
+        "family => families"
+      ]
+    },
+    {
+      "p": 39,
+      "title": "ຄຳນາມທີ່ນັບໄດ້ (Countable) & ນັບບໍ່ໄດ້ (Uncountable)",
+      "lines": [
+        "ໃຫ້ຈື່ງ່າຍໆແບບພື້ນຖານວ່າ: ອັນໃດນັບໄດ້ ແປວ່າເຮັດຈຳນວນຫຼາຍໄດ້; ແຕ່ຖ້າອັນໃດນັບບໍ່ໄດ້ ຈະຕື່ມ s/es ບໍ່ໄດ້ ແລະ ເປັນຈຳນວນໜ້ອຍຕະຫຼອດການ."
+      ],
+      "ex": [
+        "Countable: a book => books",
+        "Uncountable: water => ຕື່ມ s ບໍ່ໄດ້",
+        "Uncountable: rice => ຕື່ມ s ບໍ່ໄດ້"
+      ]
+    },
+    {
+      "p": 40,
+      "title": "ສະຫຼຸບຫຍໍ້ (Summary)",
+      "lines": [
+        "• ຄຳນາມ ບອກຊື່ ຄົນ ສັດ ວັດຖຸ ສະຖານທີ່: John / teacher / dog / TV / school",
+        "• ນາມຈຳນວນໜ້ອຍ ສ່ວນຫຼາຍມີ a / an: a farmer / an orange",
+        "• ມີຄຳນາມທີ່ບໍ່ຕື່ມ s/es ແຕ່ປ່ຽນຮູບ: man → men / person → people",
+        "• ລະວັງນາມນັບໄດ້/ນັບບໍ່ໄດ້ ເພາະນາມນັບບໍ່ໄດ້ຈະບໍ່ຕື່ມ s (water / rice) ແລະ ເປັນຈຳນວນໜ້ອຍໄປໃນຕົວ."
+      ]
+    }
+  ],
+  "8": [
+    {
+      "p": 44,
+      "title": "this / that (ຈຳນວນໜ້ອຍ)",
+      "lines": [
+        "ສາມາດໃຊ້ຄວບຄູ່ກັບ is ຫຼື ວາງໄວ້ທາງໜ້າຄຳນາມ (Noun) ຈຳນວນໜ້ອຍ."
+      ],
+      "ex": [
+        "This is a man. / This man is a teacher.",
+        "That is a woman. / I like that woman."
+      ]
+    },
+    {
+      "p": 45,
+      "title": "these / those (ຈຳນວນຫຼາຍ)",
+      "lines": [
+        "ໃຊ້ຄວບຄູ່ກັບ are ຫຼື ວາງໄວ້ທາງໜ້າຄຳນາມຈຳນວນຫຼາຍ."
+      ],
+      "ex": [
+        "These are animals. / I love these animals.",
+        "Those are students. / Those students are good."
+      ]
+    },
+    {
+      "p": 46,
+      "title": "ສະຫຼຸບ this / that / these / those",
+      "table": {
+        "headers": [
+          "ໄລຍະ",
+          "ຈຳນວນໜ້ອຍ (is)",
+          "ຈຳນວນຫຼາຍ (are)"
+        ],
+        "rows": [
+          [
+            "ໃກ້",
+            "this (ນີ້)",
+            "these (ເຫຼົ່ານີ້)"
+          ],
+          [
+            "ໄກ",
+            "that (ນັ້ນ)",
+            "those (ເຫຼົ່ານັ້ນ)"
+          ]
+        ]
+      }
+    }
+  ],
+  "9": [
+    {
+      "p": 49,
+      "title": "have / has — ປະໂຫຍກບອກເລົ່າ (+)",
+      "table": {
+        "headers": [
+          "Subject",
+          "Verb",
+          "ສ່ວນຂະຫຍາຍ"
+        ],
+        "rows": [
+          [
+            "I / You / We / They",
+            "have",
+            "+ (noun)"
+          ],
+          [
+            "He / She / It",
+            "has",
+            "+ (noun)"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 50,
+      "title": "ຕົວຢ່າງປະໂຫຍກບອກເລົ່າ (+)",
+      "ex": [
+        "I have a girlfriend.",
+        "You have money.",
+        "My mother has five children.",
+        "You and I have a house.",
+        "He has a beautiful car."
+      ]
+    },
+    {
+      "p": 51,
+      "title": "ປະໂຫຍກປະຕິເສດ (-)",
+      "table": {
+        "headers": [
+          "Subject",
+          "Negative",
+          "ສ່ວນຂະຫຍາຍ"
+        ],
+        "rows": [
+          [
+            "I / You / We / They",
+            "don't have (do not)",
+            "+ (noun)"
+          ],
+          [
+            "He / She / It",
+            "doesn't have (does not)",
+            "+ (noun)"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 52,
+      "title": "ຕົວຢ່າງປະໂຫຍກປະຕິເສດ (-)",
+      "ex": [
+        "I don't have time.",
+        "She doesn't have children.",
+        "They don't have friends.",
+        "My father doesn't have a plane.",
+        "You don't have a dog."
+      ]
+    },
+    {
+      "p": 53,
+      "title": "ປະໂຫຍກຄຳຖາມ (?)",
+      "table": {
+        "headers": [
+          "Auxiliary",
+          "Subject",
+          "Verb",
+          "ຄຳຕອບສັ້ນ"
+        ],
+        "rows": [
+          [
+            "Do",
+            "I / you / we / they",
+            "have + (noun)?",
+            "Yes, I do. / No, I don't."
+          ],
+          [
+            "Does",
+            "he / she / it",
+            "have + (noun)?",
+            "Yes, she does. / No, she doesn't."
+          ]
+        ]
+      }
+    },
+    {
+      "p": 54,
+      "title": "ຕົວຢ່າງປະໂຫຍກຄຳຖາມ (?)",
+      "ex": [
+        "Do you have a book?",
+        "Does he have an umbrella?",
+        "Do they have a computer?",
+        "Does your mother have money?",
+        "Do we have a teacher?"
+      ]
+    }
+  ],
+  "10": [
+    {
+      "p": 58,
+      "title": "There is / There are — ບອກເລົ່າ (+)",
+      "lines": [
+        "• ຈຳນວນໜ້ອຍ: There is + ...",
+        "• ຈຳນວນຫຼາຍ: There are + ..."
+      ],
+      "ex": [
+        "There is a pen.",
+        "There is water.",
+        "There are five students.",
+        "There are two people."
+      ]
+    },
+    {
+      "p": 59,
+      "title": "ປະຕິເສດ (-)",
+      "lines": [
+        "• There is not (isn't) + ...",
+        "• There are not (aren't) any + ..."
+      ],
+      "ex": [
+        "There is not a pen. / There isn't a teacher.",
+        "There are not any students. / There aren't any people.",
+        "There isn't any water."
+      ]
+    },
+    {
+      "p": 60,
+      "title": "ຄຳຖາມ (?)",
+      "lines": [
+        "• Is there + ...? → Yes, there is. / No, there isn't.",
+        "• Are there any + ...? → Yes, there are. / No, there aren't."
+      ],
+      "ex": [
+        "Is there a bicycle here? / Is there a market?",
+        "Are there any students? / Is there any sugar?"
+      ]
+    },
+    {
+      "p": 62,
+      "title": "ປຽບທຽບ There is/are Vs. S + have/has (+)",
+      "table": {
+        "headers": [
+          "There is / There are (ມີ...)",
+          "S + have / has (ຂ້ອຍມີ...)"
+        ],
+        "rows": [
+          [
+            "There is a pen.",
+            "I have a pen."
+          ],
+          [
+            "There are two computers.",
+            "She has two computers."
+          ]
+        ]
+      }
+    },
+    {
+      "p": 63,
+      "title": "ປຽບທຽບ (-) Negative",
+      "table": {
+        "headers": [
+          "There isn't / aren't",
+          "S + don't / doesn't have"
+        ],
+        "rows": [
+          [
+            "There isn't a cake.",
+            "I don't have any money."
+          ],
+          [
+            "There aren't any schools.",
+            "She doesn't have a boyfriend."
+          ]
+        ]
+      }
+    },
+    {
+      "p": 64,
+      "title": "ປຽບທຽບ (?) Question",
+      "table": {
+        "headers": [
+          "Is / Are there ...?",
+          "Do / Does + S + have ...?"
+        ],
+        "rows": [
+          [
+            "Is there a temple here?",
+            "Do you have a pencil?"
+          ],
+          [
+            "Are there any cats?",
+            "Does he have any children?"
+          ]
+        ]
+      }
+    }
+  ],
+  "11": [
+    {
+      "p": 69,
+      "title": "some & any (ຈຳນວນໜຶ່ງ / ໃດໆເລີຍ)",
+      "lines": [
+        "ໃຊ້ສອງຄຳນີ້ຕາມໜ້າຄຳນາມ ບົ່ງບອກຈຳນວນໃດໜຶ່ງ (ນັບວ່າເປັນຈຳນວນຫຼາຍ).",
+        "• some (ຈຳນວນໜຶ່ງ): ໃຊ້ກັບປະໂຫຍກບອກເລົ່າ (+) ຢ່າງດຽວ.",
+        "• any (ໃດໆເລີຍ / ...ຈັກອັນເລີຍ): ໃຊ້ກັບປະໂຫຍກປະຕິເສດ (-).",
+        "• any (ຢູ່ບໍ...?): ໃຊ້ກັບຄຳຖາມ (?) ກັບນາມຈຳນວນຫຼາຍ ຫຼື ນັບບໍ່ໄດ້."
+      ],
+      "ex": [
+        "I have some money. (ຂ້ອຍມີເງິນຈຳນວນໜຶ່ງ.)",
+        "I don't have any cars. (ຂ້ອຍບໍ່ມີລົດໃຫຍ່ຈັກຄັນເລີຍ.)",
+        "Are there any students? (ມີນັກຮຽນຢູ່ບໍ?)"
+      ]
+    },
+    {
+      "p": 70,
+      "title": "ເພີ່ມເຕີມ: some & any & a",
+      "lines": [
+        "• ຖ້າໃຊ້ any ແມ່ນຈະໃສ່ຄຳນາມຈຳນວນຫຼາຍເທົ່ານັ້ນ (ຍົກເວັ້ນນາມນັບບໍ່ໄດ້).",
+        "• ໃຊ້ a ກັບນາມຈຳນວນໜ້ອຍເທົ່ານັ້ນ (ບໍ່ສາມາດໃຊ້ກັບນາມນັບບໍ່ໄດ້)."
+      ],
+      "ex": [
+        "They don't have a cat. => any cats.",
+        "There isn't any water here.",
+        "There isn't a bird. (✗ There isn't a water → ✓ any water)"
+      ]
+    }
+  ],
+  "12": [
+    {
+      "p": 75,
+      "title": "ຄຳເຊື່ອມແມ່ນຫຍັງ? (What is Preposition?)",
+      "lines": [
+        "ຄຳເຊື່ອມ ແມ່ນຄຳທີ່ໃຊ້ເຊື່ອມຄຳນາມ ຫຼື ຄຳແທນນາມເຂົ້າກັບປະໂຫຍກ (ມັກຢູ່ຫຼັງຄຳກຳມະ) ເພື່ອສະແດງເຖິງ ຈຸດມຸ່ງໝາຍ, ເວລາ, ສະຖານທີ່ ແລະ ອື່ນໆ.",
+        "Place ແປວ່າ ສະຖານທີ່ → Preposition of Place ແມ່ນຄຳເຊື່ອມບົ່ງບອກສະຖານທີ່."
+      ],
+      "ex": [
+        "I go to school.",
+        "I am at home."
+      ]
+    },
+    {
+      "p": 76,
+      "title": "10 ຄຳເຊື່ອມສະຖານທີ່",
+      "table": {
+        "headers": [
+          "Preposition",
+          "ຄຳອ່ານ",
+          "ຄຳແປ"
+        ],
+        "rows": [
+          [
+            "1. in",
+            "(ອິນ)",
+            "ໃນ"
+          ],
+          [
+            "2. on",
+            "(ອອນ)",
+            "ເທິງ"
+          ],
+          [
+            "3. at",
+            "(ແອັດ)",
+            "ຢູ່ທີ່"
+          ],
+          [
+            "4. under",
+            "(ອັນ ເດີ)",
+            "ຢູ່ກ້ອງ"
+          ],
+          [
+            "5. next to",
+            "(ເນັກສ໌ ທູ)",
+            "ທາງຂ້າງ, ຖັດຈາກ"
+          ],
+          [
+            "6. in front of",
+            "(ອິນ ຟ້ອນ ອ໋ອບ)",
+            "ທາງໜ້າ"
+          ],
+          [
+            "7. behind",
+            "(ບີ ຮາຍດ໌)",
+            "ທາງຫຼັງ"
+          ],
+          [
+            "8. between",
+            "(ບິທ໌ ວີນ)",
+            "ລະຫວ່າງກາງ"
+          ],
+          [
+            "9. near",
+            "(ເນຍ)",
+            "ໃກ້"
+          ],
+          [
+            "10. far (from)",
+            "(ຟາຣ໌ ຟຣອມ)",
+            "ໄກ (ຈາກ)"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 77,
+      "title": "ຕົວຢ່າງ (in, on, at, under, next to)",
+      "ex": [
+        "The ball is in the box.",
+        "The ball is on the box.",
+        "She is at school.",
+        "She is under the table.",
+        "The cat is next to the box."
+      ]
+    },
+    {
+      "p": 78,
+      "title": "ຕົວຢ່າງ (in front of, behind, between, near, far from)",
+      "ex": [
+        "The elephant is in front of the chair.",
+        "The cat is behind the box.",
+        "The dog is between the balls.",
+        "The apple is near the book.",
+        "The bird is far from the house."
+      ]
+    }
+  ],
+  "13": [
+    {
+      "p": 85,
+      "title": "ການສະແດງຄວາມເປັນເຈົ້າຂອງ",
+      "lines": [
+        "ເຮົາສາມາດສະແດງຄວາມເປັນເຈົ້າຂອງ ໂດຍການນຳໃຊ້ ຄຳແທນນາມ (my/your/...) ແລະ 's."
+      ]
+    },
+    {
+      "p": 86,
+      "title": "ໃຊ້ຄຳແທນນາມສະແດງຄວາມເປັນເຈົ້າຂອງ (my, your...)",
+      "lines": [
+        "ວາງໄວ້ທາງໜ້າຄຳນາມ ເພື່ອບົ່ງບອກວ່າເປັນເຈົ້າຂອງຂອງຫຍັງ."
+      ],
+      "table": {
+        "headers": [
+          "Subject",
+          "Possessive",
+          "ຄຳອ່ານ"
+        ],
+        "rows": [
+          [
+            "I",
+            "my",
+            "(ມາຍ)"
+          ],
+          [
+            "You",
+            "your",
+            "(ຢົວ)"
+          ],
+          [
+            "We",
+            "our",
+            "(ອາວ ເວີຣ໌)"
+          ],
+          [
+            "They",
+            "their",
+            "(ແດຣ໌ ເອີຣ໌)"
+          ],
+          [
+            "He",
+            "his",
+            "(ຮິສ)"
+          ],
+          [
+            "She",
+            "her",
+            "(ເຮີ)"
+          ],
+          [
+            "It",
+            "its",
+            "(ອິທສ໌)"
+          ]
+        ]
+      },
+      "ex": [
+        "This is my car."
+      ]
+    },
+    {
+      "p": 87,
+      "title": "ໃຊ້ 's ເພື່ອສະແດງຄວາມເປັນເຈົ້າຂອງ",
+      "lines": [
+        "ຕື່ມ 's ຕິດກັບຊື່ໃດໜຶ່ງ ແລ້ວວາງໄວ້ທາງໜ້າຄຳນາມ ເພື່ອບົ່ງບອກວ່າເປັນເຈົ້າຂອງຂອງຫຍັງ."
+      ],
+      "ex": [
+        "Jane's family have 5 people.",
+        "I know Peter's mother.",
+        "Jack's car is new.",
+        "My sister is a doctor.",
+        "This is your father."
+      ]
+    }
+  ],
+  "14": [
+    {
+      "p": 91,
+      "title": "ຄຳບອກປະລິມານແມ່ນຫຍັງ?",
+      "lines": [
+        "ຄຳບອກປະລິມານ ແມ່ນຄຳທີ່ໃຊ້ວາງທາງໜ້າຄຳນາມ ເພື່ອກະຕວງປະລິມານ (ທີ່ບໍ່ຊັດເຈນ)."
+      ],
+      "ex": [
+        "I have many friends.",
+        "There is a little water."
+      ]
+    },
+    {
+      "p": 92,
+      "title": "ຕາຕະລາງຄຳບອກປະລິມານ (Ep1)",
+      "table": {
+        "headers": [
+          "ຄຳບອກປະລິມານ",
+          "ຄຳອ່ານ",
+          "ຄຳແປ",
+          "ໃຊ້ກັບ..."
+        ],
+        "rows": [
+          [
+            "a few",
+            "(ອະ ຟິວ)",
+            "ໜ້ອຍໜຶ່ງ (ສອງສາມອັນ)",
+            "ນາມນັບໄດ້"
+          ],
+          [
+            "a little",
+            "(ອະ ລິ ໂທ)",
+            "ໜ້ອຍໜຶ່ງ",
+            "ນາມນັບບໍ່ໄດ້"
+          ],
+          [
+            "many",
+            "(ເມ ນີ)",
+            "ຫຼາຍ",
+            "ນາມນັບໄດ້"
+          ],
+          [
+            "much",
+            "(ມັດຈ໌)",
+            "ຫຼາຍ",
+            "ນາມນັບບໍ່ໄດ້"
+          ],
+          [
+            "a lot of",
+            "(ອະ ລ໋ອດ ອ໋ອບ)",
+            "ຫຼາຍ",
+            "ທັງສອງ"
+          ],
+          [
+            "some",
+            "(ຊັມ)",
+            "ຈຳນວນໜຶ່ງ",
+            "ທັງສອງ"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 93,
+      "title": "ເພີ່ມເຕີມ: time & money",
+      "lines": [
+        "ຄຳວ່າ time (ເວລາ) ແລະ money (ເງິນ) ຖືກຈັດຢູ່ໃນໝວດຄຳນາມທີ່ນັບບໍ່ໄດ້! ສະນັ້ນຕື່ມ s ບໍ່ໄດ້."
+      ],
+      "ex": [
+        "I have much time.",
+        "She has a lot of money."
+      ]
+    },
+    {
+      "p": 94,
+      "title": "a few & a little",
+      "ex": [
+        "She has a few friends in the city. (ນາມນັບໄດ້)",
+        "I drink a little milk. (ນາມນັບບໍ່ໄດ້)"
+      ]
+    },
+    {
+      "p": 95,
+      "title": "many & much",
+      "ex": [
+        "There are many students in my class. (ນາມນັບໄດ້)",
+        "There is much coffee. (ນາມນັບບໍ່ໄດ້)"
+      ]
+    },
+    {
+      "p": 96,
+      "title": "a lot of (ໃຊ້ໄດ້ທັງສອງ)",
+      "lines": [
+        "ບໍ່ຮູ້ວ່າຈະໃຊ້ many ຫຼື much ດີ → ໃຊ້ a lot of ໄປເລີຍ ເພາະວ່າມັນໄດ້ທັງສອງ."
+      ],
+      "ex": [
+        "There are a lot of students in my class.",
+        "I have a lot of money."
+      ]
+    },
+    {
+      "p": 97,
+      "title": "some (ໃຊ້ໄດ້ທັງສອງ)",
+      "ex": [
+        "I want some pencils.",
+        "I want some water."
+      ]
+    }
+  ],
+  "15": [
+    {
+      "p": 101,
+      "title": "ຄຳບອກປະລິມານ (Ep2): all, most, more, enough",
+      "lines": [
+        "ໃຊ້ໄດ້ທັງນາມນັບໄດ້ ແລະ ນາມນັບບໍ່ໄດ້ (ລະວັງ: ນາມນັບໄດ້ຕື່ມ s/es ເປັນຈຳນວນຫຼາຍ, ນາມນັບບໍ່ໄດ້ຕື່ມບໍ່ໄດ້)."
+      ],
+      "table": {
+        "headers": [
+          "ຄຳ",
+          "ຄຳອ່ານ",
+          "ຄຳແປ"
+        ],
+        "rows": [
+          [
+            "all",
+            "(ອອລ)",
+            "ທັງໝົດ"
+          ],
+          [
+            "most",
+            "(ໂມສ໌ທ໌)",
+            "ສ່ວນຫຼາຍ"
+          ],
+          [
+            "more",
+            "(ມໍ ຣ໌)",
+            "ຫຼາຍຂຶ້ນ, ຫຼາຍກວ່າ"
+          ],
+          [
+            "enough",
+            "(ອີ່ ນັຟ໌)",
+            "ພຽງພໍ"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 102,
+      "title": "all & most",
+      "ex": [
+        "All apples are green.",
+        "I study English all day.",
+        "Most people are from Laos.",
+        "Most water is dirty."
+      ]
+    },
+    {
+      "p": 103,
+      "title": "more & enough",
+      "ex": [
+        "She has more friends in the city.",
+        "I need more water.",
+        "There are enough cars for you.",
+        "Jane has enough time and money."
+      ]
+    }
+  ],
+  "16": [
+    {
+      "p": 107,
+      "title": "How many ...? (ນາມນັບໄດ້)",
+      "lines": [
+        "ໂຄງສ້າງ: How many + ນາມຈຳນວນຫຼາຍ + ສິ່ງທີ່ຈະເວົ້າຕໍ່ ...?",
+        "ແປວ່າ: ຫຼາຍປານໃດ / ຈັກອັນ?"
+      ],
+      "ex": [
+        "How many cars do you have?",
+        "How many people are there in your family?",
+        "How many boyfriends does she have?",
+        "How many students are there in the classroom?"
+      ]
+    },
+    {
+      "p": 108,
+      "title": "How much ...? (ນາມນັບບໍ່ໄດ້)",
+      "lines": [
+        "ໂຄງສ້າງ: How much + ນາມຈຳນວນໜ້ອຍ (ນັບບໍ່ໄດ້) + ສິ່ງທີ່ຈະເວົ້າຕໍ່ ...?",
+        "ແປວ່າ: ຫຼາຍປານໃດ?"
+      ],
+      "ex": [
+        "How much money do you have?",
+        "How much water is there?",
+        "How much sugar do you want?",
+        "How much time do you have?"
+      ]
+    }
+  ],
+  "17": [
+    {
+      "p": 112,
+      "title": "ກົດຂອງໂມງ (5 ຂໍ້)",
+      "lines": [
+        "1. ອ່ານຕາມຮູບ: ຊົ່ວໂມງ : ນາທີ",
+        "2. ອ່ານຕາມເລກເລີຍ (ເລກທີ່ເຄີຍຮຽນມາ).",
+        "3. ຍົກເວັ້ນຕົງ (:00) ໃຫ້ໃຊ້ o'clock (ໂອ ຄລ໋ອກ) ຫຼື ບໍ່ໃສ່ກໍໄດ້.",
+        "4. ຖ້ານາທີບໍ່ຮອດ 10 (ມີເລກ 0 ຂັ້ນກາງ) ໃຫ້ໃຊ້ oh ຂັ້ນກາງ.",
+        "5. ເຖິງຈະຂຽນເລກກາຍ 12 ກໍຕາມ ແມ່ນໃຫ້ໄລ່ກັບມາເປັນເລກ 1–12."
+      ],
+      "ex": [
+        "8:45 → eight forty-five",
+        "10:20 → ten twenty",
+        "10:30 → ten thirty",
+        "7:00 → seven o'clock",
+        "11:05 → eleven oh five",
+        "05:05 → five oh five",
+        "20:15 → eight fifteen"
+      ]
+    },
+    {
+      "p": 113,
+      "title": "ຖາມ ແລະ ບອກເວລາ",
+      "lines": [
+        "• ຖາມເວລາ: What time is it now?",
+        "• ບອກເວລາ: It's ... (It is ...)"
+      ]
+    }
+  ],
+  "18": [
+    {
+      "p": 116,
+      "title": "ຄຳເຊື່ອມພື້ນຖານ (Basic Prepositions)",
+      "lines": [
+        "ຄຳເຊື່ອມ ແມ່ນຄຳທີ່ໃຊ້ເຊື່ອມຄຳນາມ ຫຼື ຄຳແທນນາມເຂົ້າກັບປະໂຫຍກ ເພື່ອສະແດງເຖິງ ຈຸດມຸ່ງໝາຍ, ເວລາ, ສະຖານທີ່ ແລະ ອື່ນໆ."
+      ],
+      "ex": [
+        "I go to school.",
+        "I am with you.",
+        "I go to school by car."
+      ]
+    },
+    {
+      "p": 117,
+      "title": "ຕາຕະລາງ 10 ຄຳເຊື່ອມພື້ນຖານ",
+      "table": {
+        "headers": [
+          "Preposition",
+          "ຄຳອ່ານ",
+          "ຄວາມໝາຍໃກ້ຄຽງ"
+        ],
+        "rows": [
+          [
+            "1. to",
+            "(ທູ)",
+            "ໄປເຖິງ, ໄປ, ສູ່"
+          ],
+          [
+            "2. with",
+            "(ວິທ໌)",
+            "ກັບ, ພ້ອມກັບ, ນຳ"
+          ],
+          [
+            "3. of",
+            "(ອ໋ອຟ)",
+            "ຂອງ"
+          ],
+          [
+            "4. about",
+            "(ອະເບົ້າທ໌)",
+            "ກ່ຽວກັບ, ປະມານ"
+          ],
+          [
+            "5. around",
+            "(ອະຣາວນ໌ດ໌)",
+            "ແຖວໆ, ປະມານ"
+          ],
+          [
+            "6. at",
+            "(ແອັດ ທ໌)",
+            "ຢູ່ທີ່, ຕອນ"
+          ],
+          [
+            "7. over",
+            "(ໂອເວີ ຣ໌)",
+            "ເກີນ, ຫຼາຍກວ່າ"
+          ],
+          [
+            "8. by",
+            "(ບາຍ)",
+            "ດ້ວຍ, ໂດຍ"
+          ],
+          [
+            "9. out (of)",
+            "(ເອົ້າທ໌)",
+            "ອອກ(ນອກ), ຢູ່ນອກ"
+          ],
+          [
+            "10. for",
+            "(ຟໍຣ໌)",
+            "ສຳລັບ, ເພື່ອ, ໃຫ້"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 118,
+      "title": "ຕົວຢ່າງ: to, with, of, about, around",
+      "ex": [
+        "to: I give money to you. / I walk to the market today.",
+        "with: I live with my parents. / I eat pizza with seafood.",
+        "of: I like the color of your car. / He is the director of this school.",
+        "about: They talk about English. / There are about 10 people.",
+        "around: My son is playing around here. / This pizza is around $20."
+      ]
+    },
+    {
+      "p": 123,
+      "title": "ຕົວຢ່າງ: at, over, by, out (of), for",
+      "ex": [
+        "at: I am at school. / I get up at 7:00.",
+        "over: There are over 20 students. / It is over the limit.",
+        "by: I go to school by bicycle. / I study English by watching movies.",
+        "out (of): I'm looking out of the window. / I will go out.",
+        "for: I have money for you. / I go to the market for food."
+      ]
+    }
+  ],
+  "19": [
+    {
+      "p": 130,
+      "title": "Object Pronouns (ຕົວປະກອບ / ຜູ້ຖືກກະທຳ)",
+      "lines": [
+        "• ຕາມຫຼັງຄຳກຳມະໂດຍກົງ: I love you. / You love me.",
+        "• ຕາມຫຼັງຄຳເຊື່ອມ: I go to school with him. / This is for me."
+      ]
+    },
+    {
+      "p": 131,
+      "title": "ຕາຕະລາງປຽບທຽບ Subject / Possessive / Object",
+      "table": {
+        "headers": [
+          "ປະທານ",
+          "ເຈົ້າຂອງ",
+          "ຕົວປະກອບ",
+          "ຄຳອ່ານ"
+        ],
+        "rows": [
+          [
+            "I",
+            "my",
+            "me",
+            "(ມີ)"
+          ],
+          [
+            "You",
+            "your",
+            "you",
+            "(ຢູ)"
+          ],
+          [
+            "We",
+            "our",
+            "us",
+            "(ອັສ໌)"
+          ],
+          [
+            "They",
+            "their",
+            "them",
+            "(ເດັມ)"
+          ],
+          [
+            "He",
+            "his",
+            "him",
+            "(ຮິມ)"
+          ],
+          [
+            "She",
+            "her",
+            "her",
+            "(ເຮີ)"
+          ],
+          [
+            "It",
+            "its",
+            "it",
+            "(ອິທ໌)"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 132,
+      "title": "ສະຫຼຸບການນຳໃຊ້ທັງ 3 ຮູບ",
+      "lines": [
+        "• ຕົວປະທານ (Subject): ຢູ່ໜ້າສຸດ ມີໜ້າທີ່ເຮັດຫຍັງບາງຢ່າງ — She has a book.",
+        "• ເຈົ້າຂອງ (Possessive): ວາງຢູ່ໜ້າຄຳນາມ (ຕ້ອງມີນາມຕາມມາ) — I like your house.",
+        "• ຕົວປະກອບ (Object): ຜູ້ຖືກກະທຳ ຕາມຫຼັງຄຳກຳມະ ແລະ ຄຳເຊື່ອມ — She's talking about us."
+      ]
+    }
+  ],
+  "20": [
+    {
+      "p": 136,
+      "title": "ຄວາມຮູ້ພື້ນຖານກ່ຽວກັບກາລະ (V1 / V2 / V3)",
+      "ex": [
+        "V1 (Present): I study English every day.",
+        "V2 (Past): I studied English yesterday.",
+        "V3 (Perfect): I have studied English since 2015."
+      ]
+    },
+    {
+      "p": 137,
+      "title": "Present Simple (+) : S + V1 + O",
+      "ex": [
+        "I live in Vientiane Capital.",
+        "We are at home every day.",
+        "Peter and I walk to school together.",
+        "She works at the bank."
+      ]
+    },
+    {
+      "p": 138,
+      "title": "ໂຄງສ້າງປະໂຫຍກບອກເລົ່າ",
+      "table": {
+        "headers": [
+          "Subject",
+          "Verb",
+          "Example"
+        ],
+        "rows": [
+          [
+            "I / You / We / They",
+            "play / go",
+            "I play games. / They go to school."
+          ],
+          [
+            "He / She / It",
+            "plays / goes",
+            "He plays games. / She goes to school."
+          ]
+        ]
+      }
+    },
+    {
+      "p": 139,
+      "title": "ກົດການຕື່ມ -es (ລົງທ້າຍ o / x / sh / ch / ss)",
+      "table": {
+        "headers": [
+          "Verb",
+          "He/She/It",
+          "Example"
+        ],
+        "rows": [
+          [
+            "go",
+            "goes",
+            "He goes home at 8:00."
+          ],
+          [
+            "fix",
+            "fixes",
+            "Peter fixes his car."
+          ],
+          [
+            "wash",
+            "washes",
+            "Jane washes her hair."
+          ],
+          [
+            "touch",
+            "touches",
+            "My mom touches my phone."
+          ],
+          [
+            "miss",
+            "misses",
+            "He misses his girlfriend."
+          ],
+          [
+            "do",
+            "does",
+            "My son does his homework."
+          ]
+        ]
+      }
+    },
+    {
+      "p": 140,
+      "title": "ກົດການລົງທ້າຍດ້ວຍ y",
+      "lines": [
+        "• ໜ້າ y ເປັນພະຍັນຊະນະ: ປ່ຽນ y ເປັນ i ແລ້ວຕື່ມ es.",
+        "• ໜ້າ y ເປັນສະຫຼະ (a, e, i, o, u): ຕື່ມ s ປົກກະຕິ."
+      ],
+      "ex": [
+        "study → studies (My brother studies English.)",
+        "try → tries (She tries Lao food.)",
+        "play → plays (He plays football.)",
+        "stay → stays (My father stays at a hotel.)"
+      ]
+    },
+    {
+      "p": 141,
+      "title": "ກໍລະນີປ່ຽນຮູບ & ຕື່ມ s ປົກກະຕິ",
+      "ex": [
+        "have → has (She has a book.)",
+        "speak → speaks (John speaks English well.)",
+        "work → works (My father works here.)"
+      ]
+    }
+  ],
+  "21": [
+    {
+      "p": 144,
+      "title": "ทบทวนໂຄງສ້າງກິລິຍາ (Present Simple)",
+      "lines": [
+        "• I / You / We / They + V1 (play / go)",
+        "• He / She / It + V1-s/es (plays / goes)",
+        "ຄຳກຳມະທີ່ໃຊ້ເລື້ອຍໆທັງ 50 ຄຳ (ພ້ອມຄຳອ່ານ ແລະ ສຽງ) ຢູ່ໃນແທັບ ຄຳສັບ ຂອງບົດນີ້ແລ້ວ."
+      ]
+    }
+  ],
+  "22": [
+    {
+      "p": 151,
+      "title": "ຄຳບອກຄວາມຖີ່ (Adverb of Frequency)",
+      "lines": [
+        "ເພີ່ມຄວາມຖີ່ເຂົ້າມາຂະຫຍາຍຄຳກຳມະ (ວາງໄວ້ໜ້າຄຳກຳມະຫຼັກ)."
+      ],
+      "ex": [
+        "I listen to music. → I always listen to music."
+      ]
+    },
+    {
+      "p": 152,
+      "title": "7 ຄຳບອກຄວາມຖີ່",
+      "table": {
+        "headers": [
+          "Adverb",
+          "ຄຳອ່ານ",
+          "ຄຳແປ"
+        ],
+        "rows": [
+          [
+            "1. always",
+            "(ອໍ ເວ ສ໌)",
+            "ຕະຫຼອດ, ເປັນປະຈຳ"
+          ],
+          [
+            "2. usually",
+            "(ຢູສ ຊົວ ລີ່)",
+            "ປົກກະຕິ"
+          ],
+          [
+            "3. normally",
+            "(ນໍ ມໍ ລີ່)",
+            "ປົກກະຕິ"
+          ],
+          [
+            "4. often",
+            "(ອ໋ອຟ ເຟິນ)",
+            "ເລື້ອຍໆ"
+          ],
+          [
+            "5. sometimes",
+            "(ຊັມ ໄທມສ໌)",
+            "ບາງຄັ້ງບາງຄາວ"
+          ],
+          [
+            "6. ever",
+            "(ແອຟ໌ ເວີ)",
+            "ເຄີຍ"
+          ],
+          [
+            "7. never",
+            "(ແນຟ໌ ເວີ)",
+            "ບໍ່ເຄີຍ"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 153,
+      "title": "ຕົວຢ່າງການນຳໃຊ້ (always – never)",
+      "ex": [
+        "always: I always cook dinner for my family. / She always makes me sad.",
+        "usually: They usually give me some money. / She usually comes to school late.",
+        "normally: We normally go to study English. / Normally, I study English at home.",
+        "often: My mother often sleeps late. / I often go to school by motorbike.",
+        "sometimes: I sometimes drink beer with my friends. / Sometimes, she makes a cake for us.",
+        "ever: I ever try Lao food. / Do you ever study Japanese?",
+        "never: He never has a cat. / You never think about me."
+      ]
+    }
+  ],
+  "23": [
+    {
+      "p": 164,
+      "title": "ສຳນວນບົ່ງບອກເວລາ (Time Expressions)",
+      "table": {
+        "headers": [
+          "ຄຳເຊື່ອມ",
+          "ສຳນວນຕົວຢ່າງ"
+        ],
+        "rows": [
+          [
+            "in ...",
+            "in the morning / in the afternoon / in the evening"
+          ],
+          [
+            "on ...",
+            "on Wednesday / on Monday / on the weekend"
+          ],
+          [
+            "at ...",
+            "at 5:00 / at night"
+          ],
+          [
+            "every ...",
+            "every day / every week / every month"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 165,
+      "title": "ການປະສົມກັນ: ຄຳບອກຄວາມຖີ່ + ສຳນວນບອກເວລາ",
+      "ex": [
+        "I always read books at night.",
+        "Normally, she studies Japanese on the weekend."
+      ]
+    }
+  ],
+  "24": [
+    {
+      "p": 170,
+      "title": "Present Simple (-) ໂຄງສ້າງປະຕິເສດ",
+      "lines": [
+        "ໝາຍເຫດ: ເມື່ອໃຊ້ doesn't ກັບ He / She / It ແລ້ວ ຈະບໍ່ຕື່ມ s/es ໃສ່ທ້າຍ Verb ອີກ!"
+      ],
+      "table": {
+        "headers": [
+          "Subject",
+          "Negative",
+          "Verb 1"
+        ],
+        "rows": [
+          [
+            "I / You / We / They",
+            "don't (do not)",
+            "read a book."
+          ],
+          [
+            "He / She / It",
+            "doesn't (does not)",
+            "read a book."
+          ]
+        ]
+      }
+    },
+    {
+      "p": 171,
+      "title": "ຕົວຢ່າງປະໂຫຍກປະຕິເສດ (-)",
+      "ex": [
+        "I don't eat papaya salad.",
+        "He doesn't have a child.",
+        "Jane and Sofia don't like to play football.",
+        "I don't always visit my parents.",
+        "Jane doesn't exercise in the morning."
+      ]
+    }
+  ],
+  "25": [
+    {
+      "p": 176,
+      "title": "Present Simple (? – Yes/No)",
+      "lines": [
+        "ໂຄງສ້າງ: Do / Does + S + V1 ...?",
+        "ໝາຍເຫດ: He / She / It ບໍ່ຕື່ມ s/es ໃສ່ທ້າຍ Verb ອີກ!"
+      ],
+      "ex": [
+        "Do you like to eat noodle soup?",
+        "Does she teach your class?",
+        "Does your brother have a computer?"
+      ]
+    },
+    {
+      "p": 179,
+      "title": "ຕາຕະລາງຄຳຖາມ & ຄຳຕອບສັ້ນ",
+      "table": {
+        "headers": [
+          "Aux",
+          "Subject",
+          "Verb",
+          "Short Answer"
+        ],
+        "rows": [
+          [
+            "Do",
+            "I / you / we / they",
+            "read a book?",
+            "Yes, I do. / No, I don't."
+          ],
+          [
+            "Does",
+            "he / she / it",
+            "read a book?",
+            "Yes, he does. / No, he doesn't."
+          ]
+        ]
+      }
+    },
+    {
+      "p": 180,
+      "title": "ປະສົມຄຳບອກຄວາມຖີ່ & ສຳນວນເວລາ",
+      "ex": [
+        "Do you usually walk to school?",
+        "Does Peter get up late in the morning?"
+      ]
+    }
+  ],
+  "26": [
+    {
+      "p": 184,
+      "title": "Wh- Questions ແມ່ນຫຍັງ?",
+      "lines": [
+        "ແມ່ນຄຳຖາມທີ່ຖາມຫາຂໍ້ມູນ ແລະ ຈະຕອບຂໍ້ມູນຍາວ (ບໍ່ແມ່ນ Yes/No)."
+      ],
+      "ex": [
+        "Where do you live?",
+        "What does she do?",
+        "Why do you learn English?"
+      ]
+    },
+    {
+      "p": 185,
+      "title": "10 Wh- Question Words",
+      "table": {
+        "headers": [
+          "Wh-",
+          "ຄຳອ່ານ",
+          "ຄຳແປ"
+        ],
+        "rows": [
+          [
+            "1. What",
+            "(ວ໋ອທ໌)",
+            "ຫຍັງ, ອັນໃດ"
+          ],
+          [
+            "2. Where",
+            "(ແວຣ໌)",
+            "ຢູ່ໃສ, ບ່ອນໃດ"
+          ],
+          [
+            "3. When",
+            "(ເວັນ)",
+            "ເມື່ອໃດ, ຕອນໃດ"
+          ],
+          [
+            "4. What time",
+            "(ວ໋ອດໄທມ໌)",
+            "ຈັກໂມງ"
+          ],
+          [
+            "5. What + N.",
+            "...",
+            "...ໃດ, ...ຫຍັງ"
+          ],
+          [
+            "6. Why",
+            "(ວາຍ)",
+            "ເປັນຫຍັງ, ຍ້ອນຫຍັງ"
+          ],
+          [
+            "7. Who",
+            "(ຮູ)",
+            "ໃຜ, ຜູ້ໃດ"
+          ],
+          [
+            "8. How",
+            "(ຮ່າວ)",
+            "ແນວໃດ, ຈັ່ງໃດ"
+          ],
+          [
+            "9. How many + N.",
+            "(ຮາວເມນີ)",
+            "ຫຼາຍປານໃດ, ຈັກອັນ (ນັບໄດ້)"
+          ],
+          [
+            "10. How much + N.",
+            "(ຮາວມັຈ໌)",
+            "ຫຼາຍປານໃດ, ຊ່ຳໃດ (ນັບບໍ່ໄດ້)"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 187,
+      "title": "ຕົວຢ່າງ (What – How much)",
+      "ex": [
+        "What do you want? / What does he eat?",
+        "Where do you want to go?",
+        "When do you do homework?",
+        "What time do you get up?",
+        "What sport do you play?",
+        "Why does she look at me?",
+        "Who do you go to school with?",
+        "How do you go to work? → I go to work by car.",
+        "How many people do you see?",
+        "How much water do you drink?"
+      ]
+    }
+  ],
+  "27": [
+    {
+      "p": 200,
+      "title": "ໂຄງສ້າງ Wh- Present Simple Question",
+      "table": {
+        "headers": [
+          "Wh-",
+          "do/does",
+          "Subject",
+          "Verb 1"
+        ],
+        "rows": [
+          [
+            "What / Where / When / Why / How / Who / How many / How much",
+            "do",
+            "I / you / we / they",
+            "V1 ... ?"
+          ],
+          [
+            "What / Where / When / Why / How / Who / How many / How much",
+            "does",
+            "he / she / it",
+            "V1 ... ?"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 201,
+      "title": "10 ຕົວຢ່າງການຖາມ ແລະ ຕອບ",
+      "ex": [
+        "1. What do you want? → I want a new computer.",
+        "2. What time does she get up? → She gets up at 7:15.",
+        "3. What language do you speak? → I speak English and Lao.",
+        "4. Where do you usually go? → I usually go to the temple.",
+        "5. When does your mother finish housework? → She finishes housework in the evening.",
+        "6. Who do you always visit? → I always visit my grandparents.",
+        "7. How do you travel to Korea? → I travel to Korea by plane.",
+        "8. Why do you study English? → Because I want to have a good job.",
+        "9. How many brothers do you have? → I have two brothers.",
+        "10. How much sugar do you want? → I want a little sugar."
+      ]
+    }
+  ],
+  "28": [
+    {
+      "p": 209,
+      "title": "early / late (ໄວ / ສວາຍ, ຊ້າ — ອະທິບາຍສະພາບການ)",
+      "lines": [
+        "ຝຶກແຕ່ງປະໂຫຍກຕາມແບບຮຽນ:"
+      ],
+      "ex": [
+        "1. ຂ້ອຍລຸກນອນເຊົ້າ.",
+        "2. ຂ້ອຍເຂົ້ານອນເດິກ.",
+        "3. ນາງມາຮອດເຮືອນໄວ.",
+        "4. ຂ້ອຍມາໂຮງຮຽນຊ້າເປັນປົກກະຕິ.",
+        "5. ຂ້ອຍບໍ່ເຄີຍອອກບ້ານໄວ.",
+        "6. ລາວ(ຜຊ)ໄປວຽກຊ້າຕະຫຼອດເລີຍ."
+      ]
+    },
+    {
+      "p": 210,
+      "title": "fast / slowly (ໄວ, ວ່ອງໄວ / ຊ້າ — ອະທິບາຍການກະທຳ)",
+      "lines": [
+        "ຄຳສັບກິດຈະວັດປະຈຳວັນທັງ 20 ຄຳຢູ່ໃນແທັບ ຄຳສັບ ຂອງບົດນີ້ແລ້ວ."
+      ],
+      "ex": [
+        "2. ລາວ(ຜຍ)ເວົ້າໄວ.",
+        "3. ຂ້ອຍເຮັດວຽກຊ້າ.",
+        "4. ຂ້ອຍກິນເຂົ້າເຊົ້າໄວ.",
+        "5. ຂ້ອຍກິນໄວ.",
+        "6. ຂ້ອຍມາຮອດບ້ານຊ້າ."
+      ]
+    }
+  ],
+  "29": [
+    {
+      "p": 212,
+      "title": "Before, After, When, If (ປະໂຫຍກຊ້ອນ)",
+      "lines": [
+        "ເປັນການເອົາສອງປະໂຫຍກມາປະສົມກັນໃຫ້ມີຄວາມໝາຍເພີ່ມເຕີມ.",
+        "• ຖ້າເອົາປະໂຫຍກທີ່ມີຄຳຕໍ່ໄວ້ໜ້າ → ໃສ່ໝາຍຈຸດ (,) ຢູ່ກາງ.",
+        "• ຖ້າເອົາໄວ້ກາງ → ບໍ່ຕ້ອງໃສ່ໝາຍຈຸດ.",
+        "• ຖ້າໃຊ້ If (ຖ້າ, ສົມມຸດ) → ປະໂຫຍກຕໍ່ໄປຈະມີ will (ຈະ)."
+      ],
+      "table": {
+        "headers": [
+          "ຄຳຕໍ່",
+          "ຄຳອ່ານ",
+          "ຄຳແປ"
+        ],
+        "rows": [
+          [
+            "After",
+            "(ອັຟ ເຕີ)",
+            "ຫຼັງຈາກ, ຫຼັງ"
+          ],
+          [
+            "Before",
+            "(ບີ ຟໍລ໌)",
+            "ກ່ອນ"
+          ],
+          [
+            "When",
+            "(ເວັນ)",
+            "ຕອນທີ່, ເມື່ອທີ່"
+          ],
+          [
+            "If ..., will ...",
+            "(ອີຟ໌)",
+            "ຖ້າ, ສົມມຸດວ່າ"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 214,
+      "title": "ຕົວຢ່າງການນຳໃຊ້ Before, After, When, If",
+      "ex": [
+        "Before she goes to sleep, she likes to drink water.",
+        "I eat breakfast before I leave home.",
+        "After I finish school, I like to play sports.",
+        "When I drive, I like to listen to music.",
+        "I usually travel when I have enough money.",
+        "If I have more money, I will buy a new car.",
+        "I will help you if I have time tomorrow."
+      ]
+    }
+  ],
+  "30": [
+    {
+      "p": 221,
+      "title": "want, need, like, love",
+      "lines": [
+        "• + Noun (n.): I like football.",
+        "• + to + Verb (V1): I like to play football."
+      ],
+      "table": {
+        "headers": [
+          "Verb",
+          "+ Noun",
+          "+ to + Verb"
+        ],
+        "rows": [
+          [
+            "want (ຕ້ອງການ, ຢາກ)",
+            "He wants some water.",
+            "He wants to drink some water."
+          ],
+          [
+            "need (ຈຳເປັນຕ້ອງ)",
+            "She needs money.",
+            "She needs to make money."
+          ],
+          [
+            "like (ມັກ)",
+            "I like ice-cream.",
+            "I like to eat ice-cream."
+          ],
+          [
+            "love (ຮັກ)",
+            "I love Vangvieng.",
+            "I love to visit Vangvieng."
+          ]
+        ]
+      }
+    }
+  ],
+  "31": [
+    {
+      "p": 227,
+      "title": "but / so / because",
+      "lines": [
+        "ວາງໄວ້ກາງປະໂຫຍກ ເພື່ອເຊື່ອມສອງປະໂຫຍກເຂົ້າກັນ."
+      ],
+      "table": {
+        "headers": [
+          "ຄຳຕໍ່",
+          "ຄຳອ່ານ",
+          "ຄຳແປ",
+          "ຄວາມໝາຍ"
+        ],
+        "rows": [
+          [
+            "but",
+            "(ບັທ໌)",
+            "ແຕ່ວ່າ",
+            "ບອກຂໍ້ຂັດແຍ້ງ"
+          ],
+          [
+            "so",
+            "(ໂຊວ໌)",
+            "ສະນັ້ນ",
+            "ຜົນຕາມມາ"
+          ],
+          [
+            "because",
+            "(ບີ ຄອສ໌)",
+            "ເພາະວ່າ",
+            "ບອກເຫດ"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 228,
+      "title": "ຕົວຢ່າງການນຳໃຊ້",
+      "ex": [
+        "A lot of people have money but they don't have time.",
+        "I want to have a good future so I study English.",
+        "I like Jenny because she is a good person.",
+        "I have a piano but I don't know how to play it.",
+        "I am sick so I can't play football."
+      ]
+    }
+  ],
+  "32": [
+    {
+      "p": 234,
+      "title": "just & still",
+      "lines": [
+        "ມັກເຫັນຢູ່ໜ້າ Verb to Do (ຄຳກຳມະທົ່ວໄປ) ແລະ ຢູ່ຫຼັງ Verb to Be (am/is/are)."
+      ],
+      "table": {
+        "headers": [
+          "Word",
+          "ຄຳອ່ານ",
+          "ຄຳແປ"
+        ],
+        "rows": [
+          [
+            "just",
+            "(ຈັດ ສ໌ທ໌)",
+            "ພຽງແຄ່, ເທົ່ານັ້ນ"
+          ],
+          [
+            "still",
+            "(ສະຕຽວ)",
+            "ຍັງ, ຍັງຄົງ"
+          ]
+        ]
+      },
+      "ex": [
+        "I just want to tell you something.",
+        "I just don't understand why you love her.",
+        "I am just happy with myself.",
+        "I still love you.",
+        "I know she doesn't love me but I still wait for her.",
+        "My grandfather is still young."
+      ]
+    }
+  ],
+  "33": [
+    {
+      "p": 238,
+      "title": "then = next (ຫຼັງຈາກນັ້ນ, ຖັດໄປ)",
+      "lines": [
+        "ໃຊ້ then ແທນ next ທີ່ເປັນລຳດັບເຫດການຕໍ່ກັນ (ພາສາເວົ້າມັກໃຊ້ and then)."
+      ],
+      "ex": [
+        "I get up early, then I make breakfast.",
+        "I finish school, then I go home.",
+        "We buy a car, and then we also buy a plane."
+      ]
+    },
+    {
+      "p": 239,
+      "title": "If ..., then ... (ຄັນຊັ້ນ, ຖ້າເປັນຈັ່ງຊັ້ນ...)",
+      "ex": [
+        "If you love food, then you will love this restaurant.",
+        "If you need money, then you must go to work.",
+        "A: I am not hungry. → B: OK. Then, I will just get a coffee for you."
+      ]
+    }
+  ],
+  "34": [
+    {
+      "p": 243,
+      "title": "ປະສົມຄຳແທນນາມ: something / someone / anything ...",
+      "table": {
+        "headers": [
+          "Prefix",
+          "+ thing (ສິ່ງຂອງ)",
+          "+ one (ຄົນ)"
+        ],
+        "rows": [
+          [
+            "some- (ບາງ...)",
+            "something",
+            "someone"
+          ],
+          [
+            "any- (ໃດໆ)",
+            "anything",
+            "anyone"
+          ],
+          [
+            "every- (ທຸກໆ)",
+            "everything",
+            "everyone"
+          ],
+          [
+            "no- (ບໍ່ມີ)",
+            "nothing",
+            "no one"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 244,
+      "title": "ຫຼັກການນຳໃຊ້ (+ / - / ?)",
+      "lines": [
+        "• ບອກເລົ່າ (+): some... | every... | no...",
+        "• ປະຕິເສດ (-) & ຄຳຖາມ (?): any..."
+      ],
+      "ex": [
+        "I have something to tell you.",
+        "I see everyone.",
+        "I have nothing.",
+        "I don't eat anything.",
+        "Do you see anyone?"
+      ]
+    }
+  ],
+  "35": [
+    {
+      "p": 248,
+      "title": "ຮູ້ຈັກ -ing (ກຳລັງເຮັດ, ຈະເຮັດ)",
+      "ex": [
+        "V1: I study English every day.",
+        "V.ing: I am studying English now.",
+        "V2: I studied English yesterday.",
+        "V3: I have studied English since 2015."
+      ]
+    },
+    {
+      "p": 249,
+      "title": "ຕົວຢ່າງປະໂຫຍກ -ing",
+      "ex": [
+        "She is listening to music.",
+        "He is going to school.",
+        "We are watching the movie.",
+        "I am cooking.",
+        "I am visiting Luangprabang next week.",
+        "She is driving a car now.",
+        "We are having a small party tomorrow."
+      ]
+    },
+    {
+      "p": 251,
+      "title": "ຫຼັກການຕື່ມ -ing ໃສ່ຄຳກຳມະ (4 ກົດ)",
+      "lines": [
+        "1. ຕັດ e ທີ່ລົງທ້າຍ ແລ້ວຕື່ມ ing: give → giving, write → writing, come → coming, take → taking.",
+        "2. ພະຍາງດຽວ, ມີສະຫຼະຢູ່ກາງ 1 ຕົວ → ຕື່ມພະຍັນຊະນະທ້າຍອີກ 1 ຕົວ ແລ້ວຕື່ມ ing: swim → swimming, run → running, get → getting, stop → stopping.",
+        "3. ລົງທ້າຍດ້ວຍ ie → ປ່ຽນເປັນ y ແລ້ວຕື່ມ ing: die → dying, tie → tying.",
+        "4. ນອກເໜືອຈາກນີ້ ຕື່ມ ing ໄດ້ເລີຍ: read → reading, see → seeing, teach → teaching, talk → talking."
+      ]
+    }
+  ],
+  "36": [
+    {
+      "p": 259,
+      "title": "Present Continuous: ວິທີນຳໃຊ້",
+      "lines": [
+        "ໃຊ້ກັບເຫດການທີ່ກຳລັງເກີດຕອນນີ້ ຫຼື ຈະເກີດຂຶ້ນແນ່ນອນໃນອະນາຄົດອັນໃກ້."
+      ],
+      "ex": [
+        "I am traveling to Japan.",
+        "She is making breakfast now.",
+        "I am not going to school tomorrow."
+      ]
+    },
+    {
+      "p": 260,
+      "title": "ໂຄງສ້າງບອກເລົ່າ (+) & ປະຕິເສດ (-)",
+      "table": {
+        "headers": [
+          "Subject",
+          "(+) am/is/are + V.ing",
+          "(-) am/is/are not + V.ing"
+        ],
+        "rows": [
+          [
+            "I",
+            "am sleeping",
+            "am not sleeping"
+          ],
+          [
+            "You / We / They",
+            "are speaking English",
+            "are not speaking English"
+          ],
+          [
+            "He / She / It",
+            "is visiting Pakse",
+            "is not visiting Pakse"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 263,
+      "title": "ສຳນວນເວລາ (Time Expressions)",
+      "table": {
+        "headers": [
+          "English",
+          "ຄຳອ່ານ",
+          "ຄຳແປ"
+        ],
+        "rows": [
+          [
+            "now / right now / at the moment",
+            "(ນ່າວ / ໄຣ້ ນ່າວ)",
+            "ຕອນນີ້ (ນະຕອນນີ້)"
+          ],
+          [
+            "soon",
+            "(ຊູນ)",
+            "ໄວໆນີ້"
+          ],
+          [
+            "today",
+            "(ເທິ ເດ)",
+            "ມື້ນີ້"
+          ],
+          [
+            "this evening",
+            "(ດິສ ອີຝ໌ນິງ)",
+            "ມື້ແລງນີ້"
+          ],
+          [
+            "tonight",
+            "(ເທິ ໄນທ໌)",
+            "ຄືນນີ້"
+          ],
+          [
+            "tomorrow",
+            "(ເທິ ມໍໂຣວ໌)",
+            "ມື້ອື່ນ"
+          ]
+        ]
+      }
+    }
+  ],
+  "37": [
+    {
+      "p": 268,
+      "title": "ໂຄງສ້າງຄຳຖາມ Yes/No & Wh-",
+      "lines": [
+        "• Yes/No: Is / Am / Are + S + V.ing ...?",
+        "• Wh-: Wh- + am / is / are + S + V.ing ...?"
+      ],
+      "table": {
+        "headers": [
+          "Wh-",
+          "Be",
+          "Subject",
+          "V.ing"
+        ],
+        "rows": [
+          [
+            "What / Where / When / What time / Why / Who / How",
+            "am / are / is",
+            "I / you / we / they / he / she / it",
+            "sleeping / going ... ?"
+          ]
+        ]
+      }
+    }
+  ],
+  "38": [
+    {
+      "p": 275,
+      "title": "4 ວິທີໃຊ້ to",
+      "lines": [
+        "1. ເມື່ອມີຄຳກຳມະຊ້ອນກັນ: I hope to see you next week. / He wants to help you.",
+        "2. ສຳລັບການເຄື່ອນທີ່ (go / walk / drive / run / move / fly): I am flying to Thailand on Tuesday.",
+        "3. ໄປກັບສຳນວນເວລາ (from ... to ...): We go to school from Monday to Friday.",
+        "4. ເພື່ອບອກຈຸດປະສົງ (ເພື່ອທີ່ຈະ): I go to the market to buy some food."
+      ]
+    },
+    {
+      "p": 279,
+      "title": "ສະຫຼຸບສັ້ນໆການໃຊ້ to",
+      "table": {
+        "headers": [
+          "ການນຳໃຊ້",
+          "ຕົວຢ່າງ"
+        ],
+        "rows": [
+          [
+            "ຂັ້ນຄຳກຳມະຊ້ອນກັນ",
+            "I like to eat ice-cream."
+          ],
+          [
+            "ບອກການເຄື່ອນທີ່",
+            "I always travel to Pakse."
+          ],
+          [
+            "ສຳນວນເວລາ from...to...",
+            "He works from Monday to Saturday."
+          ],
+          [
+            "ບອກຈຸດປະສົງ",
+            "I use English to communicate."
+          ]
+        ]
+      }
+    }
+  ],
+  "39": [
+    {
+      "p": 283,
+      "title": "'Verb ຊ່ວຍ' vs 'Verb ຫຼັກ'",
+      "lines": [
+        "• Verb ຊ່ວຍ: will | be going to | can | should | have to | must ...",
+        "• Verb ຫຼັກ: do | eat | go | come | sleep | get up ..."
+      ]
+    },
+    {
+      "p": 285,
+      "title": "will / won't (ຈະ / ຈະບໍ່)",
+      "table": {
+        "headers": [
+          "ຮູບແບບ",
+          "ໂຄງສ້າງ",
+          "ຕົວຢ່າງ"
+        ],
+        "rows": [
+          [
+            "ບອກເລົ່າ (+)",
+            "S + will + V.",
+            "I will go to the cinema tonight."
+          ],
+          [
+            "ປະຕິເສດ (-)",
+            "S + will not / won't + V.",
+            "They won't clean the rooms."
+          ],
+          [
+            "ຄຳຖາມ (?)",
+            "Will + S + V.?",
+            "Will you buy a gift for me?"
+          ],
+          [
+            "Wh- (?)",
+            "Wh- + will + S + V.?",
+            "What will you do this afternoon?"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 288,
+      "title": "ສຳນວນເພີ່ມເຕີມທີ່ມັກໄປກັບ will",
+      "ex": [
+        "Maybe, it will rain today.",
+        "Maybe, she will not come to the party tonight.",
+        "I think that I will try to do it one more time.",
+        "I think that I will stay at home this weekend."
+      ]
+    }
+  ],
+  "40": [
+    {
+      "p": 293,
+      "title": "be going to + V. (ຈະ — ວາງແຜນໄວ້ແລ້ວ)",
+      "table": {
+        "headers": [
+          "ຮູບແບບ",
+          "ໂຄງສ້າງ",
+          "ຕົວຢ່າງ"
+        ],
+        "rows": [
+          [
+            "ບອກເລົ່າ (+)",
+            "S + be going to + V.",
+            "I am going to finish my report tonight."
+          ],
+          [
+            "ປະຕິເສດ (-)",
+            "S + be not going to + V.",
+            "It is not going to rain this evening."
+          ],
+          [
+            "ຄຳຖາມ (?)",
+            "Be + S + going to + V.?",
+            "Are you going to visit me?"
+          ],
+          [
+            "Wh- (?)",
+            "Wh- + be + S + going to + V.?",
+            "What are you going to do tomorrow?"
+          ]
+        ]
+      }
+    }
+  ],
+  "41": [
+    {
+      "p": 300,
+      "title": "can / can't (ສາມາດ / ບໍ່ສາມາດ)",
+      "table": {
+        "headers": [
+          "ຮູບແບບ",
+          "ໂຄງສ້າງ",
+          "ຕົວຢ່າງ"
+        ],
+        "rows": [
+          [
+            "ບອກເລົ່າ (+)",
+            "S + can + V.",
+            "I can speak Chinese."
+          ],
+          [
+            "ປະຕິເສດ (-)",
+            "S + can't / cannot + V.",
+            "She can't swim."
+          ],
+          [
+            "ຄຳຖາມ (?)",
+            "Can + S + V.?",
+            "Can you speak English?"
+          ],
+          [
+            "Wh- (?)",
+            "Wh- + can + S + V.?",
+            "Where can I park my car?"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 301,
+      "title": "ຫຼັກການນຳໃຊ້ພື້ນຖານ",
+      "lines": [
+        "• ຄວາມສາມາດ (+/-/?): I can speak Vietnamese. / Can you use a computer?",
+        "• ການຂໍອະນຸຍາດ (?): Can I eat food in the class? / Can I sit down?",
+        "• ການອະນຸຍາດ (+/-): You can't open this box. / You can start today."
+      ]
+    }
+  ],
+  "42": [
+    {
+      "p": 307,
+      "title": "should / shouldn't (ຄວນຈະ / ບໍ່ຄວນຈະ)",
+      "table": {
+        "headers": [
+          "ຮູບແບບ",
+          "ໂຄງສ້າງ",
+          "ຕົວຢ່າງ"
+        ],
+        "rows": [
+          [
+            "ບອກເລົ່າ (+)",
+            "S + should + V.",
+            "You should go to see the doctor."
+          ],
+          [
+            "ປະຕິເສດ (-)",
+            "S + shouldn't / should not + V.",
+            "You shouldn't say that to me."
+          ],
+          [
+            "ຄຳຖາມ (?)",
+            "Should + S + V.?",
+            "Should we study Japanese?"
+          ]
+        ]
+      }
+    },
+    {
+      "p": 308,
+      "title": "ຫຼັກການນຳໃຊ້ພື້ນຖານ",
+      "lines": [
+        "• ສະແດງເຖິງໜ້າທີ່: You should take a pill.",
+        "• ຖາມຄຳຖາມ: Should we drink coffee or tea? / What should we do then?",
+        "• ສະເໜີຄຳແນະນຳ: We should go to the park. / You should listen to your dad.",
+        "• ໃຫ້ຄຳຄິດເຫັນ (I think ...): I think we should stay home."
+      ]
+    }
+  ],
+  "43": [
+    {
+      "p": 314,
+      "title": "have to & must (ຈຳເປັນຕ້ອງ / ຕ້ອງ)",
+      "table": {
+        "headers": [
+          "ຮູບແບບ",
+          "ໂຄງສ້າງ",
+          "ຕົວຢ່າງ"
+        ],
+        "rows": [
+          [
+            "ບອກເລົ່າ (+)",
+            "S + have/has to + V.",
+            "I have to go now. / She has to come with me."
+          ],
+          [
+            "ບອກເລົ່າ (+)",
+            "S + must + V.",
+            "He must work harder. / I must stop smoking."
+          ],
+          [
+            "ປະຕິເສດ (-)",
+            "S + don't/doesn't have to + V.",
+            "You don't have to do that for me."
+          ],
+          [
+            "ຄຳຖາມ (?)",
+            "Do/Does + S + have to + V.?",
+            "Do I have to go to school? / What does she have to do?"
+          ]
+        ]
+      }
+    }
+  ]
+};
+
+const VOCAB_USAGE = {
+  "subject": "ວາງໄວ້ໜ້າສຸດຂອງປະໂຫຍກ ເປັນຜູ້ກະທຳ · Ex: I am a student.",
+  "verb": "ວາງໄວ້ຫຼັງຕົວຕັ້ງ ບອກການກະທຳ/ສະພາບ (ຂາດບໍ່ໄດ້) · Ex: You like cake.",
+  "object": "ວາງໄວ້ຫຼັງຄຳກຳມະ ເປັນຜູ້ຖືກກະທຳ · Ex: I like English.",
+  "sentence": "ຂຶ້ນຕົ້ນດ້ວຍພິມໃຫຍ່ ແລະ ຈ້ຳເມັດ (.) ຫຼື (?) ທາງທ້າຍ · Ex: What is your name?",
+  "i": "ໃຊ້ແທນຕົວເອງ (ຂຶ້ນຕົ້ນ/ຢູ່ໃສກໍຂຽນຕົວໃຫຍ່ I) · Ex: I am happy.",
+  "you": "ໃຊ້ແທນຜູ້ຟັງ (1 ຄົນ ຫຼື ຫຼາຍຄົນ), ໃຊ້ກັບ are/V1 · Ex: You are my friend.",
+  "we": "ໃຊ້ແທນຕົວເອງ+ຄົນອື່ນ, ໃຊ້ກັບ are/V1 · Ex: We live in Laos.",
+  "they": "ໃຊ້ແທນຄົນ/ສັດ/ສິ່ງຂອງ ≥2, ໃຊ້ກັບ are/V1 · Ex: They are students.",
+  "he": "ໃຊ້ແທນຜູ້ຊາຍ 1 ຄົນ, ໃຊ້ກັບ is/V1-s/es · Ex: He is a doctor.",
+  "she": "ໃຊ້ແທນຜູ້ຍິງ 1 ຄົນ, ໃຊ້ກັບ is/V1-s/es · Ex: She is a teacher.",
+  "it": "ໃຊ້ແທນສັດ/ສິ່ງຂອງ/ອາກາດ 1 ອັນ · Ex: It is at home.",
+  "at home": "ໃຊ້ຫຼັງ is/am/are ເພື່ອບອກວ່າຢູ່ເຮືອນ · Ex: I am at home.",
+  "a student": "ໃຊ້ຫຼັງ is/am/are (1 ຄົນຕ້ອງມີ a) · Ex: She is a student.",
+  "single": "ໃຊ້ຫຼັງ is/am/are (ບໍ່ມີ a) · Ex: They are single.",
+  "at school": "ໃຊ້ຫຼັງ is/am/are ບອກວ່າຢູ່ໂຮງຮຽນ · Ex: He is at school.",
+  "at work": "ໃຊ້ຫຼັງ is/am/are ບອກວ່າຢູ່ບ່ອນເຮັດວຽກ · Ex: He is at work.",
+  "tired": "ໃຊ້ຫຼັງ is/am/are ບອກຄວາມຮູ້ສຶກເມື່ອຍ · Ex: She is tired.",
+  "happy": "ໃຊ້ຫຼັງ is/am/are ບອກຄວາມຮູ້ສຶກມີຄວາມສຸກ · Ex: We are happy.",
+  "a teacher": "ໃຊ້ຕອບ What is your job? (a + ພະຍັນຊະນະ) · Ex: I am a teacher.",
+  "a doctor": "ໃຊ້ກັບ is/am/are ເພື່ອບອກອາຊີບໝໍ · Ex: She is a doctor.",
+  "a soldier": "ໃຊ້ກັບ is/am/are ເພື່ອບອກອາຊີບທະຫານ · Ex: I am a soldier.",
+  "a police": "ໃຊ້ກັບ is/am/are ເພື່ອບອກອາຊີບຕຳຫຼວດ · Ex: I am not a police.",
+  "an employee": "ໃຊ້ an ເພາະຂຶ້ນຕົ້ນດ້ວຍສະຫຼະ e · Ex: Is he an employee?",
+  "a farmer": "ໃຊ້ກັບ is/am/are ເພື່ອບອກອາຊີບຊາວນາ · Ex: Are you a farmer?",
+  "a vendor": "ໃຊ້ກັບ is/am/are ເພື່ອບອກອາຊີບພໍ່ຄ້າແມ່ຄ້າ · Ex: She is a vendor.",
+  "monday": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ on · Ex: I play football on Monday.",
+  "tuesday": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ on · Ex: I fly to Thailand on Tuesday.",
+  "wednesday": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ on · Ex: We study on Wednesday.",
+  "thursday": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ on · Ex: He works on Thursday.",
+  "friday": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ on · Ex: I go out on Friday.",
+  "saturday": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ on · Ex: He works on Saturday.",
+  "sunday": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ on · Ex: I visit them on Sunday.",
+  "january": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ in · Ex: My birthday is in January.",
+  "february": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ in · Ex: We travel in February.",
+  "march": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ in · Ex: I start work in March.",
+  "april": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ in · Ex: Lao New Year is in April.",
+  "may": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ in · Ex: It rains in May.",
+  "june": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ in · Ex: School ends in June.",
+  "july": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ in · Ex: I will go to Thailand in July.",
+  "august": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ in · Ex: She comes in August.",
+  "september": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ in · Ex: Class starts in September.",
+  "october": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ in · Ex: I visit Laos in October.",
+  "november": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ in · Ex: It is cool in November.",
+  "december": "ຂຽນພິມໃຫຍ່ສະເໝີ · ໃຊ້ຄູ່ກັບ in · Ex: We have a party in December.",
+  "person": "ນາມນັບໄດ້ປ່ຽນຮູບ: 1 = a person, ≥2 = people · Ex: There are two people.",
+  "father": "ນາມນັບໄດ້ (fathers) · ໃຊ້ກັບ my/your/'s · Ex: My father works at a bank.",
+  "mother": "ນາມນັບໄດ້ (mothers) · ໃຊ້ກັບ my/your/'s · Ex: She is my mother.",
+  "child": "ນາມນັບໄດ້ປ່ຽນຮູບ: 1 = a child, ≥2 = children · Ex: I have two children.",
+  "dog": "ນາມນັບໄດ້ (+s → dogs) · Ex: I love my dog.",
+  "cat": "ນາມນັບໄດ້ (+s → cats) · Ex: This is a cat.",
+  "bird": "ນາມນັບໄດ້ (+s → birds) · Ex: The bird is far from the house.",
+  "snake": "ນາມນັບໄດ້ (+s → snakes) · Ex: I see a snake.",
+  "thing": "ນາມນັບໄດ້ (+s → things) ແປວ່າສິ່ງຂອງ · Ex: I buy many things.",
+  "computer": "ນາມນັບໄດ້ (+s → computers) · Ex: My computer is big.",
+  "tv": "ນາມນັບໄດ້ (+s → TVs) · Ex: I watch TV every night.",
+  "phone": "ນາມນັບໄດ້ (+s → phones) · Ex: This is my new phone.",
+  "water": "ນາມນັບບໍ່ໄດ້ (ຕື່ມ s ບໍ່ໄດ້) · ໃຊ້ is/some/much · Ex: There is some water.",
+  "cake": "ນາມນັບໄດ້ (+s → cakes) · Ex: She makes a cake.",
+  "cheese": "ນາມນັບບໍ່ໄດ້ (ຕື່ມ s ບໍ່ໄດ້) · ໃຊ້ is/some · Ex: I like cheese.",
+  "house": "ນາມນັບໄດ້ (+s → houses) · Ex: I like that house.",
+  "school": "ນາມນັບໄດ້ (+s → schools) · Ex: Our school has many students.",
+  "market": "ນາມນັບໄດ້ (+s → markets) · Ex: Is there a market here?",
+  "temple": "ນາມນັບໄດ້ (+s → temples) · Ex: I usually go to the temple.",
+  "bank": "ນາມນັບໄດ້ (+s → banks) · Ex: She works at the bank.",
+  "car": "ນາມນັບໄດ້ (+s → cars) · Ex: He has a beautiful car.",
+  "motorbike": "ນາມນັບໄດ້ (+s → motorbikes) · Ex: I go to school by motorbike.",
+  "bicycle": "ນາມນັບໄດ້ (+s → bicycles) · Ex: Do you have a bicycle?",
+  "plane": "ນາມນັບໄດ້ (+s → planes) · Ex: I travel by plane.",
+  "friend": "ນາມນັບໄດ້ (+s → friends) · Ex: Jane is my friend.",
+  "rice": "ນາມນັບບໍ່ໄດ້ (ຕື່ມ s ບໍ່ໄດ້) · ໃຊ້ is/some/much · Ex: There is rice on the table.",
+  "family": "ລົງທ້າຍ y → ປ່ຽນເປັນ -ies (families) · Ex: I have a big family.",
+  "watch": "ກິລິຍາ (He/She/It → watches) · Ex: I watch TV every night.",
+  "brush": "ລົງທ້າຍ sh → ຕື່ມ -es (brushes) · Ex: She buys a brush.",
+  "orange": "ຂຶ້ນຕົ້ນສະຫຼະ ໃຊ້ an orange (+s → oranges) · Ex: I eat an orange.",
+  "this": "ໃຊ້ກັບຂອງໃກ້ 1 ອັນ (+ is / ນາມໜ້ອຍ) · Ex: This is a man.",
+  "that": "ໃຊ້ກັບຂອງໄກ 1 ອັນ (+ is / ນາມໜ້ອຍ) · Ex: That is a woman.",
+  "these": "ໃຊ້ກັບຂອງໃກ້ ≥2 ອັນ (+ are / ນາມຫຼາຍ) · Ex: These are animals.",
+  "those": "ໃຊ້ກັບຂອງໄກ ≥2 ອັນ (+ are / ນາມຫຼາຍ) · Ex: Those are students.",
+  "have / has": "I/You/We/They ໃຊ້ have · He/She/It ໃຊ້ has · Ex: She has a car.",
+  "a girlfriend": "ໃຊ້ຕາມຫຼັງ have/has · Ex: I have a girlfriend.",
+  "money": "ນາມນັບບໍ່ໄດ້ (ຕື່ມ s ບໍ່ໄດ້!) · Ex: She has a lot of money.",
+  "time": "ນາມນັບບໍ່ໄດ້ (ຕື່ມ s ບໍ່ໄດ້!) · Ex: I don't have time.",
+  "there is": "ບອກວ່າ 'ມີ...' ກັບນາມ 1 ອັນ ຫຼື ນັບບໍ່ໄດ້ · Ex: There is a pen.",
+  "there are": "ບອກວ່າ 'ມີ...' ກັບນາມ ≥2 ອັນ · Ex: There are five students.",
+  "here": "ວາງທ້າຍປະໂຫຍກ ແປວ່າ 'ທີ່ນີ້' · Ex: Is there a market here?",
+  "some": "ໃຊ້ໃນປະໂຫຍກບອກເລົ່າ (+) ກັບນາມຫຼາຍ/ນັບບໍ່ໄດ້ · Ex: I have some money.",
+  "any": "ໃຊ້ໃນປະຕິເສດ (-) ແລະ ຄຳຖາມ (?) · Ex: I don't have any cars.",
+  "sugar": "ນາມນັບບໍ່ໄດ້ → ໃຊ້ is/some/any/much · Ex: Is there any sugar?",
+  "in": "ບອກວ່າຢູ່ 'ໃນ' ພື້ນທີ່/ກ່ອງ/ຫ້ອງ · Ex: The ball is in the box.",
+  "on": "ບອກວ່າຢູ່ 'ເທິງ' ພື້ນຜິວ · Ex: The ball is on the box.",
+  "at": "ບອກຈຸດ/ສະຖານທີ່ສະເພາະ ຫຼື ເວລາ · Ex: She is at school. / at 7:00",
+  "under": "ບອກວ່າຢູ່ 'ກ້ອງ' · Ex: She is under the table.",
+  "next to": "ບອກວ່າຢູ່ 'ທາງຂ້າງ / ຖັດຈາກ' · Ex: The cat is next to the box.",
+  "in front of": "ບອກວ່າຢູ່ 'ທາງໜ້າ' · Ex: The elephant is in front of the chair.",
+  "behind": "ບອກວ່າຢູ່ 'ທາງຫຼັງ' · Ex: The cat is behind the box.",
+  "between": "ບອກວ່າຢູ່ 'ລະຫວ່າງກາງ' 2 ສິ່ງ · Ex: The dog is between the balls.",
+  "near": "ບອກວ່າຢູ່ 'ໃກ້' · Ex: The apple is near the book.",
+  "far (from)": "ບອກວ່າຢູ່ 'ໄກ (ຈາກ)' · Ex: The bird is far from the house.",
+  "far from": "ບອກວ່າຢູ່ 'ໄກຈາກ' · Ex: The bird is far from the house.",
+  "parents": "ເປັນຈຳນວນຫຼາຍສະເໝີ (ພໍ່+ແມ່) ໃຊ້ are/have · Ex: I live with my parents.",
+  "grandfather": "ໃຊ້ກັບ my/your/'s · Ex: My grandfather is still young.",
+  "grandmother": "ໃຊ້ກັບ my/your/'s · Ex: I will visit my grandmother.",
+  "grandparents": "ເປັນຈຳນວນຫຼາຍ (ປູ່+ຍ່າ/ພໍ່ເຖົ້າ+ແມ່ເຖົ້າ) · Ex: I always visit my grandparents.",
+  "sister": "ໃຊ້ບອກເອື້ອຍ ຫຼື ນ້ອງສາວ · Ex: My sister is a doctor.",
+  "brother": "ໃຊ້ບອກອ້າຍ ຫຼື ນ້ອງຊາຍ · Ex: I have two brothers.",
+  "younger sister/brother": "ເພີ່ມ younger ໜ້າ sister/brother ເພື່ອບອກວ່າເປັນນ້ອງ · Ex: She is my younger sister.",
+  "older sister/brother": "ເພີ່ມ older ໜ້າ sister/brother ເພື່ອບອກວ່າເປັນອ້າຍ/ເອື້ອຍ · Ex: He is my older brother.",
+  "son": "ໃຊ້ກັບ my/his/'s ບອກລູກຊາຍ · Ex: My son does his homework.",
+  "daughter": "ໃຊ້ກັບ my/her/'s ບອກລູກສາວ · Ex: She is my daughter.",
+  "children": "ເປັນຮູບຈຳນວນຫຼາຍຂອງ child (ບໍ່ຕື່ມ s!) · Ex: My mother has five children.",
+  "uncle": "ໃຊ້ກັບ my/his/'s ບອກລຸງ/ອາວ · Ex: That is Jane's uncle.",
+  "aunt": "ໃຊ້ກັບ my/her/'s ບອກປ້າ/ນ້າສາວ · Ex: This is her aunt.",
+  "cousin": "ນາມນັບໄດ້ (+s → cousins) · Ex: He is my cousin.",
+  "a few": "ໃຊ້ໜ້ານາມນັບໄດ້ຈຳນວນຫຼາຍ · Ex: She has a few friends.",
+  "a little": "ໃຊ້ໜ້ານາມນັບບໍ່ໄດ້ · Ex: I drink a little milk.",
+  "many": "ໃຊ້ໜ້ານາມນັບໄດ້ຈຳນວນຫຼາຍ · Ex: There are many students.",
+  "much": "ໃຊ້ໜ້ານາມນັບບໍ່ໄດ້ · Ex: There is much coffee.",
+  "a lot of": "ໃຊ້ໄດ້ທັງນາມນັບໄດ້ ແລະ ນັບບໍ່ໄດ້ · Ex: I have a lot of money.",
+  "all": "ວາງໜ້ານາມ (ທັງໝົດ) · Ex: All apples are green.",
+  "most": "ວາງໜ້ານາມ (ສ່ວນຫຼາຍ) · Ex: Most people are from Laos.",
+  "more": "ວາງໜ້ານາມ (ຫຼາຍຂຶ້ນ/ເພີ່ມອີກ) · Ex: I need more water.",
+  "enough": "ວາງໜ້ານາມ (ພຽງພໍ) · Ex: Jane has enough time.",
+  "how many": "ໃຊ້ຖາມຈຳນວນກັບນາມນັບໄດ້ (+ ນາມຫຼາຍ) · Ex: How many cars do you have?",
+  "how much": "ໃຊ້ຖາມປະລິມານກັບນາມນັບບໍ່ໄດ້ · Ex: How much water is there?",
+  "o'clock": "ໃຊ້ຕໍ່ທ້າຍຊົ່ວໂມງຕົງ (:00) · Ex: It's seven o'clock.",
+  "oh": "ໃຊ້ອ່ານເລກ 0 ຂັ້ນກາງເມື່ອນາທີ < 10 · Ex: 11:05 → It's eleven oh five.",
+  "to": "ບອກຈຸດໝາຍ/ການເຄື່ອນທີ່ ຫຼື ຂັ້ນກິລິຍາ · Ex: I walk to the market.",
+  "with": "ບອກວ່າ 'ກັບ / ພ້ອມກັນ' · Ex: I live with my parents.",
+  "of": "ບອກຄວາມເປັນເຈົ້າຂອງ/ສ່ວນໜຶ່ງຂອງ · Ex: The color of your car.",
+  "about": "ແປວ່າ 'ກ່ຽວກັບ' ຫຼື 'ປະມານ' · Ex: They talk about English.",
+  "around": "ແປວ່າ 'ແຖວໆ / ປະມານ' · Ex: This pizza is around $20.",
+  "over": "ແປວ່າ 'ເກີນ / ຫຼາຍກວ່າ' · Ex: There are over 20 students.",
+  "by": "ບອກວິທີການ/ພາຫະນະ · Ex: I go to school by bicycle.",
+  "out of": "ບອກວ່າອອກໄປນອກ · Ex: I'm looking out of the window.",
+  "for": "ແປວ່າ 'ສຳລັບ / ເພື່ອ / ໃຫ້' · Ex: I have money for you.",
+  "me": "ຕົວປະກອບຂອງ I · ວາງຫຼັງກິລິຍາ/ຄຳເຊື່ອມ · Ex: Please help me.",
+  "us": "ຕົວປະກອບຂອງ We · ວາງຫຼັງກິລິຍາ/ຄຳເຊື່ອມ · Ex: They need us.",
+  "them": "ຕົວປະກອບຂອງ They · ວາງຫຼັງກິລິຍາ/ຄຳເຊື່ອມ · Ex: Today, I see them.",
+  "him": "ຕົວປະກອບຂອງ He · ວາງຫຼັງກິລິຍາ/ຄຳເຊື່ອມ · Ex: All students like him.",
+  "her": "ຕົວປະກອບຂອງ She (ຫຼື ຄວາມເປັນເຈົ້າຂອງ) · Ex: We all like her.",
+  "goes": "go ລົງທ້າຍ o → ຕື່ມ es ກັບ He/She/It · Ex: He goes home at 8:00.",
+  "studies": "study ປ່ຽນ y→i + es ກັບ He/She/It · Ex: My brother studies English.",
+  "plays": "play ໜ້າ y ເປັນສະຫຼະ → ຕື່ມ s ເລີຍ · Ex: He plays football.",
+  "go": "ກິລິຍາ (He/She/It → goes) · Ex: She goes home with me.",
+  "come": "ກິລິຍາ (He/She/It → comes) · Ex: My brother comes here today.",
+  "walk": "ກິລິຍາ (He/She/It → walks) · Ex: I walk to school every day.",
+  "run": "ກິລິຍາ (He/She/It → runs) · Ex: He runs every morning.",
+  "eat": "ກິລິຍາ (He/She/It → eats) · Ex: My mother eats pizza.",
+  "drink": "ກິລິຍາ (He/She/It → drinks) · Ex: I like to drink Pepsi.",
+  "sleep": "ກິລິຍາ (He/She/It → sleeps) · Ex: I want to sleep now.",
+  "think": "ກິລິຍາ (ມັກໃຊ້ think about/that) · Ex: I think about you.",
+  "study": "ກິລິຍາ (He/She/It → studies) · Ex: I study English with Ajan Lay.",
+  "learn": "ກິລິຍາ (+ to V1 ຫຼື ນາມ) · Ex: I learn to speak English.",
+  "teach": "ກິລິຍາ (He/She/It → teaches) · Ex: I teach English.",
+  "speak": "ກິລິຍາ (ໃຊ້ກັບພາສາ) · Ex: He speaks English well.",
+  "listen (to)": "ຕ້ອງມີ to ກ່ອນກຳ · Ex: She listens to me.",
+  "read": "ກິລິຍາ (+ ນາມ) · Ex: I read a magazine.",
+  "write": "ກິລິຍາ (+ ນາມ) · Ex: I write a book.",
+  "talk (to/with)": "ໃຊ້ to/with ເມື່ອບອກວ່າລົມກັບໃຜ · Ex: I want to talk with you.",
+  "work": "ກິລິຍາ (work at/for) · Ex: I work for a bank.",
+  "live (in)": "ໃຊ້ in ກັບເມືອງ/ປະເທດ · Ex: I live in Vientiane.",
+  "leave": "ກິລິຍາ (ອອກຈາກສະຖານທີ່) · Ex: I leave home in the morning.",
+  "stay (at)": "ໃຊ້ at ກັບສະຖານທີ່ພັກ · Ex: They stay at a hotel.",
+  "visit": "ກິລິຍາ (+ ຄົນ/ສະຖານທີ່) · Ex: I like to visit Pakse.",
+  "see": "ກິລິຍາ (+ ຄົນ/ສິ່ງຂອງ) · Ex: I see Jane and John.",
+  "swim": "ກິລິຍາ (ບໍ່ມີກຳ) · Ex: I like to swim.",
+  "make": "ກິລິຍາ (He/She/It → makes) · Ex: She makes a cake.",
+  "start": "ກິລິຍາ (ບອກເລີ່ມຕົ້ນ) · Ex: The movie will start at 7.",
+  "finish": "ກິລິຍາ (He/She/It → finishes) · Ex: They will finish soon.",
+  "try": "ກິລິຍາ (He/She/It → tries) · Ex: I will try again.",
+  "drive": "ກິລິຍາ (drive to / drive a car) · Ex: He drives to work.",
+  "help": "ກິລິຍາ (help + ຄົນ + V1) · Ex: I help my mother work.",
+  "do": "ກິລິຍາ (He/She/It → does) · Ex: I do homework.",
+  "wash": "ກິລິຍາ (He/She/It → washes) · Ex: I wash my hair every day.",
+  "look (at)": "ຕ້ອງມີ at ເມື່ອເບິ່ງໄປທີ່ · Ex: He looks at me.",
+  "cook": "ກິລິຍາ (+ ອາຫານ) · Ex: My mother cooks dinner.",
+  "travel": "ກິລິຍາ (travel to + ສະຖານທີ່) · Ex: I will travel to Thailand soon.",
+  "feel": "ກິລິຍາ (+ ຄວາມຮູ້ສຶກ) · Ex: I feel happy.",
+  "open": "ກິລິຍາ (+ ນາມ) · Ex: We open the window.",
+  "close": "ກິລິຍາ (+ ນາມ) · Ex: They close the door.",
+  "know": "ກິລິຍາ (+ ຄົນ/ຂໍ້ມູນ) · Ex: I know this man.",
+  "clean": "ກິລິຍາ (+ ສະຖານທີ່) · Ex: I clean my bedroom.",
+  "give": "ກິລິຍາ (give + ຄົນ + ສິ່ງຂອງ) · Ex: I give my mother some money.",
+  "get": "ກິລິຍາ (ໄດ້ຮັບ) · Ex: I get a lot of candies.",
+  "love": "ກິລິຍາ (+ ນາມ ຫຼື to V1) · Ex: I love my dog.",
+  "like": "ກິລິຍາ (+ ນາມ ຫຼື to V1) · Ex: I like to eat Lao food.",
+  "want": "ກິລິຍາ (+ ນາມ ຫຼື to V1) · Ex: I want to study with you.",
+  "need": "ກິລິຍາ (+ ນາມ ຫຼື to V1) · Ex: I need to go.",
+  "understand": "ກິລິຍາ (+ ຄົນ/ເລື່ອງ) · Ex: She understands me.",
+  "buy": "ກິລິຍາ (+ ສິ່ງຂອງ) · Ex: Please buy ice-cream for me.",
+  "sell": "ກິລິຍາ (+ ສິ່ງຂອງ) · Ex: Some people sell food here.",
+  "build": "ກິລິຍາ (+ ສິ່ງປຸກສ້າງ) · Ex: I build a house.",
+  "always": "ວາງໜ້າກິລິຍາຫຼັກ (100% ຕະຫຼອດ) · Ex: I always cook dinner.",
+  "usually": "ວາງໜ້າກິລິຍາຫຼັກ (ປົກກະຕິ) · Ex: They usually give me money.",
+  "normally": "ວາງໜ້າກິລິຍາຫຼັກ ຫຼື ຕົ້ນປະໂຫຍກ · Ex: Normally, I study at home.",
+  "often": "ວາງໜ້າກິລິຍາຫຼັກ (ເລື້ອຍໆ) · Ex: My mother often sleeps late.",
+  "sometimes": "ວາງໜ້າກິລິຍາຫຼັກ ຫຼື ຕົ້ນປະໂຫຍກ · Ex: I sometimes drink beer.",
+  "ever": "ໃຊ້ໃນຄຳຖາມ/ປະສົບການ · Ex: Do you ever study Japanese?",
+  "never": "ວາງໜ້າກິລິຍາ (0% — ບໍ່ຕ້ອງຕື່ມ not!) · Ex: He never has a cat.",
+  "in the morning": "ວາງທ້າຍປະໂຫຍກ ໃຊ້ in ກັບຊ່ວງມື້ · Ex: I exercise in the morning.",
+  "on the weekend": "ວາງທ້າຍປະໂຫຍກ ໃຊ້ on ກັບວັນ/ທ້າຍອາທິດ · Ex: She studies on the weekend.",
+  "at night": "ວາງທ້າຍປະໂຫຍກ ໃຊ້ at ກັບ night · Ex: I read books at night.",
+  "every day": "ຂຽນແຍກ 2 ຄຳ ວາງທ້າຍປະໂຫຍກ · Ex: She goes to work every day.",
+  "don't (do not)": "ໃຊ້ກັບ I/You/We/They + V1 · Ex: I don't eat papaya salad.",
+  "doesn't (does not)": "ໃຊ້ກັບ He/She/It + V1 (ຕັດ s/es ອອກ!) · Ex: He doesn't have a child.",
+  "do ...?": "ຂຶ້ນຕົ້ນຄຳຖາມກັບ I/you/we/they + V1 · Ex: Do you like noodle soup?",
+  "does ...?": "ຂຶ້ນຕົ້ນຄຳຖາມກັບ he/she/it + V1 (ຕັດ s/es!) · Ex: Does she teach your class?",
+  "what": "ຖາມ 'ຫຍັງ/ອັນໃດ' · Ex: What do you want?",
+  "where": "ຖາມ 'ຢູ່ໃສ' · Ex: Where do you live?",
+  "when": "ເຊື່ອມ 2 ປະໂຫຍກ (ຕອນທີ່) · Ex: When I drive, I listen to music.",
+  "what time": "ຖາມ 'ຈັກໂມງ' · Ex: What time do you get up?",
+  "why": "ຖາມ 'ເປັນຫຍັງ' (ຕອບດ້ວຍ Because) · Ex: Why do you study English?",
+  "who": "ຖາມ 'ໃຜ' · Ex: Who do you go to school with?",
+  "how": "ຖາມ 'ແນວໃດ' (ຕອບມັກມີ by) · Ex: How do you go to work?",
+  "make money": "ວາງຫຼັງ do/does/can · Ex: How do you make money?",
+  "follow dreams": "ວາງຫຼັງປະທານ/to · Ex: Why do people follow dreams?",
+  "wake up / get up": "ໃຊ້ບອກເວລາຕື່ນນອນ (+ at ເວລາ) · Ex: I wake up at 6:30.",
+  "early / late": "ວາງຫຼັງກິລິຍາບອກສະພາບໄວ/ຊ້າ · Ex: I get up early.",
+  "take/have a shower": "ວາງຫຼັງປະທານ (He/She → takes/has) · Ex: I take a shower every morning.",
+  "make up my face": "ປ່ຽນ my ຕາມປະທານ (her/your) · Ex: She makes up her face.",
+  "get dressed": "ບອກການນຸ່ງເຄື່ອງ · Ex: I have breakfast, then I get dressed.",
+  "have breakfast": "ບໍ່ມີ a/the ໜ້າ breakfast · Ex: I eat/have breakfast at 7:00.",
+  "have lunch": "ບໍ່ມີ a/the ໜ້າ lunch · Ex: We have lunch at 12:00.",
+  "have dinner": "ບໍ່ມີ a/the ໜ້າ dinner · Ex: I have dinner with my family.",
+  "leave home": "ບໍ່ມີ from ຫຼັງ leave · Ex: I leave home at 7:30.",
+  "go to school/work": "ໃຊ້ to ບອກຈຸດໝາຍ · Ex: I go to school by motorbike.",
+  "go to the market": "ມີ the ໜ້າ market · Ex: My mom goes to the market.",
+  "leave school/work": "ບອກເວລາເລີກຮຽນ/ເລີກວຽກ · Ex: I leave work at 5:00.",
+  "go home": "ບໍ່ມີ to ໜ້າ home! · Ex: I go home at 5:30.",
+  "arrive home": "ບໍ່ມີ to/at ໜ້າ home! · Ex: I arrive home early.",
+  "do homework": "ບອກການເຮັດວຽກບ້ານ (ໂຮງຮຽນ) · Ex: I always do my homework.",
+  "do housework": "ບອກການເຮັດວຽກເຮືອນ · Ex: She does housework in the evening.",
+  "go for a walk": "ໃຊ້ເວລາໄປຍ່າງຫຼິ້ນ · Ex: We go for a walk in the evening.",
+  "feed the dog": "ບອກການເກືອໝາ · Ex: I feed the dog, then I go to bed.",
+  "go to bed/sleep": "ບໍ່ມີ the ໜ້າ bed · Ex: I go to bed at 10:00.",
+  "before": "ເຊື່ອມ 2 ປະໂຫຍກ (ກ່ອນ) · ຢູ່ໜ້າຕ້ອງມີ (,) · Ex: I eat before I leave.",
+  "after": "ເຊື່ອມ 2 ປະໂຫຍກ (ຫຼັງຈາກ) · ຢູ່ໜ້າຕ້ອງມີ (,) · Ex: After I finish, I play.",
+  "if": "ປະໂຫຍກເງື່ອນໄຂ (ອີກຝັ່ງມັກມີ will) · Ex: If I have money, I will buy a car.",
+  "but": "ວາງກາງປະໂຫຍກ ບອກຄວາມຂັດແຍ້ງ · Ex: He is poor but he is happy.",
+  "so": "ວາງກາງປະໂຫຍກ ບອກຜົນຕາມມາ · Ex: He is my friend so I help him.",
+  "because": "ວາງກາງປະໂຫຍກ ບອກເຫດຜົນ · Ex: I like her because she is honest.",
+  "just": "ວາງໜ້າ V ທົ່ວໄປ / ຫຼັງ be · Ex: I just want to tell you.",
+  "still": "ວາງໜ້າ V ທົ່ວໄປ / ຫຼັງ be · Ex: I still love you.",
+  "then": "ໃຊ້ບອກລຳດັບ 'ຫຼັງຈາກນັ້ນ' ຫຼື 'ຄັນຊັ້ນ' · Ex: I finish school, then I go home.",
+  "and then": "ໃຊ້ຕໍ່ເຫດການໃນພາສາເວົ້າ · Ex: I take a shower, and then I make up.",
+  "something": "ໃຊ້ໃນ (+) ແປວ່າບາງສິ່ງບາງຢ່າງ · Ex: I have something to tell you.",
+  "someone": "ໃຊ້ໃນ (+) ແປວ່າໃຜບາງຄົນ · Ex: There is someone over there.",
+  "anything": "ໃຊ້ໃນ (-) ແລະ (?) ແປວ່າອິຫຍັງເລີຍ · Ex: I don't eat anything.",
+  "anyone": "ໃຊ້ໃນ (-) ແລະ (?) ແປວ່າໃຜເລີຍ · Ex: Do you see anyone?",
+  "everything": "ໃຊ້ກັບ is/V-s (ທຸກຢ່າງ) · Ex: I can do everything.",
+  "everyone": "ໃຊ້ກັບ is/V-s (ທຸກຄົນ) · Ex: Everyone is here.",
+  "nothing": "ໃຊ້ໃນ (+) ແຕ່ຄວາມໝາຍປະຕິເສດ (ບໍ່ມີຫຍັງ) · Ex: I have nothing.",
+  "no one": "ໃຊ້ກັບ is/V-s ຄວາມໝາຍປະຕິເສດ (ບໍ່ມີໃຜ) · Ex: No one loves me.",
+  "right now": "ວາງທ້າຍປະໂຫຍກ Present Continuous · Ex: I am calling her right now.",
+  "at the moment": "ວາງທ້າຍປະໂຫຍກ (ນະຕອນນີ້) · Ex: I am doing housework at the moment.",
+  "tonight": "ບອກແຜນຄືນນີ້ · Ex: We are hanging out tonight.",
+  "tomorrow": "ບອກແຜນມື້ອື່ນ · Ex: They are not leaving tomorrow.",
+  "wait for": "ຕ້ອງມີ for ກ່ອນຄົນ/ສິ່ງທີ່ລໍ · Ex: We are waiting for Peter.",
+  "hang out": "ແປວ່າອອກໄປຫຼິ້ນນອກ · Ex: Is she hanging out tonight?",
+  "arrive": "ໃຊ້ກັບບ່ອນ/ເວລາ (arrive home ບໍ່ມີ to) · Ex: When is he arriving?",
+  "from ... to ...": "ບອກຊ່ວງເວລາ/ວັນ · Ex: We go to school from Monday to Friday.",
+  "save money": "ໃຊ້ຫຼັງ to/will/can · Ex: I am working to save money.",
+  "communicate": "ໃຊ້ຫຼັງ to · Ex: I use English to communicate.",
+  "will": "ວາງໜ້າ V1 (ທຸກປະທານບໍ່ປ່ຽນຮູບ!) · Ex: I will do it tonight.",
+  "won't": "ຮູບຫຍໍ້ຂອງ will not + V1 · Ex: Peter won't help you.",
+  "maybe": "ວາງຕົ້ນປະໂຫຍກ ຄູ່ກັບ will · Ex: Maybe, it will rain today.",
+  "promise": "ໃຊ້ I promise (that) + S + will ... · Ex: I promise I will be good.",
+  "be going to": "ປ່ຽນ be ເປັນ am/is/are + going to + V1 · Ex: I am going to finish it.",
+  "give up": "ໃຊ້ຫຼັງ going to / don't / won't · Ex: I am not going to give up.",
+  "from now on": "ວາງທ້າຍປະໂຫຍກ (ຕັ້ງແຕ່ນີ້ໄປ) · Ex: He is going to stop from now on.",
+  "can": "ວາງໜ້າ V1 ບອກຄວາມສາມາດ/ຂໍອະນຸຍາດ · Ex: I can run fast.",
+  "can't / cannot": "ວາງໜ້າ V1 ບອກເຮັດບໍ່ໄດ້/ຫ້າມ · Ex: You can't smoke here.",
+  "fluently": "ວາງທ້າຍປະໂຫຍກ (ຢ່າງຄ່ອງແຄ້ວ) · Ex: He can speak English fluently.",
+  "should": "ວາງໜ້າ V1 ເພື່ອແນະນຳ/ໜ້າທີ່ · Ex: You should see the doctor.",
+  "shouldn't": "ວາງໜ້າ V1 ເພື່ອເຕືອນບໍ່ຄວນເຮັດ · Ex: You shouldn't play loud music.",
+  "take a rest": "ໃຊ້ຫຼັງ should/need to · Ex: You should take a rest.",
+  "have to": "He/She ໃຊ້ has to · (-) ໃຊ້ don't/doesn't have to · Ex: You have to wear a uniform.",
+  "must": "ວາງໜ້າ V1 (ທຸກປະທານບໍ່ປ່ຽນຮູບ) · Ex: I must leave now.",
+  "follow the rule": "ໃຊ້ຫຼັງ must / have to · Ex: She has to follow the rule."
+};
+
+function getVocabUsage(en, lessonId) {
+  if (!en) return "";
+  const raw = String(en).trim();
+  const key = raw.toLowerCase();
+  if (VOCAB_USAGE[key]) return VOCAB_USAGE[key];
+  // Lesson 6 numbers (0–900)
+  if (lessonId === 6) {
+    return "ວາງໜ້າຄຳນາມເພື່ອນັບຈຳນວນ, ລາຄາ ຫຼື ເວລາ · Ex: I have " + raw + " books.";
+  }
+  // Lesson 35 -ing verbs ("go → going")
+  if (raw.includes("→")) {
+    const parts = raw.split("→").map(s => s.trim());
+    const base = parts[0];
+    const ing = parts[1];
+    let rule = "ຕື່ມ -ing ຕໍ່ທ້າຍໄດ້ເລີຍ";
+    if (base.endsWith("ie")) rule = "ປ່ຽນ -ie ເປັນ -y ແລ້ວຕື່ມ -ing";
+    else if (base.endsWith("e") && base !== "see" && base !== "be") rule = "ຕັດ -e ທ້າຍແລ້ວຕື່ມ -ing";
+    else if (["run", "swim", "get", "stop", "cut"].includes(base.replace(/\s*\(.*\)/, "").trim())) rule = "ເບີ້ນຕົວສະກົດທ້າຍແລ້ວຕື່ມ -ing";
+    return "ກົດ: " + rule + " · ໃຊ້ຫຼັງ am/is/are · Ex: I am " + ing + " now.";
+  }
+  // Lesson 7 fallback for any extra plural/uncountable note
+  if (lessonId === 7) return "ຄຳນາມ: ນັບໄດ້ຕື່ມ -s/-es ເມື່ອ ≥2 · Ex: I see a " + raw.toLowerCase() + ".";
+  // Fallback for general dict cards (e.g., if called from renderVocabCard)
+  return "";
+}
+
 const ALL_VOCAB = getAllVocab();
+
+// Merge full PDF practice & full vocab arrays into LESSONS AFTER ALL_VOCAB is built (keeping Dictionary & SRS 100% unchanged!)
+(function hydrateLessonsFromPDF() {
+  LESSONS.forEach(l => {
+    const extra = PDF_FULL_PRACTICE[l.id];
+    if (extra && extra.length) {
+      l.quiz = (l.quiz || []).concat(extra);
+    }
+    if (l.id === 6 && typeof NUMBERS_FULL !== "undefined") {
+      l.vocab = NUMBERS_FULL.map(([en, rd, lo]) => ({ en, rd, lo }));
+    } else if (l.id === 7 && typeof NOUNS_30 !== "undefined") {
+      l.vocab = NOUNS_30.map(([en, rd, lo, ex]) => ({ en, rd, lo: lo + (ex ? " (" + ex + ")" : "") }));
+    } else if (l.id === 13 && typeof FAMILY_17 !== "undefined") {
+      l.vocab = FAMILY_17.map(([en, rd, lo]) => ({ en, rd, lo }));
+    } else if (l.id === 21 && typeof VERBS_50 !== "undefined") {
+      l.vocab = VERBS_50.map(([en, rd, lo]) => ({ en, rd, lo }));
+    } else if (l.id === 28 && typeof ROUTINE_20 !== "undefined") {
+      l.vocab = ROUTINE_20.map(([en, rd, lo]) => ({ en, rd, lo }));
+    } else if (l.id === 35 && typeof VERBS_60_ING !== "undefined") {
+      l.vocab = VERBS_60_ING.map(([en, rd, lo, ing]) => ({ en: en + " → " + ing, rd, lo }));
+    }
+  });
+})();
 
 function getDueCount() {
   const now = Date.now();
@@ -2178,6 +5472,44 @@ function renderLesson(root) {
             ${l.notes.map(n => `<li>${escapeHtml(n)}</li>`).join("")}
           </ul>
         </div>` : ""}
+
+        ${(typeof PDF_LESSON_PAGES !== "undefined" && PDF_LESSON_PAGES[l.id] && PDF_LESSON_PAGES[l.id].length) ? `
+        <div class="pt-2 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="book-open" class="w-4 h-4 text-indigo-600"></i>
+              <span>ເນື້ອຫາປຶ້ມແບບຮຽນຄົບທຸກໜ້າ (${PDF_LESSON_PAGES[l.id].length} ໜ້າ)</span>
+            </h3>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">LAO-FANCY Course 1</span>
+          </div>
+          ${PDF_LESSON_PAGES[l.id].map((pg, idx) => `
+            <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-2.5 shadow-sm">
+              <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                <div class="font-extrabold text-slate-900 text-sm sm:text-base">${escapeHtml(pg.title)}</div>
+                <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-lg ${c.bg} ${c.text} border ${c.border}">ໜ້າ ${pg.p}</span>
+              </div>
+              ${(pg.lines && pg.lines.length) ? `
+              <div class="space-y-1 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                ${pg.lines.map(ln => `<p>${escapeHtml(ln)}</p>`).join("")}
+              </div>` : ""}
+              ${pg.table ? `
+              <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-xs sm:text-sm">
+                  <thead class="bg-slate-50 text-slate-600 text-[11px] uppercase">
+                    <tr>${pg.table.headers.map(h => `<th class="px-3 py-2 text-left font-bold">${escapeHtml(h)}</th>`).join("")}</tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${pg.table.rows.map(r => `<tr class="hover:bg-slate-50/70">${r.map((cell, ci) => `<td class="px-3 py-2 ${ci===0?'font-bold text-slate-900':'text-slate-700'}">${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>` : ""}
+              ${(pg.ex && pg.ex.length) ? `
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3 space-y-1">
+                ${pg.ex.map(e => `<div class="text-xs sm:text-sm font-medium text-slate-800">• ${escapeHtml(e)}</div>`).join("")}
+              </div>` : ""}
+            </div>
+          `).join("")}
+        </div>` : ""}
       </div>
     `;
   } else if (lessonTab === "vocab") {
@@ -2185,10 +5517,11 @@ function renderLesson(root) {
       <div class="grid sm:grid-cols-2 gap-2.5 pt-1">
         ${(l.vocab||[]).map(v => `
           <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 flex items-center justify-between gap-2">
-            <div>
+            <div class="min-w-0">
               <div class="font-extrabold text-slate-900 text-sm sm:text-base">${escapeHtml(v.en)}</div>
               <div class="text-xs text-indigo-600 font-semibold">(${escapeHtml(v.rd)})</div>
               <div class="text-xs sm:text-sm text-slate-700 mt-0.5">${escapeHtml(v.lo)}</div>
+              ${getVocabUsage(v.en, l.id) ? `<div class="text-[11px] sm:text-xs text-slate-600 mt-1.5 pt-1.5 border-t border-slate-200/70 leading-relaxed"><span class="font-bold text-emerald-700">ວິທີໃຊ້:</span> ${escapeHtml(getVocabUsage(v.en, l.id))}</div>` : ""}
             </div>
             <button data-speak="${escapeHtml(v.en)}" data-rate="0.9" class="btn-tap p-2.5 rounded-xl bg-white border border-slate-200 text-indigo-600 hover:bg-indigo-50 shrink-0">
               <i data-lucide="volume-2" class="w-4 h-4"></i>
@@ -2678,7 +6011,7 @@ function renderVocabCard(v) {
         </div>
         <div class="text-xs text-indigo-600 font-semibold">(${escapeHtml(v.rd)})</div>
         <div class="text-xs text-slate-700 mt-0.5">${escapeHtml(v.lo)}</div>
-        ${v.ex ? `<div class="text-[11px] text-slate-500 mt-1 italic">${escapeHtml(v.ex)}</div>` : ""}
+        ${v.ex ? `<div class="text-[11px] text-slate-500 mt-1 italic">${escapeHtml(v.ex)}</div>` : (getVocabUsage(v.en, v.lessonId) ? `<div class="text-[11px] text-slate-600 mt-1 pt-1 border-t border-slate-100 leading-snug"><span class="font-bold text-emerald-700">ວິທີໃຊ້:</span> ${escapeHtml(getVocabUsage(v.en, v.lessonId))}</div>` : "")}
       </div>
       <button data-speak="${escapeHtml(v.en)}" data-rate="0.9" class="btn-tap p-2 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 shrink-0">
         <i data-lucide="volume-2" class="w-4 h-4"></i>
