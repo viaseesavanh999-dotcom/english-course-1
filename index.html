@@ -1771,17 +1771,150 @@ function t(k) { return (UI[store.lang] && UI[store.lang][k]) || UI.lo[k] || k; }
 // ============================================================
 // AUDIO (Speech Synthesis + Web Audio API chimes)
 // ============================================================
-function speak(text, rate = 0.95) {
+let _cachedEnVoice = null;
+let _activeUtterance = null;
+let _ttsAudio = null;
+const _ttsCache = new Map();
+const _IS_IOS = /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+function _cleanSpeechText(text) {
+  return String(text || "").replace(/→/g, ", ").replace(/\s+/g, " ").trim();
+}
+
+function _getTtsUrl(cleanText) {
+  return "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=" + encodeURIComponent(cleanText.slice(0, 180));
+}
+
+function _getOrCreateAudio(cleanText) {
+  const key = cleanText.toLowerCase();
+  if (_ttsCache.has(key)) return _ttsCache.get(key);
+  const a = new Audio();
+  a.setAttribute("playsinline", "");
+  a.setAttribute("webkit-playsinline", "");
+  a.preload = "auto";
+  try { a.referrerPolicy = "no-referrer"; } catch (e) {}
+  a.src = _getTtsUrl(cleanText);
+  // Keep cache bounded at 120 items to save iPad memory
+  if (_ttsCache.size >= 120) {
+    const firstKey = _ttsCache.keys().next().value;
+    _ttsCache.delete(firstKey);
+  }
+  _ttsCache.set(key, a);
+  return a;
+}
+
+// Preload MP3 on finger touch / pointer down so iPad plays almost instantaneously on click
+if (_IS_IOS) {
+  document.addEventListener("pointerdown", e => {
+    const btn = e.target && e.target.closest ? e.target.closest("[data-speak], #fcSpeakBtn, #fcExSpeakBtn") : null;
+    if (!btn) return;
+    let txt = btn.dataset ? (btn.dataset.speak || btn.dataset.ex || "") : "";
+    if (!txt && btn.id === "fcSpeakBtn") {
+      const card = (typeof getFilteredCards === "function") ? getFilteredCards()[fcIndex] : null;
+      if (card) txt = card.en;
+    }
+    const clean = _cleanSpeechText(txt);
+    if (clean) {
+      try {
+        const a = _getOrCreateAudio(clean);
+        if (a.readyState === 0) a.load();
+      } catch (err) {}
+    }
+  }, { passive: true, capture: true });
+}
+
+function _pickEnglishVoice() {
+  try {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+    _cachedEnVoice =
+      voices.find(v => /en[-_]US/i.test(v.lang) && /samantha|alex|allison|ava|susan|tom|nicky|aaron|google/i.test(v.name)) ||
+      voices.find(v => /en[-_]US/i.test(v.lang)) ||
+      voices.find(v => /^en[-_]/i.test(v.lang)) ||
+      voices.find(v => /^en/i.test(v.lang)) ||
+      null;
+    return _cachedEnVoice;
+  } catch (e) {
+    return null;
+  }
+}
+if ("speechSynthesis" in window) {
+  _pickEnglishVoice();
+  try {
+    if (window.speechSynthesis.addEventListener) {
+      window.speechSynthesis.addEventListener("voiceschanged", _pickEnglishVoice);
+    } else {
+      window.speechSynthesis.onvoiceschanged = _pickEnglishVoice;
+    }
+  } catch (e) {}
+}
+
+function _speakViaSynthesis(cleanText, rate) {
   if (!("speechSynthesis" in window)) {
     toast("Browser ນີ້ບໍ່ຮອງຮັບສຽງອ່ານ");
     return;
   }
   try {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-US";
-    u.rate = rate;
-    window.speechSynthesis.speak(u);
+    const synth = window.speechSynthesis;
+    const voice = _cachedEnVoice || _pickEnglishVoice();
+    if (synth.paused) synth.resume();
+    const u = new SpeechSynthesisUtterance(cleanText);
+    u.lang = voice && voice.lang ? voice.lang : "en-US";
+    if (voice) u.voice = voice;
+    u.volume = 1;
+    u.rate = Math.max(0.5, Math.min(1.5, Number(rate) || 0.95));
+    _activeUtterance = u;
+    u.onend = () => { if (_activeUtterance === u) _activeUtterance = null; };
+    u.onerror = () => { if (_activeUtterance === u) _activeUtterance = null; };
+    synth.cancel();
+    synth.speak(u);
+  } catch (e) {}
+}
+
+function _speakViaAudioFallback(cleanText, rate, onFail) {
+  try {
+    if (_ttsAudio && !_ttsAudio.paused) {
+      try { _ttsAudio.pause(); } catch (e) {}
+    }
+    const a = _getOrCreateAudio(cleanText);
+    _ttsAudio = a;
+    try { a.currentTime = 0; } catch (e) {}
+    a.volume = 1;
+    a.playbackRate = Math.max(0.65, Math.min(1.25, Number(rate) || 0.95));
+    a.onerror = () => {
+      _ttsCache.delete(cleanText.toLowerCase());
+      if (onFail) onFail();
+    };
+    const p = a.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => { if (onFail) onFail(); });
+    }
+  } catch (e) {
+    if (onFail) onFail();
+  }
+}
+
+function speak(text, rate = 0.95) {
+  try {
+    const cleanText = _cleanSpeechText(text);
+    if (!cleanText) return;
+    try {
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    } catch (e) {}
+
+    if (_IS_IOS) {
+      // Cached + preloaded HTML5 <audio> MP3 plays near-instantly on iPadOS
+      _speakViaAudioFallback(cleanText, rate, () => _speakViaSynthesis(cleanText, rate));
+      return;
+    }
+
+    if (!("speechSynthesis" in window)) {
+      _speakViaAudioFallback(cleanText, rate);
+      return;
+    }
+    _speakViaSynthesis(cleanText, rate);
   } catch (e) {}
 }
 
@@ -1790,6 +1923,7 @@ function playSfx(type) {
   if (store.muted) return;
   try {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
@@ -4921,6 +5055,15 @@ const VOCAB_USAGE = {
   "near": "ບອກວ່າຢູ່ 'ໃກ້' · Ex: The apple is near the book.",
   "far (from)": "ບອກວ່າຢູ່ 'ໄກ (ຈາກ)' · Ex: The bird is far from the house.",
   "far from": "ບອກວ່າຢູ່ 'ໄກຈາກ' · Ex: The bird is far from the house.",
+  "listen to": "ຕ້ອງມີ to ກ່ອນກຳ · Ex: She listens to music every night.",
+  "take a shower": "ວາງຫຼັງປະທານ (He/She → takes a shower) · Ex: I take a shower every morning.",
+  "go to bed": "ບໍ່ມີ the ໜ້າ bed · Ex: I go to bed at 10:00.",
+  "going": "go + ing → ໃຊ້ຫຼັງ am/is/are · Ex: He is going to school.",
+  "coming": "come ຕັດ e + ing → ໃຊ້ຫຼັງ am/is/are · Ex: She is coming here now.",
+  "running": "run ເບີ້ນ n + ing → ໃຊ້ຫຼັງ am/is/are · Ex: He is running in the park.",
+  "swimming": "swim ເບີ້ນ m + ing → ໃຊ້ຫຼັງ am/is/are · Ex: They are swimming now.",
+  "writing": "write ຕັດ e + ing → ໃຊ້ຫຼັງ am/is/are · Ex: I am writing a book.",
+  "dying": "die ປ່ຽນ ie→y + ing → ໃຊ້ຫຼັງ am/is/are · Ex: The flower is dying.",
   "parents": "ເປັນຈຳນວນຫຼາຍສະເໝີ (ພໍ່+ແມ່) ໃຊ້ are/have · Ex: I live with my parents.",
   "grandfather": "ໃຊ້ກັບ my/your/'s · Ex: My grandfather is still young.",
   "grandmother": "ໃຊ້ກັບ my/your/'s · Ex: I will visit my grandmother.",
@@ -5742,7 +5885,7 @@ function renderFlashcards(root) {
       <span>ຈື່ແມ່ນແລ້ວ: ${mastered} ຄຳ</span>
     </div>
 
-    <div class="perspective h-72 cursor-pointer" id="flashcardStage">
+    <div class="perspective h-80 cursor-pointer" id="flashcardStage">
       <div class="flip-inner ${fcFlipped ? 'is-flipped' : ''}" id="flashcardInner">
         <!-- Front -->
         <div class="flip-face bg-white border border-slate-200 shadow-lg flex flex-col items-center justify-center p-6 text-center gap-3">
@@ -5754,10 +5897,26 @@ function renderFlashcards(root) {
           <div class="text-xs text-slate-400 mt-2">${t("tapToFlip")}</div>
         </div>
         <!-- Back -->
-        <div class="flip-face flip-back bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-lg flex flex-col items-center justify-center p-6 text-center gap-2">
+        <div class="flip-face flip-back bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-lg flex flex-col items-center justify-center p-5 sm:p-6 text-center gap-2">
           <div class="text-sm font-semibold text-indigo-100">(${escapeHtml(card.rd)})</div>
           <div class="text-2xl sm:text-3xl font-extrabold">${escapeHtml(card.lo)}</div>
-          ${card.ex ? `<div class="mt-3 text-xs sm:text-sm bg-white/15 rounded-xl px-4 py-2 border border-white/15">${escapeHtml(card.ex)}</div>` : ""}
+          ${(() => {
+            const uTxt = getVocabUsage(card.en, card.lessonId);
+            const exTxt = card.ex ? card.ex : "";
+            const showLine = exTxt || uTxt;
+            const exMatch = showLine.match(/Ex:\s*(.+)$/i);
+            const speakEx = exTxt ? exTxt : (exMatch ? exMatch[1] : card.en);
+            return showLine ? `
+              <div class="mt-2 w-full max-w-md bg-white/15 rounded-xl px-3.5 py-2.5 border border-white/20 text-left space-y-1">
+                ${uTxt ? `<div class="text-xs sm:text-sm leading-snug text-white">${escapeHtml(uTxt)}</div>` : ""}
+                ${(exTxt && !uTxt.includes(exTxt)) ? `<div class="text-xs sm:text-sm italic text-indigo-100">Ex: ${escapeHtml(exTxt)}</div>` : ""}
+                <div class="pt-1 flex justify-end">
+                  <button type="button" id="fcExSpeakBtn" data-ex="${escapeHtml(speakEx)}" class="btn-tap px-2.5 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-[11px] font-bold inline-flex items-center gap-1">
+                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>ຟັງຕົວຢ່າງ</span>
+                  </button>
+                </div>
+              </div>` : "";
+          })()}
         </div>
       </div>
     </div>
@@ -5781,13 +5940,15 @@ function renderFlashcards(root) {
   const stage = document.getElementById("flashcardStage");
   if (stage) {
     stage.addEventListener("click", e => {
-      if (e.target.closest("#fcSpeakBtn")) return;
+      if (e.target.closest("#fcSpeakBtn") || e.target.closest("#fcExSpeakBtn")) return;
       fcFlipped = !fcFlipped;
       document.getElementById("flashcardInner").classList.toggle("is-flipped", fcFlipped);
     });
   }
   const sp = document.getElementById("fcSpeakBtn");
   if (sp && card) sp.addEventListener("click", e => { e.stopPropagation(); speak(card.en, 0.9); });
+  const spEx = document.getElementById("fcExSpeakBtn");
+  if (spEx) spEx.addEventListener("click", e => { e.stopPropagation(); speak(spEx.dataset.ex, 0.9); });
 
   const allR = document.getElementById("fcAllReset");
   if (allR) allR.addEventListener("click", () => { fcFilter = "all"; fcIndex = 0; renderFlashcards(root); if (window.lucide) lucide.createIcons(); });
@@ -6019,6 +6180,824 @@ function renderVocabCard(v) {
     </div>`;
 }
 
+const TENSES_12 = [
+  {
+    "group": "Present (ປັດຈຸບັນ)",
+    "name": "1. Present Simple",
+    "lo": "ປັດຈຸບັນທຳມະດາ — ໃຊ້ກັບຄວາມຈິງ, ກິດຈະວັດ, ສິ່ງທີ່ເຮັດເປັນປະຈຳ",
+    "pos": "S + V1 (s/es)",
+    "neg": "S + don't / doesn't + V1",
+    "q": "Do / Does + S + V1?",
+    "sig": "every day, always, usually, often, sometimes, never",
+    "ex": "She works at the bank every day."
+  },
+  {
+    "group": "Present (ປັດຈຸບັນ)",
+    "name": "2. Present Continuous",
+    "lo": "ປັດຈຸບັນກຳລັງເຮັດ — ເຫດການກຳລັງເກີດຕອນນີ້ ຫຼື ແຜນໃກ້ໆ",
+    "pos": "S + am/is/are + V.ing",
+    "neg": "S + am/is/are + not + V.ing",
+    "q": "Am/Is/Are + S + V.ing?",
+    "sig": "now, right now, at the moment, today, tonight",
+    "ex": "I am studying English right now."
+  },
+  {
+    "group": "Present (ປັດຈຸບັນ)",
+    "name": "3. Present Perfect",
+    "lo": "ປັດຈຸບັນສົມບູນ — ເລີ່ມໃນອະດີດ ແລະ ຍັງສືບຕໍ່/ມີຜົນຮອດຕອນນີ້",
+    "pos": "S + have/has + V3",
+    "neg": "S + haven't / hasn't + V3",
+    "q": "Have / Has + S + V3?",
+    "sig": "since, for, already, yet, ever, never, just",
+    "ex": "I have lived in Vientiane for 5 years."
+  },
+  {
+    "group": "Present (ປັດຈຸບັນ)",
+    "name": "4. Present Perfect Continuous",
+    "lo": "ປັດຈຸບັນສົມບູນກຳລັງເຮັດ — ເນັ້ນໄລຍະເວລາທີ່ເຮັດຕໍ່ເນື່ອງມາຮອດຕອນນີ້",
+    "pos": "S + have/has + been + V.ing",
+    "neg": "S + haven't/hasn't + been + V.ing",
+    "q": "Have/Has + S + been + V.ing?",
+    "sig": "since, for, all day, how long",
+    "ex": "She has been reading for two hours."
+  },
+  {
+    "group": "Past (ອະດີດ)",
+    "name": "5. Past Simple",
+    "lo": "ອະດີດທຳມະດາ — ເຫດການທີ່ເກີດ ແລະ ຈົບລົງແລ້ວໃນອະດີດ",
+    "pos": "S + V2",
+    "neg": "S + didn't + V1",
+    "q": "Did + S + V1?",
+    "sig": "yesterday, last week/month/year, ago",
+    "ex": "I studied English yesterday."
+  },
+  {
+    "group": "Past (ອະດີດ)",
+    "name": "6. Past Continuous",
+    "lo": "ອະດີດກຳລັງເຮັດ — ກຳລັງເກີດຂຶ້ນໃນຊ່ວງເວລາໃດໜຶ່ງໃນອະດີດ",
+    "pos": "S + was/were + V.ing",
+    "neg": "S + wasn't/weren't + V.ing",
+    "q": "Was/Were + S + V.ing?",
+    "sig": "while, when, at 8 p.m. yesterday",
+    "ex": "I was sleeping when you called."
+  },
+  {
+    "group": "Past (ອະດີດ)",
+    "name": "7. Past Perfect",
+    "lo": "ອະດີດສົມບູນ — ເຫດການທີ່ເກີດກ່ອນອີກເຫດການໜຶ່ງໃນອະດີດ",
+    "pos": "S + had + V3",
+    "neg": "S + hadn't + V3",
+    "q": "Had + S + V3?",
+    "sig": "before, after, already, by the time",
+    "ex": "She had left before I arrived."
+  },
+  {
+    "group": "Past (ອະດີດ)",
+    "name": "8. Past Perfect Continuous",
+    "lo": "ອະດີດສົມບູນກຳລັງເຮັດ — ເນັ້ນຄວາມຕໍ່ເນື່ອງກ່ອນເຫດການອື່ນໃນອະດີດ",
+    "pos": "S + had + been + V.ing",
+    "neg": "S + hadn't + been + V.ing",
+    "q": "Had + S + been + V.ing?",
+    "sig": "for, since, before, when",
+    "ex": "They had been waiting for an hour."
+  },
+  {
+    "group": "Future (ອະນາຄົດ)",
+    "name": "9. Future Simple",
+    "lo": "ອະນາຄົດທຳມະດາ — ຈະເຮັດ, ຕັດສິນໃຈທັນທີ, ຄາດເດົາ, ສັນຍາ",
+    "pos": "S + will + V1",
+    "neg": "S + won't + V1",
+    "q": "Will + S + V1?",
+    "sig": "tomorrow, next week, soon, maybe",
+    "ex": "I will help you tomorrow."
+  },
+  {
+    "group": "Future (ອະນາຄົດ)",
+    "name": "10. Future Continuous",
+    "lo": "ອະນາຄົດກຳລັງເຮັດ — ຈະກຳລັງເຮັດຢູ່ໃນເວລາໃດໜຶ່ງໃນອະນາຄົດ",
+    "pos": "S + will be + V.ing",
+    "neg": "S + won't be + V.ing",
+    "q": "Will + S + be + V.ing?",
+    "sig": "at this time tomorrow, next week",
+    "ex": "I will be traveling tomorrow morning."
+  },
+  {
+    "group": "Future (ອະນາຄົດ)",
+    "name": "11. Future Perfect",
+    "lo": "ອະນາຄົດສົມບູນ — ຈະເຮັດສຳເລັດແລ້ວກ່ອນເວລາໃດໜຶ່ງໃນອະນາຄົດ",
+    "pos": "S + will have + V3",
+    "neg": "S + won't have + V3",
+    "q": "Will + S + have + V3?",
+    "sig": "by tomorrow, by 2027, by the time",
+    "ex": "I will have finished by 5 p.m."
+  },
+  {
+    "group": "Future (ອະນາຄົດ)",
+    "name": "12. Future Perfect Continuous",
+    "lo": "ອະນາຄົດສົມບູນກຳລັງເຮັດ — ເນັ້ນໄລຍະເວລາທີ່ເຮັດຕໍ່ເນື່ອງຮອດຈຸດໜຶ່ງໃນອະນາຄົດ",
+    "pos": "S + will have been + V.ing",
+    "neg": "S + won't have been + V.ing",
+    "q": "Will + S + have been + V.ing?",
+    "sig": "for ... by ..., since ...",
+    "ex": "By June, I will have been working here for 3 years."
+  }
+];
+const PRONOUNS_MATRIX = [
+  {
+    "subj": "I",
+    "obj": "me",
+    "possAdj": "my",
+    "possPro": "mine",
+    "refl": "myself",
+    "lo": "ຂ້ອຍ"
+  },
+  {
+    "subj": "You",
+    "obj": "you",
+    "possAdj": "your",
+    "possPro": "yours",
+    "refl": "yourself / yourselves",
+    "lo": "ເຈົ້າ / ພວກເຈົ້າ"
+  },
+  {
+    "subj": "We",
+    "obj": "us",
+    "possAdj": "our",
+    "possPro": "ours",
+    "refl": "ourselves",
+    "lo": "ພວກເຮົາ"
+  },
+  {
+    "subj": "They",
+    "obj": "them",
+    "possAdj": "their",
+    "possPro": "theirs",
+    "refl": "themselves",
+    "lo": "ພວກເຂົາ / ພວກມັນ"
+  },
+  {
+    "subj": "He",
+    "obj": "him",
+    "possAdj": "his",
+    "possPro": "his",
+    "refl": "himself",
+    "lo": "ລາວ (ຜຊ)"
+  },
+  {
+    "subj": "She",
+    "obj": "her",
+    "possAdj": "her",
+    "possPro": "hers",
+    "refl": "herself",
+    "lo": "ລາວ (ຜຍ)"
+  },
+  {
+    "subj": "It",
+    "obj": "it",
+    "possAdj": "its",
+    "possPro": "—",
+    "refl": "itself",
+    "lo": "ມັນ"
+  }
+];
+const VERBS_V123 = [
+  [
+    "be (am/is/are)",
+    "was / were",
+    "been",
+    "ເປັນ, ຢູ່, ຄື",
+    "I"
+  ],
+  [
+    "go",
+    "went",
+    "gone",
+    "ໄປ",
+    "I"
+  ],
+  [
+    "come",
+    "came",
+    "come",
+    "ມາ",
+    "I"
+  ],
+  [
+    "walk",
+    "walked",
+    "walked",
+    "ຍ່າງ",
+    "R"
+  ],
+  [
+    "run",
+    "ran",
+    "run",
+    "ແລ່ນ",
+    "I"
+  ],
+  [
+    "eat",
+    "ate",
+    "eaten",
+    "ກິນ",
+    "I"
+  ],
+  [
+    "drink",
+    "drank",
+    "drunk",
+    "ດື່ມ",
+    "I"
+  ],
+  [
+    "sleep",
+    "slept",
+    "slept",
+    "ນອນ",
+    "I"
+  ],
+  [
+    "think",
+    "thought",
+    "thought",
+    "ຄິດ",
+    "I"
+  ],
+  [
+    "study",
+    "studied",
+    "studied",
+    "ຮຽນ",
+    "R"
+  ],
+  [
+    "learn",
+    "learned / learnt",
+    "learned / learnt",
+    "ຮຽນຮູ້, ສຶກສາ",
+    "R"
+  ],
+  [
+    "teach",
+    "taught",
+    "taught",
+    "ສອນ",
+    "I"
+  ],
+  [
+    "speak",
+    "spoke",
+    "spoken",
+    "ເວົ້າ (ພາສາ)",
+    "I"
+  ],
+  [
+    "listen",
+    "listened",
+    "listened",
+    "ຟັງ",
+    "R"
+  ],
+  [
+    "read",
+    "read (ເຣດ)",
+    "read (ເຣດ)",
+    "ອ່ານ",
+    "I"
+  ],
+  [
+    "write",
+    "wrote",
+    "written",
+    "ຂຽນ",
+    "I"
+  ],
+  [
+    "talk",
+    "talked",
+    "talked",
+    "ໂອ້ລົມ",
+    "R"
+  ],
+  [
+    "work",
+    "worked",
+    "worked",
+    "ເຮັດວຽກ",
+    "R"
+  ],
+  [
+    "live",
+    "lived",
+    "lived",
+    "ອາໄສ",
+    "R"
+  ],
+  [
+    "leave",
+    "left",
+    "left",
+    "ອອກໄປ, ອອກຈາກ",
+    "I"
+  ],
+  [
+    "stay",
+    "stayed",
+    "stayed",
+    "ພັກອາໄສ",
+    "R"
+  ],
+  [
+    "visit",
+    "visited",
+    "visited",
+    "ຢ້ຽມຢາມ",
+    "R"
+  ],
+  [
+    "see",
+    "saw",
+    "seen",
+    "ເຫັນ, ພົບ",
+    "I"
+  ],
+  [
+    "swim",
+    "swam",
+    "swum",
+    "ລອຍນ້ຳ",
+    "I"
+  ],
+  [
+    "make",
+    "made",
+    "made",
+    "ເຮັດ, ສ້າງ",
+    "I"
+  ],
+  [
+    "start",
+    "started",
+    "started",
+    "ເລີ່ມຕົ້ນ",
+    "R"
+  ],
+  [
+    "finish",
+    "finished",
+    "finished",
+    "ສຳເລັດ",
+    "R"
+  ],
+  [
+    "try",
+    "tried",
+    "tried",
+    "ລອງ, ພະຍາຍາມ",
+    "R"
+  ],
+  [
+    "drive",
+    "drove",
+    "driven",
+    "ຂັບຂີ່",
+    "I"
+  ],
+  [
+    "help",
+    "helped",
+    "helped",
+    "ຊ່ວຍ",
+    "R"
+  ],
+  [
+    "do",
+    "did",
+    "done",
+    "ເຮັດ, ກະທຳ",
+    "I"
+  ],
+  [
+    "have / has",
+    "had",
+    "had",
+    "ມີ",
+    "I"
+  ],
+  [
+    "watch",
+    "watched",
+    "watched",
+    "ເບິ່ງ",
+    "R"
+  ],
+  [
+    "wash",
+    "washed",
+    "washed",
+    "ຊັກ, ລ້າງ, ສະ",
+    "R"
+  ],
+  [
+    "look",
+    "looked",
+    "looked",
+    "ເບິ່ງໄປທີ່",
+    "R"
+  ],
+  [
+    "cook",
+    "cooked",
+    "cooked",
+    "ແຕ່ງກິນ",
+    "R"
+  ],
+  [
+    "travel",
+    "traveled",
+    "traveled",
+    "ເດີນທາງ",
+    "R"
+  ],
+  [
+    "feel",
+    "felt",
+    "felt",
+    "ຮູ້ສຶກ",
+    "I"
+  ],
+  [
+    "open",
+    "opened",
+    "opened",
+    "ເປີດ",
+    "R"
+  ],
+  [
+    "close",
+    "closed",
+    "closed",
+    "ປິດ",
+    "R"
+  ],
+  [
+    "know",
+    "knew",
+    "known",
+    "ຮູ້, ຮູ້ຈັກ",
+    "I"
+  ],
+  [
+    "clean",
+    "cleaned",
+    "cleaned",
+    "ອະນາໄມ",
+    "R"
+  ],
+  [
+    "give",
+    "gave",
+    "given",
+    "ເອົາໃຫ້",
+    "I"
+  ],
+  [
+    "get",
+    "got",
+    "got / gotten",
+    "ໄດ້ຮັບ",
+    "I"
+  ],
+  [
+    "take",
+    "took",
+    "taken",
+    "ຖື, ເອົາ",
+    "I"
+  ],
+  [
+    "love",
+    "loved",
+    "loved",
+    "ຮັກ",
+    "R"
+  ],
+  [
+    "like",
+    "liked",
+    "liked",
+    "ມັກ",
+    "R"
+  ],
+  [
+    "want",
+    "wanted",
+    "wanted",
+    "ຕ້ອງການ, ຢາກ",
+    "R"
+  ],
+  [
+    "need",
+    "needed",
+    "needed",
+    "ຈຳເປັນຕ້ອງ",
+    "R"
+  ],
+  [
+    "understand",
+    "understood",
+    "understood",
+    "ເຂົ້າໃຈ",
+    "I"
+  ],
+  [
+    "buy",
+    "bought",
+    "bought",
+    "ຊື້",
+    "I"
+  ],
+  [
+    "sell",
+    "sold",
+    "sold",
+    "ຂາຍ",
+    "I"
+  ],
+  [
+    "build",
+    "built",
+    "built",
+    "ສ້າງ",
+    "I"
+  ],
+  [
+    "find",
+    "found",
+    "found",
+    "ຊອກຫາພົບ",
+    "I"
+  ],
+  [
+    "say",
+    "said",
+    "said",
+    "ເວົ້າ, ວ່າ",
+    "I"
+  ],
+  [
+    "tell",
+    "told",
+    "told",
+    "ບອກ",
+    "I"
+  ],
+  [
+    "hear",
+    "heard",
+    "heard",
+    "ໄດ້ຍິນ",
+    "I"
+  ],
+  [
+    "send",
+    "sent",
+    "sent",
+    "ສົ່ງ",
+    "I"
+  ],
+  [
+    "spend",
+    "spent",
+    "spent",
+    "ໃຊ້ຈ່າຍ, ໃຊ້ເວລາ",
+    "I"
+  ],
+  [
+    "meet",
+    "met",
+    "met",
+    "ພົບ, ເຈີ",
+    "I"
+  ],
+  [
+    "pay",
+    "paid",
+    "paid",
+    "ຈ່າຍເງິນ",
+    "I"
+  ],
+  [
+    "bring",
+    "brought",
+    "brought",
+    "ນຳມາ",
+    "I"
+  ],
+  [
+    "choose",
+    "chose",
+    "chosen",
+    "ເລືອກ",
+    "I"
+  ],
+  [
+    "break",
+    "broke",
+    "broken",
+    "ແຕກ, ຫັກ",
+    "I"
+  ],
+  [
+    "begin",
+    "began",
+    "begun",
+    "ເລີ່ມຕົ້ນ",
+    "I"
+  ],
+  [
+    "forget",
+    "forgot",
+    "forgotten",
+    "ລືມ",
+    "I"
+  ],
+  [
+    "keep",
+    "kept",
+    "kept",
+    "ເກັບຮັກສາ",
+    "I"
+  ],
+  [
+    "lose",
+    "lost",
+    "lost",
+    "ເສຍ, ເຮັດເສຍ",
+    "I"
+  ],
+  [
+    "win",
+    "won",
+    "won",
+    "ຊະນະ",
+    "I"
+  ],
+  [
+    "wear",
+    "wore",
+    "worn",
+    "ນຸ່ງ, ໃສ່",
+    "I"
+  ],
+  [
+    "fly",
+    "flew",
+    "flown",
+    "ບິນ",
+    "I"
+  ],
+  [
+    "sit",
+    "sat",
+    "sat",
+    "ນັ່ງ",
+    "I"
+  ],
+  [
+    "stand",
+    "stood",
+    "stood",
+    "ຢືນ",
+    "I"
+  ],
+  [
+    "put",
+    "put",
+    "put",
+    "ວາງ, ໃສ່",
+    "I"
+  ],
+  [
+    "cut",
+    "cut",
+    "cut",
+    "ຕັດ",
+    "I"
+  ]
+];
+const SUFFIX_RULES = [
+  {
+    "title": "1. ກົດການຕື່ມ -s / -es / -ies ໃສ່ຄຳນາມ (Nouns → ຈຳນວນຫຼາຍ)",
+    "color": "emerald",
+    "items": [
+      [
+        "ທົ່ວໄປ → ຕື່ມ -s",
+        "book → books, cat → cats, car → cars"
+      ],
+      [
+        "ລົງທ້າຍ ch / sh / x / s / o → ຕື່ມ -es",
+        "watch → watches, dish → dishes, box → boxes, bus → buses"
+      ],
+      [
+        "ລົງທ້າຍ ພະຍັນຊະນະ + y → ຕັດ y ຕື່ມ -ies",
+        "baby → babies, family → families"
+      ],
+      [
+        "ລົງທ້າຍ ສະຫຼະ + y → ຕື່ມ -s",
+        "boy → boys, day → days"
+      ],
+      [
+        "ລົງທ້າຍ f / fe → ປ່ຽນເປັນ -ves",
+        "leaf → leaves, knife → knives"
+      ],
+      [
+        "ປ່ຽນຮູບ (Irregular)",
+        "child → children, person → people, man → men, woman → women"
+      ],
+      [
+        "ນາມນັບບໍ່ໄດ້ → ບໍ່ຕື່ມ s/es",
+        "water, rice, money, time, sugar, cheese"
+      ]
+    ]
+  },
+  {
+    "title": "2. ກົດການຕື່ມ -s / -es / -ies ໃສ່ຄຳກຳມະ (Present Simple: He / She / It)",
+    "color": "indigo",
+    "items": [
+      [
+        "ທົ່ວໄປ → ຕື່ມ -s",
+        "work → works, speak → speaks, eat → eats"
+      ],
+      [
+        "ລົງທ້າຍ o / x / sh / ch / ss → ຕື່ມ -es",
+        "go → goes, do → does, fix → fixes, wash → washes, touch → touches, miss → misses"
+      ],
+      [
+        "ລົງທ້າຍ ພະຍັນຊະນະ + y → ປ່ຽນ y ເປັນ i + es",
+        "study → studies, try → tries, fly → flies"
+      ],
+      [
+        "ລົງທ້າຍ ສະຫຼະ (a,e,i,o,u) + y → ຕື່ມ -s",
+        "play → plays, stay → stays, buy → buys"
+      ],
+      [
+        "ກໍລະນີພິເສດ",
+        "have → has"
+      ]
+    ]
+  },
+  {
+    "title": "3. ກົດການຕື່ມ -ing (Present Continuous / ກຳລັງເຮັດ)",
+    "color": "violet",
+    "items": [
+      [
+        "ລົງທ້າຍ -e → ຕັດ e ອອກແລ້ວຕື່ມ -ing",
+        "give → giving, write → writing, come → coming, take → taking"
+      ],
+      [
+        "1 ພະຍາງ (ສະຫຼະ 1 + ຕົວສະກົດ 1) → ເບີ້ນຕົວສະກົດ + ing",
+        "swim → swimming, run → running, get → getting, stop → stopping, cut → cutting"
+      ],
+      [
+        "ລົງທ້າຍ -ie → ປ່ຽນເປັນ -y + ing",
+        "die → dying, tie → tying"
+      ],
+      [
+        "ທົ່ວໄປ (ລວມທັງ see, play, study) → ຕື່ມ -ing ເລີຍ",
+        "read → reading, see → seeing, study → studying, play → playing"
+      ]
+    ]
+  },
+  {
+    "title": "4. ກົດການຕື່ມ -ed (Past Simple / V2 & V3 ປົກກະຕິ)",
+    "color": "rose",
+    "items": [
+      [
+        "ທົ່ວໄປ → ຕື່ມ -ed",
+        "walk → walked, work → worked, play → played"
+      ],
+      [
+        "ລົງທ້າຍ -e ຢູ່ແລ້ວ → ຕື່ມ -d",
+        "live → lived, love → loved, close → closed"
+      ],
+      [
+        "ລົງທ້າຍ ພະຍັນຊະນະ + y → ປ່ຽນ y ເປັນ i + ed",
+        "study → studied, try → tried"
+      ],
+      [
+        "ລົງທ້າຍ ສະຫຼະ + y → ຕື່ມ -ed ເລີຍ",
+        "stay → stayed, play → played"
+      ],
+      [
+        "1 ພະຍາງ (ສະຫຼະ 1 + ຕົວສະກົດ 1) → ເບີ້ນຕົວສະກົດ + ed",
+        "stop → stopped, plan → planned"
+      ]
+    ]
+  }
+];
+
 function renderDict(root) {
   const q = dictQuery.trim().toLowerCase();
   const isCatFilter = DICT_CATEGORIES.some(c => c.id === dictCat);
@@ -6040,8 +7019,159 @@ function renderDict(root) {
   });
 
   // Group into categories when showing "all" or a unit
+  const isRefTab = ["ref_tenses", "ref_pronouns", "ref_v123", "ref_rules"].includes(dictCat);
   let sectionsHtml = "";
-  if (isCatFilter) {
+  if (dictCat === "ref_tenses") {
+    const groups = ["Present (ປັດຈຸບັນ)", "Past (ອະດີດ)", "Future (ອະນາຄົດ)"];
+    sectionsHtml = groups.map(g => {
+      const items = TENSES_12.filter(x => x.group === g && (!q || (x.name+" "+x.lo+" "+x.pos+" "+x.sig+" "+x.ex).toLowerCase().includes(q)));
+      if (!items.length) return "";
+      const gColor = g.startsWith("Present") ? "bg-indigo-600" : g.startsWith("Past") ? "bg-amber-600" : "bg-emerald-600";
+      return `
+        <section class="space-y-2.5 pt-2">
+          <div class="flex items-center gap-2 px-1 pb-1 border-b border-slate-200/80">
+            <span class="w-2.5 h-2.5 rounded-full ${gColor}"></span>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(g)}</h2>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            ${items.map(x => `
+              <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-2 shadow-sm">
+                <div class="font-extrabold text-slate-900 text-sm sm:text-base">${escapeHtml(x.name)}</div>
+                <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(x.lo)}</p>
+                <div class="space-y-1 text-xs font-mono bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
+                  <div><span class="font-bold text-emerald-700">(+)</span> ${escapeHtml(x.pos)}</div>
+                  <div><span class="font-bold text-rose-600">(-)</span> ${escapeHtml(x.neg)}</div>
+                  <div><span class="font-bold text-indigo-600">(?)</span> ${escapeHtml(x.q)}</div>
+                </div>
+                <div class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/70 rounded-lg px-2.5 py-1">
+                  <span class="font-bold">ຄຳບອກເວລາ:</span> ${escapeHtml(x.sig)}
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <div class="text-xs font-semibold text-slate-800 italic">Ex: ${escapeHtml(x.ex)}</div>
+                  <button data-speak="${escapeHtml(x.ex)}" class="btn-tap p-2 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 shrink-0">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>`;
+    }).join("") || `<div class="rounded-2xl bg-white border border-slate-200 p-8 text-center text-slate-500 text-sm">${t("noMatch")}</div>`;
+  } else if (dictCat === "ref_pronouns") {
+    sectionsHtml = `
+      <section class="space-y-3 pt-1">
+        <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm">
+              <thead class="bg-indigo-50 text-indigo-900 text-[11px] uppercase">
+                <tr>
+                  <th class="px-3 py-3 text-left font-extrabold">Subject (ປະທານ)</th>
+                  <th class="px-3 py-3 text-left font-extrabold">Object (ກຳ)</th>
+                  <th class="px-3 py-3 text-left font-extrabold">Poss. Adj (ເຈົ້າຂອງ+ນາມ)</th>
+                  <th class="px-3 py-3 text-left font-extrabold">Poss. Pro (ຂອງ...)</th>
+                  <th class="px-3 py-3 text-left font-extrabold">Reflexive (ຕົວເອງ)</th>
+                  <th class="px-3 py-3 text-left font-extrabold">ຄຳແປ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${PRONOUNS_MATRIX.map(r => `
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-3 py-2.5 font-extrabold text-indigo-700">${escapeHtml(r.subj)}</td>
+                    <td class="px-3 py-2.5 font-bold text-slate-800">${escapeHtml(r.obj)}</td>
+                    <td class="px-3 py-2.5 font-bold text-slate-800">${escapeHtml(r.possAdj)}</td>
+                    <td class="px-3 py-2.5 font-bold text-slate-800">${escapeHtml(r.possPro)}</td>
+                    <td class="px-3 py-2.5 text-slate-700">${escapeHtml(r.refl)}</td>
+                    <td class="px-3 py-2.5 text-slate-600">${escapeHtml(r.lo)}</td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-2.5">
+          ${[
+            ["Subject (ວາງໜ້າກິລິຍາ)", "She has a book.", "ລາວມີປຶ້ມຫົວໜຶ່ງ."],
+            ["Object (ວາງຫຼັງກິລິຍາ/ຄຳເຊື່ອມ)", "Please help me.", "ກະລຸນາຊ່ວຍຂ້ອຍແດ່."],
+            ["Possessive Adjective (ໜ້າຄຳນາມ)", "This is my car.", "ນີ້ແມ່ນລົດຂອງຂ້ອຍ."],
+            ["Possessive Pronoun (ແທນທັງຄຳນາມ)", "This car is mine.", "ລົດຄັນນີ້ແມ່ນຂອງຂ້ອຍ."],
+            ["Reflexive (ເຮັດດ້ວຍຕົວເອງ)", "I will do it by myself.", "ຂ້ອຍຈະເຮັດມັນດ້ວຍຕົວເອງ."]
+          ].map(([lbl, en, lo]) => `
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-bold text-indigo-600">${escapeHtml(lbl)}</div>
+                <div class="text-sm font-extrabold text-slate-900 mt-0.5">${escapeHtml(en)}</div>
+                <div class="text-xs text-slate-600">${escapeHtml(lo)}</div>
+              </div>
+              <button data-speak="${escapeHtml(en)}" class="btn-tap p-2 rounded-xl bg-white border border-slate-200 text-indigo-600 hover:bg-indigo-50 shrink-0">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>`).join("")}
+        </div>
+      </section>`;
+  } else if (dictCat === "ref_v123") {
+    const vItems = VERBS_V123.filter(r => !q || r.join(" ").toLowerCase().includes(q));
+    sectionsHtml = `
+      <section class="space-y-3 pt-1">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="text-xs text-slate-600">
+            ກິລິຍາ 3 ຊ່ອງທີ່ໃຊ້ບ່ອຍ <span class="font-extrabold text-slate-900">${vItems.length} ຄຳ</span> ·
+            <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-bold text-[10px]">Irregular ປ່ຽນຮູບ</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">Regular ຕື່ມ -ed</span>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm">
+              <thead class="bg-slate-50 text-slate-700 text-[11px] uppercase">
+                <tr>
+                  <th class="px-3 py-2.5 text-left font-extrabold">V1 (ປັດຈຸບັນ)</th>
+                  <th class="px-3 py-2.5 text-left font-extrabold">V2 (ອະດີດ)</th>
+                  <th class="px-3 py-2.5 text-left font-extrabold">V3 (ສົມບູນ)</th>
+                  <th class="px-3 py-2.5 text-left font-extrabold">ຄຳແປ</th>
+                  <th class="px-3 py-2.5 text-left font-extrabold">ຊະນິດ</th>
+                  <th class="px-2 py-2.5 text-center font-extrabold">ຟັງ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${vItems.map(([v1, v2, v3, lo, tp]) => `
+                  <tr class="hover:bg-slate-50/70">
+                    <td class="px-3 py-2 font-extrabold text-slate-900">${escapeHtml(v1)}</td>
+                    <td class="px-3 py-2 font-bold text-indigo-700">${escapeHtml(v2)}</td>
+                    <td class="px-3 py-2 font-bold text-violet-700">${escapeHtml(v3)}</td>
+                    <td class="px-3 py-2 text-slate-700">${escapeHtml(lo)}</td>
+                    <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${tp==='I'?'bg-rose-100 text-rose-700':'bg-emerald-100 text-emerald-700'}">${tp==='I'?'Irregular':'Regular'}</span></td>
+                    <td class="px-2 py-2 text-center">
+                      <button data-speak="${escapeHtml((v1+' '+v2+' '+v3).replace(/\(.*?\)/g,'').replace(/\//g,' '))}" class="btn-tap p-1.5 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100">
+                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>`;
+  } else if (dictCat === "ref_rules") {
+    const colorMap = {
+      emerald: "border-emerald-200 bg-emerald-50/60 text-emerald-900",
+      indigo:  "border-indigo-200 bg-indigo-50/60 text-indigo-900",
+      violet:  "border-violet-200 bg-violet-50/60 text-violet-900",
+      rose:    "border-rose-200 bg-rose-50/60 text-rose-900"
+    };
+    sectionsHtml = `
+      <div class="space-y-4 pt-1">
+        ${SUFFIX_RULES.map(sec => `
+          <div class="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 space-y-3 shadow-sm">
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(sec.title)}</h2>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              ${sec.items.map(([rule, ex]) => `
+                <div class="rounded-xl border ${colorMap[sec.color] || 'border-slate-200 bg-slate-50'} p-3 space-y-1">
+                  <div class="text-xs font-extrabold">${escapeHtml(rule)}</div>
+                  <div class="text-xs font-mono text-slate-800 bg-white/80 rounded-lg px-2 py-1">${escapeHtml(ex)}</div>
+                </div>`).join("")}
+            </div>
+          </div>`).join("")}
+      </div>`;
+  } else if (isCatFilter) {
     const catMeta = DICT_CATEGORIES.find(c => c.id === dictCat);
     const ordered = dictCat === "numbers" ? filtered.slice().sort((a,b) => (parseInt(a.lo,10)||0) - (parseInt(b.lo,10)||0)) : filtered;
     sectionsHtml = filtered.length
@@ -6091,7 +7221,7 @@ function renderDict(root) {
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">${t("dictTitle")} (${ALL_VOCAB.length} ຄຳ)</h1>
-        <p class="text-xs text-slate-500 mt-0.5">ຈັດເປັນ ${DICT_CATEGORIES.length} ໝວດໝູ່ · ກຳລັງສະແດງ ${filtered.length} ຄຳ</p>
+        <p class="text-xs text-slate-500 mt-0.5">${isRefTab ? 'ພາກອ້າງອີງໄວຍາກອນ (12 Tenses · Pronouns · V1/V2/V3 · ກົດການເຕີມຄຳ)' : `ຈັດເປັນ ${DICT_CATEGORIES.length} ໝວດໝູ່ · ກຳລັງສະແດງ ${filtered.length} ຄຳ`}</p>
       </div>
       <div class="relative w-full sm:w-72">
         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -6103,6 +7233,11 @@ function renderDict(root) {
     <div class="flex flex-wrap gap-1.5 pb-1">
       <button data-dc="all" class="dc-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${dictCat==='all'?'bg-slate-900 text-white border-slate-900':'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">ທັງໝົດ (${ALL_VOCAB.length})</button>
       ${DICT_CATEGORIES.map(c => `<button data-dc="${c.id}" class="dc-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${dictCat===c.id? c.pill + ' text-white border-transparent':'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">${escapeHtml(c.label.split(' (')[0])}</button>`).join("")}
+      <span class="w-full sm:w-auto"></span>
+      <button data-dc="ref_tenses" class="dc-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold border transition ${dictCat==='ref_tenses'?'bg-indigo-700 text-white border-transparent shadow-sm':'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'}">12 Tenses</button>
+      <button data-dc="ref_pronouns" class="dc-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold border transition ${dictCat==='ref_pronouns'?'bg-sky-700 text-white border-transparent shadow-sm':'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100'}">Pronouns ຕາຕະລາງ</button>
+      <button data-dc="ref_v123" class="dc-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold border transition ${dictCat==='ref_v123'?'bg-rose-700 text-white border-transparent shadow-sm':'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'}">V1 / V2 / V3 (${VERBS_V123.length})</button>
+      <button data-dc="ref_rules" class="dc-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold border transition ${dictCat==='ref_rules'?'bg-emerald-700 text-white border-transparent shadow-sm':'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'}">ກົດການເຕີມຄຳ</button>
     </div>
 
     <div class="space-y-5">
