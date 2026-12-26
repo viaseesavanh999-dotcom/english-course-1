@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lao-Fancy English Course 1 — ຄອສ໌ທີ 1 (43 ບົດຮຽນ)</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Lao-Fancy EN" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -61,6 +67,41 @@
     @media (max-width: 640px) {
       .hide-sm { display: none; }
     }
+    /* Dark Mode Theme */
+    html.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --brand-soft: #1e1b4b;
+      --ok-soft: #064e3b;
+      --warn-soft: #451a03;
+      --err-soft: #450a0a;
+    }
+    html.dark body { background: #0b1120 !important; color: #f1f5f9 !important; }
+    html.dark header { background: rgba(17, 24, 39, 0.92) !important; border-color: #1f2937 !important; }
+    html.dark .bg-white, html.dark .bg-white\/90, html.dark .bg-white\/95 { background-color: #111827 !important; }
+    html.dark .bg-slate-50, html.dark .bg-slate-50\/70, html.dark .bg-slate-50\/80 { background-color: #1e293b !important; }
+    html.dark .bg-slate-100 { background-color: #1f2937 !important; }
+    html.dark .border-slate-100, html.dark .border-slate-200, html.dark .border-slate-200\/80, html.dark .border-slate-200\/70, html.dark .border-slate-300 { border-color: #334155 !important; }
+    html.dark .text-slate-900, html.dark .text-slate-800 { color: #f1f5f9 !important; }
+    html.dark .text-slate-700, html.dark .text-slate-600 { color: #cbd5e1 !important; }
+    html.dark .text-slate-500, html.dark .text-slate-400 { color: #94a3b8 !important; }
+    html.dark .nav-btn.bg-white { background-color: #312e81 !important; color: #e0e7ff !important; }
+    html.dark input, html.dark select, html.dark textarea { background-color: #0f172a !important; color: #f1f5f9 !important; border-color: #334155 !important; }
+    html.dark #mobileNav { background-color: #111827 !important; border-color: #1f2937 !important; }
+    html.dark .bg-indigo-50 { background-color: #1e1b4b !important; }
+    html.dark .bg-emerald-50 { background-color: #064e3b !important; }
+    html.dark .bg-amber-50 { background-color: #451a03 !important; }
+    html.dark .bg-rose-50 { background-color: #4c0519 !important; }
+    html.dark .bg-sky-50 { background-color: #0c4a6e !important; }
+    html.dark .text-indigo-700, html.dark .text-indigo-800 { color: #c7d2fe !important; }
+    html.dark .text-emerald-700, html.dark .text-emerald-800, html.dark .text-emerald-900 { color: #a7f3d0 !important; }
+    html.dark .text-amber-700, html.dark .text-amber-800 { color: #fde68a !important; }
+    html.dark .text-rose-600, html.dark .text-rose-700, html.dark .text-rose-900 { color: #fecdd3 !important; }
+    html.dark .hover\:bg-slate-50:hover, html.dark .hover\:bg-slate-100:hover, html.dark .hover\:bg-slate-200:hover { background-color: #334155 !important; }
+    .pulse-ring { animation: pulseRing 1.2s ease-in-out infinite; }
+    @keyframes pulseRing { 0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.45); } 50% { box-shadow: 0 0 0 10px rgba(239,68,68,0); } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -79,11 +120,13 @@
       </div>
 
       <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl" id="desktopNav">
-        <button data-nav="roadmap" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition"></button>
-        <button data-nav="flashcards" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition"></button>
-        <button data-nav="tools" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition"></button>
-        <button data-nav="dict" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition"></button>
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl" id="desktopNav">
+        <button data-nav="roadmap" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap"></button>
+        <button data-nav="flashcards" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap"></button>
+        <button data-nav="practice" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap"></button>
+        <button data-nav="progress" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap"></button>
+        <button data-nav="tools" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap"></button>
+        <button data-nav="dict" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap"></button>
       </nav>
 
       <!-- Stats & Controls -->
@@ -94,6 +137,12 @@
         <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold" title="XP">
           <span>⚡</span><span id="statXp">0</span>
         </div>
+        <button id="speedBtn" class="px-2 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-bold text-slate-700 transition" title="Speech Speed">
+          1×
+        </button>
+        <button id="darkBtn" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition" title="Dark Mode">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
         <button id="muteBtn" class="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 transition" title="Toggle Sound">
           <i data-lucide="volume-2" class="w-4 h-4"></i>
         </button>
@@ -104,11 +153,13 @@
     </div>
 
     <!-- Mobile Nav -->
-    <div class="md:hidden border-t border-slate-100 bg-white px-2 py-1.5 flex items-center justify-around gap-1" id="mobileNav">
-      <button data-nav="roadmap" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-semibold text-center"></button>
-      <button data-nav="flashcards" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-semibold text-center"></button>
-      <button data-nav="tools" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-semibold text-center"></button>
-      <button data-nav="dict" class="nav-btn flex-1 py-1.5 rounded-lg text-xs font-semibold text-center"></button>
+    <div class="lg:hidden border-t border-slate-100 bg-white px-2 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar" id="mobileNav">
+      <button data-nav="roadmap" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap"></button>
+      <button data-nav="flashcards" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap"></button>
+      <button data-nav="practice" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap"></button>
+      <button data-nav="progress" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap"></button>
+      <button data-nav="tools" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap"></button>
+      <button data-nav="dict" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap"></button>
     </div>
   </header>
 
@@ -132,6 +183,9 @@ const UI = {
     navRoadmap: "ແຜນການຮຽນ",
     navFlashcards: "ແຟຼດກາດ SRS",
     navTools: "ເຄື່ອງມືຝຶກ",
+    navWrite: "ຝຶກຂຽນ",
+    navPractice: "ຝຶກທັກສະ",
+    navProgress: "ຄວາມຄືບໜ້າ",
     navDict: "ຄຳສັບ & ກິລິຍາ",
     heroTitle: "ຄອສ໌ທີ 1: ພື້ນຖານພາສາອັງກິດສຳລັບຄົນລາວ",
     heroDesc: "ຄົບທັງ 43 ບົດຮຽນຈາກປື້ມແບບຮຽນ LAO-FANCY — ມີສຽງອ່ານ, ແຟຼດກາດຈຳແບບ SRS, ຕົວສ້າງປະໂຫຍກ ແລະ ແບບຝຶກຫັດພ້ອມສະເຫຼີຍ.",
@@ -185,6 +239,9 @@ const UI = {
     navRoadmap: "แผนการเรียน",
     navFlashcards: "แฟลชการ์ด SRS",
     navTools: "เครื่องมือฝึก",
+    navWrite: "ฝึกเขียน",
+    navPractice: "ฝึกทักษะ",
+    navProgress: "ความคืบหน้า",
     navDict: "คลังคำศัพท์",
     heroTitle: "คอร์สที่ 1: พื้นฐานภาษาอังกฤษ (Lao-Fancy)",
     heroDesc: "ครบทั้ง 43 บทเรียนจากหนังสือเรียน LAO-FANCY — มีเสียงอ่าน, แฟลชการ์ด SRS, เกมเรียงประโยค และแบบฝึกหัดพร้อมเฉลย",
@@ -1728,6 +1785,11 @@ const defaultState = {
   completed: [], // lesson ids
   srs: {},       // wordKey -> { interval, due, ease, reps }
   customCards: [],
+  darkMode: false,
+  speechRate: 1,
+  mistakes: {},  // enKey -> { en, lo, rd, lessonId, count, lastAt, src }
+  unitScores: {}, // unitId -> best score out of 10
+  xpLog: {},     // YYYY-MM-DD -> xp earned
 };
 
 let store = loadStore();
@@ -1745,6 +1807,15 @@ let fcShowAdd = false;
 let fcShowPick = false;
 let fcPickQuery = "";
 let fcPickCat = "all";
+let wrMode = "en2lo"; // en2lo | lo2en
+let wrCat = "all";
+let wrIndex = 0;
+let wrPool = [];
+let wrAnswered = null; // null | { ok, userVal, target }
+let wrHint = false;
+let wrScoreOk = 0;
+let wrScoreErr = 0;
+let wrStreak = 0;
 let wbState = {}; // quizIndex -> chosen words array
 let numToolVal = 365;
 let timeH = 20, timeM = 15;
@@ -1761,7 +1832,17 @@ function loadStore() {
       parsed.dailyXp = 0;
       parsed.lastDay = today;
     }
-    return { ...defaultState, ...parsed };
+    return {
+      ...defaultState,
+      ...parsed,
+      srs: parsed.srs || {},
+      customCards: Array.isArray(parsed.customCards) ? parsed.customCards : [],
+      mistakes: parsed.mistakes || {},
+      unitScores: parsed.unitScores || {},
+      xpLog: parsed.xpLog || {},
+      speechRate: [0.75, 1, 1.25].includes(Number(parsed.speechRate)) ? Number(parsed.speechRate) : 1,
+      darkMode: Boolean(parsed.darkMode),
+    };
   } catch (e) {
     return { ...defaultState };
   }
@@ -1905,6 +1986,9 @@ function speak(text, rate = 0.95) {
   try {
     const cleanText = _cleanSpeechText(text);
     if (!cleanText) return;
+    const globalRate = Number(store.speechRate) || 1;
+    // Scale caller rate smoothly around global preference (keep slow 0.7x buttons slower)
+    rate = Math.max(0.55, Math.min(1.4, (Number(rate) || 0.95) * globalRate));
     try {
       if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
     } catch (e) {}
@@ -1955,8 +2039,47 @@ function playSfx(type) {
 function addXp(amount) {
   store.xp += amount;
   store.dailyXp += amount;
+  const today = new Date().toISOString().slice(0, 10);
+  if (!store.xpLog) store.xpLog = {};
+  store.xpLog[today] = (store.xpLog[today] || 0) + amount;
   saveStore();
   updateHeader();
+}
+
+function recordMistake(card, src = "write") {
+  if (!card || !card.en) return;
+  if (!store.mistakes) store.mistakes = {};
+  const key = String(card.en).trim().toLowerCase();
+  const prev = store.mistakes[key];
+  store.mistakes[key] = {
+    en: card.en,
+    lo: card.lo || "",
+    rd: card.rd || "",
+    lessonId: card.lessonId || 0,
+    count: (prev ? (prev.count || 0) : 0) + 1,
+    lastAt: new Date().toISOString().slice(0, 10),
+    src,
+  };
+  saveStore();
+}
+
+function clearMistake(en) {
+  if (!store.mistakes) return;
+  const key = String(en || "").trim().toLowerCase();
+  if (store.mistakes[key]) {
+    delete store.mistakes[key];
+    saveStore();
+  }
+}
+
+function getMistakeCards() {
+  if (!store.mistakes) return [];
+  return Object.values(store.mistakes).sort((a, b) => (b.count || 0) - (a.count || 0));
+}
+
+function applyDarkMode() {
+  if (store.darkMode) document.documentElement.classList.add("dark");
+  else document.documentElement.classList.remove("dark");
 }
 
 function toast(msg) {
@@ -5251,6 +5374,300 @@ const VOCAB_USAGE = {
   "follow the rule": "ໃຊ້ຫຼັງ must / have to · Ex: She has to follow the rule."
 };
 
+const EX_LO = {
+  "11:05 → It's eleven oh five.": "11:05 → ຕອນນີ້ສິບເອັດໂມງຫ້ານາທີ.",
+  "After I finish, I play.": "ຫຼັງຈາກຂ້ອຍເຮັດແລ້ວ, ຂ້ອຍກໍຫຼິ້ນ.",
+  "All apples are green.": "ໝາກແອັບເປີ້ນທັງໝົດເປັນສີຂຽວ.",
+  "All students like him.": "ນັກຮຽນທຸກຄົນມັກລາວ(ຜຊ).",
+  "Are you a farmer?": "ເຈົ້າເປັນຊາວນາບໍ?",
+  "Class starts in September.": "ຫ້ອງຮຽນເລີ່ມໃນເດືອນກັນຍາ.",
+  "Do you ever study Japanese?": "ເຈົ້າເຄີຍຮຽນພາສາຍີ່ປຸ່ນບໍ?",
+  "Do you have a bicycle?": "ເຈົ້າມີລົດຖີບບໍ?",
+  "Do you like noodle soup?": "ເຈົ້າມັກກິນເຝີບໍ?",
+  "Do you see anyone?": "ເຈົ້າເຫັນໃຜຢູ່ບໍ?",
+  "Does she teach your class?": "ລາວ(ຜຍ)ສອນຫ້ອງຂອງເຈົ້າບໍ?",
+  "Everyone is here.": "ທຸກໆຄົນຢູ່ທີ່ນີ້.",
+  "He can speak English fluently.": "ລາວ(ຜຊ)ສາມາດເວົ້າພາສາອັງກິດໄດ້ຢ່າງຄ່ອງແຄ້ວ.",
+  "He doesn't have a child.": "ລາວ(ຜຊ)ບໍ່ມີລູກ.",
+  "He drives to work.": "ລາວ(ຜຊ)ຂັບລົດໄປວຽກ.",
+  "He goes home at 8:00.": "ລາວ(ຜຊ)ກັບບ້ານຕອນ 8:00 ໂມງ.",
+  "He has a beautiful car.": "ລາວ(ຜຊ)ມີລົດຄັນງາມ.",
+  "He is a doctor.": "ລາວ(ຜຊ)ເປັນທ່ານໝໍ.",
+  "He is at school.": "ລາວ(ຜຊ)ຢູ່ໂຮງຮຽນ.",
+  "He is at work.": "ລາວ(ຜຊ)ຢູ່ບ່ອນເຮັດວຽກ.",
+  "He is going to school.": "ລາວ(ຜຊ)ກຳລັງໄປໂຮງຮຽນ.",
+  "He is going to stop from now on.": "ລາວ(ຜຊ)ຈະເຊົາຕັ້ງແຕ່ນີ້ເປັນຕົ້ນໄປ.",
+  "He is my cousin.": "ລາວ(ຜຊ)ແມ່ນລູກພີ່ລູກນ້ອງຂອງຂ້ອຍ.",
+  "He is my friend so I help him.": "ລາວເປັນໝູ່ຂອງຂ້ອຍ ສະນັ້ນຂ້ອຍຈຶ່ງຊ່ວຍລາວ.",
+  "He is my older brother.": "ລາວ(ຜຊ)ແມ່ນອ້າຍຂອງຂ້ອຍ.",
+  "He is poor but he is happy.": "ລາວທຸກຍາກ ແຕ່ລາວມີຄວາມສຸກ.",
+  "He is running in the park.": "ລາວ(ຜຊ)ກຳລັງແລ່ນຢູ່ໃນສວນ.",
+  "He looks at me.": "ລາວ(ຜຊ)ເບິ່ງມາທີ່ຂ້ອຍ.",
+  "He never has a cat.": "ລາວ(ຜຊ)ບໍ່ເຄີຍມີແມວ.",
+  "He plays football.": "ລາວ(ຜຊ)ຫຼິ້ນກິລາເຕະບານ.",
+  "He runs every morning.": "ລາວ(ຜຊ)ແລ່ນທຸກໆຕອນເຊົ້າ.",
+  "He speaks English well.": "ລາວ(ຜຊ)ເວົ້າພາສາອັງກິດເກັ່ງ.",
+  "He works on Saturday.": "ລາວ(ຜຊ)ເຮັດວຽກວັນເສົາ.",
+  "He works on Thursday.": "ລາວ(ຜຊ)ເຮັດວຽກວັນພະຫັດ.",
+  "How do you go to work?": "ເຈົ້າໄປວຽກແນວໃດ?",
+  "How do you make money?": "ເຈົ້າຫາເງິນແນວໃດ?",
+  "How many cars do you have?": "ເຈົ້າມີລົດໃຫຍ່ຈັກຄັນ?",
+  "How much water is there?": "ມີນ້ຳຫຼາຍປານໃດ?",
+  "I always cook dinner.": "ຂ້ອຍແຕ່ງກິນເຂົ້າແລງຕະຫຼອດ.",
+  "I always do my homework.": "ຂ້ອຍເຮັດວຽກບ້ານຕະຫຼອດ.",
+  "I always visit my grandparents.": "ຂ້ອຍໄປຢ້ຽມຢາມພໍ່ເຖົ້າແມ່ເຖົ້າຕະຫຼອດ.",
+  "I am a soldier.": "ຂ້ອຍເປັນທະຫານ.",
+  "I am a student.": "ຂ້ອຍເປັນນັກຮຽນ.",
+  "I am a teacher.": "ຂ້ອຍແມ່ນອາຈານ.",
+  "I am at home.": "ຂ້ອຍຢູ່ເຮືອນ.",
+  "I am calling her right now.": "ຂ້ອຍກຳລັງໂທຫາລາວ(ຜຍ)ຕອນນີ້.",
+  "I am doing housework at the moment.": "ຂ້ອຍກຳລັງເຮັດວຽກເຮືອນນະຕອນນີ້.",
+  "I am going to finish it.": "ຂ້ອຍຈະເຮັດມັນໃຫ້ສຳເລັດ.",
+  "I am happy.": "ຂ້ອຍມີຄວາມສຸກ.",
+  "I am not a police.": "ຂ້ອຍບໍ່ແມ່ນຕຳຫຼວດ.",
+  "I am not going to give up.": "ຂ້ອຍຈະບໍ່ຍອມແພ້.",
+  "I am working to save money.": "ຂ້ອຍກຳລັງເຮັດວຽກເພື່ອທ້ອນເງິນ.",
+  "I am writing a book.": "ຂ້ອຍກຳລັງຂຽນປຶ້ມ.",
+  "I arrive home early.": "ຂ້ອຍມາຮອດເຮືອນໄວ.",
+  "I build a house.": "ຂ້ອຍສ້າງເຮືອນ.",
+  "I buy many things.": "ຂ້ອຍຊື້ສິ່ງຂອງຫຼາຍຢ່າງ.",
+  "I can do everything.": "ຂ້ອຍສາມາດເຮັດທຸກຢ່າງໄດ້.",
+  "I can run fast.": "ຂ້ອຍສາມາດແລ່ນໄວໄດ້.",
+  "I clean my bedroom.": "ຂ້ອຍອະນາໄມຫ້ອງນອນຂອງຂ້ອຍ.",
+  "I do homework.": "ຂ້ອຍເຮັດວຽກບ້ານ.",
+  "I don't eat anything.": "ຂ້ອຍບໍ່ກິນອິຫຍັງເລີຍ.",
+  "I don't eat papaya salad.": "ຂ້ອຍບໍ່ກິນຕຳໝາກຫຸ່ງ.",
+  "I don't have any cars.": "ຂ້ອຍບໍ່ມີລົດໃຫຍ່ຈັກຄັນເລີຍ.",
+  "I don't have time.": "ຂ້ອຍບໍ່ມີເວລາ.",
+  "I drink a little milk.": "ຂ້ອຍດື່ມນົມໜ້ອຍໜຶ່ງ.",
+  "I eat an orange.": "ຂ້ອຍກິນໝາກກ້ຽງໜ່ວຍໜຶ່ງ.",
+  "I eat before I leave.": "ຂ້ອຍກິນກ່ອນຂ້ອຍອອກໄປ.",
+  "I eat/have breakfast at 7:00.": "ຂ້ອຍກິນເຂົ້າເຊົ້າຕອນ 7:00 ໂມງ.",
+  "I exercise in the morning.": "ຂ້ອຍອອກກຳລັງກາຍໃນຕອນເຊົ້າ.",
+  "I feed the dog, then I go to bed.": "ຂ້ອຍເກືອໝາ ແລ້ວຂ້ອຍກໍເຂົ້ານອນ.",
+  "I feel happy.": "ຂ້ອຍຮູ້ສຶກມີຄວາມສຸກ.",
+  "I finish school, then I go home.": "ຂ້ອຍເລີກຮຽນ ແລ້ວຂ້ອຍກໍເມືອເຮືອນ.",
+  "I fly to Thailand on Tuesday.": "ຂ້ອຍບິນໄປປະເທດໄທວັນອັງຄານ.",
+  "I get a lot of candies.": "ຂ້ອຍໄດ້ຮັບເຂົ້າໜົມຫຼາຍ.",
+  "I get up early.": "ຂ້ອຍຕື່ນນອນເຊົ້າ.",
+  "I give my mother some money.": "ຂ້ອຍເອົາເງິນຈຳນວນໜຶ່ງໃຫ້ແມ່ຂອງຂ້ອຍ.",
+  "I go home at 5:30.": "ຂ້ອຍເມືອເຮືອນຕອນ 5:30 ໂມງ.",
+  "I go out on Friday.": "ຂ້ອຍອອກໄປຫຼິ້ນວັນສຸກ.",
+  "I go to bed at 10:00.": "ຂ້ອຍເຂົ້ານອນຕອນ 10:00 ໂມງ.",
+  "I go to school by bicycle.": "ຂ້ອຍໄປໂຮງຮຽນດ້ວຍລົດຖີບ.",
+  "I go to school by motorbike.": "ຂ້ອຍໄປໂຮງຮຽນດ້ວຍລົດຈັກ.",
+  "I have a big family.": "ຂ້ອຍມີຄອບຄົວໃຫຍ່.",
+  "I have a girlfriend.": "ຂ້ອຍມີແຟນສາວ.",
+  "I have a lot of money.": "ຂ້ອຍມີເງິນຫຼາຍ.",
+  "I have breakfast, then I get dressed.": "ຂ້ອຍກິນເຂົ້າເຊົ້າ ແລ້ວຂ້ອຍກໍແຕ່ງຕົວ.",
+  "I have dinner with my family.": "ຂ້ອຍກິນເຂົ້າແລງກັບຄອບຄົວຂອງຂ້ອຍ.",
+  "I have money for you.": "ຂ້ອຍມີເງິນໃຫ້ເຈົ້າ.",
+  "I have nothing.": "ຂ້ອຍບໍ່ມີອິຫຍັງເລີຍ.",
+  "I have some money.": "ຂ້ອຍມີເງິນຈຳນວນໜຶ່ງ.",
+  "I have something to tell you.": "ຂ້ອຍມີບາງຢ່າງຈະບອກເຈົ້າ.",
+  "I have two brothers.": "ຂ້ອຍມີອ້າຍ/ນ້ອງຊາຍສອງຄົນ.",
+  "I have two children.": "ຂ້ອຍມີລູກສອງຄົນ.",
+  "I help my mother work.": "ຂ້ອຍຊ່ວຍແມ່ເຮັດວຽກ.",
+  "I just want to tell you.": "ຂ້ອຍພຽງແຄ່ຢາກບອກເຈົ້າ.",
+  "I know this man.": "ຂ້ອຍຮູ້ຈັກຜູ້ຊາຍຄົນນີ້.",
+  "I learn to speak English.": "ຂ້ອຍຮຽນເວົ້າພາສາອັງກິດ.",
+  "I leave home at 7:30.": "ຂ້ອຍອອກບ້ານຕອນ 7:30 ໂມງ.",
+  "I leave home in the morning.": "ຂ້ອຍອອກບ້ານໃນຕອນເຊົ້າ.",
+  "I leave work at 5:00.": "ຂ້ອຍເລີກວຽກຕອນ 5:00 ໂມງ.",
+  "I like English.": "ຂ້ອຍມັກພາສາອັງກິດ.",
+  "I like cheese.": "ຂ້ອຍມັກເນີຍແຂງ.",
+  "I like her because she is honest.": "ຂ້ອຍມັກລາວ(ຜຍ)ເພາະວ່າລາວຊື່ສັດ.",
+  "I like that house.": "ຂ້ອຍມັກເຮືອນຫຼັງນັ້ນ.",
+  "I like to drink Pepsi.": "ຂ້ອຍມັກດື່ມເປັບຊີ້.",
+  "I like to eat Lao food.": "ຂ້ອຍມັກກິນອາຫານລາວ.",
+  "I like to swim.": "ຂ້ອຍມັກລອຍນ້ຳ.",
+  "I like to visit Pakse.": "ຂ້ອຍມັກໄປຢ້ຽມຢາມປາກເຊ.",
+  "I live in Vientiane.": "ຂ້ອຍອາໄສຢູ່ວຽງຈັນ.",
+  "I live with my parents.": "ຂ້ອຍອາໄສຢູ່ກັບພໍ່ແມ່.",
+  "I love my dog.": "ຂ້ອຍຮັກໝາຂອງຂ້ອຍ.",
+  "I must leave now.": "ຂ້ອຍຕ້ອງອອກໄປຕອນນີ້ແລ້ວ.",
+  "I need more water.": "ຂ້ອຍຕ້ອງການນ້ຳເພີ່ມອີກ.",
+  "I need to go.": "ຂ້ອຍຈຳເປັນຕ້ອງໄປແລ້ວ.",
+  "I play football on Monday.": "ຂ້ອຍເຕະບານໃນວັນຈັນ.",
+  "I promise I will be good.": "ຂ້ອຍສັນຍາວ່າຂ້ອຍຈະເປັນຄົນດີ.",
+  "I read a magazine.": "ຂ້ອຍອ່ານວາລະສານ.",
+  "I read books at night.": "ຂ້ອຍອ່ານປຶ້ມຕອນກາງຄືນ.",
+  "I see Jane and John.": "ຂ້ອຍເຫັນເຈນ ແລະ ຈອນ.",
+  "I see a snake.": "ຂ້ອຍເຫັນງູໂຕໜຶ່ງ.",
+  "I sometimes drink beer.": "ບາງຄັ້ງຂ້ອຍກໍດື່ມເບຍ.",
+  "I start work in March.": "ຂ້ອຍເລີ່ມວຽກໃນເດືອນມີນາ.",
+  "I still love you.": "ຂ້ອຍຍັງຮັກເຈົ້າຢູ່.",
+  "I study English with Ajan Lay.": "ຂ້ອຍຮຽນພາສາອັງກິດກັບອາຈານເລ.",
+  "I take a shower every morning.": "ຂ້ອຍອາບນ້ຳທຸກໆຕອນເຊົ້າ.",
+  "I take a shower, and then I make up.": "ຂ້ອຍອາບນ້ຳ ແລ້ວຂ້ອຍກໍແຕ່ງໜ້າ.",
+  "I teach English.": "ຂ້ອຍສອນພາສາອັງກິດ.",
+  "I think about you.": "ຂ້ອຍຄິດເຖິງເຈົ້າ.",
+  "I travel by plane.": "ຂ້ອຍເດີນທາງດ້ວຍຍົນ.",
+  "I use English to communicate.": "ຂ້ອຍໃຊ້ພາສາອັງກິດເພື່ອສື່ສານ.",
+  "I usually go to the temple.": "ປົກກະຕິຂ້ອຍໄປວັດ.",
+  "I visit Laos in October.": "ຂ້ອຍໄປຢ້ຽມຢາມປະເທດລາວໃນເດືອນຕຸລາ.",
+  "I visit them on Sunday.": "ຂ້ອຍໄປຢ້ຽມຢາມພວກເຂົາວັນອາທິດ.",
+  "I wake up at 6:30.": "ຂ້ອຍຕື່ນນອນຕອນ 6:30 ໂມງ.",
+  "I walk to school every day.": "ຂ້ອຍຍ່າງໄປໂຮງຮຽນທຸກໆມື້.",
+  "I walk to the market.": "ຂ້ອຍຍ່າງໄປຕະຫຼາດ.",
+  "I want to sleep now.": "ຂ້ອຍຢາກນອນຕອນນີ້.",
+  "I want to study with you.": "ຂ້ອຍຢາກຮຽນນຳເຈົ້າ.",
+  "I want to talk with you.": "ຂ້ອຍຢາກໂອ້ລົມກັບເຈົ້າ.",
+  "I wash my hair every day.": "ຂ້ອຍສະຜົມທຸກໆມື້.",
+  "I watch TV every night.": "ຂ້ອຍເບິ່ງໂທລະທັດທຸກໆຄືນ.",
+  "I will do it tonight.": "ຂ້ອຍຈະເຮັດມັນຄືນນີ້.",
+  "I will go to Thailand in July.": "ຂ້ອຍຈະໄປປະເທດໄທໃນເດືອນກໍລະກົດ.",
+  "I will travel to Thailand soon.": "ຂ້ອຍຈະເດີນທາງໄປປະເທດໄທໄວໆນີ້.",
+  "I will try again.": "ຂ້ອຍຈະລອງໃໝ່ອີກຄັ້ງ.",
+  "I will visit my grandmother.": "ຂ້ອຍຈະໄປຢ້ຽມຢາມແມ່ເຖົ້າ/ຍ່າຂອງຂ້ອຍ.",
+  "I work for a bank.": "ຂ້ອຍເຮັດວຽກໃຫ້ທະນາຄານ.",
+  "I write a book.": "ຂ້ອຍຂຽນປຶ້ມຫົວໜຶ່ງ.",
+  "I'm looking out of the window.": "ຂ້ອຍກຳລັງເບິ່ງອອກໄປນອກປ່ອງຢ້ຽມ.",
+  "If I have money, I will buy a car.": "ຖ້າຂ້ອຍມີເງິນ ຂ້ອຍຈະຊື້ລົດໃຫຍ່.",
+  "Is he an employee?": "ລາວ(ຜຊ)ເປັນພະນັກງານບໍ?",
+  "Is she hanging out tonight?": "ຄືນນີ້ລາວ(ຜຍ)ຈະອອກໄປຫຼິ້ນບໍ?",
+  "Is there a market here?": "ທີ່ນີ້ມີຕະຫຼາດບໍ?",
+  "Is there any sugar?": "ມີນ້ຳຕານຢູ່ບໍ?",
+  "It is at home.": "ມັນຢູ່ເຮືອນ.",
+  "It is cool in November.": "ອາກາດເຢັນໃນເດືອນພະຈິກ.",
+  "It rains in May.": "ຝົນຕົກໃນເດືອນພຶດສະພາ.",
+  "It's seven o'clock.": "ຕອນນີ້ເຈັດໂມງຕົງ.",
+  "Jane has enough time.": "ເຈນມີເວລາພຽງພໍ.",
+  "Jane is my friend.": "ເຈນເປັນໝູ່ຂອງຂ້ອຍ.",
+  "Lao New Year is in April.": "ປີໃໝ່ລາວແມ່ນໃນເດືອນເມສາ.",
+  "Maybe, it will rain today.": "ບາງທີມື້ນີ້ຝົນອາດຈະຕົກ.",
+  "Most people are from Laos.": "ຄົນສ່ວນຫຼາຍແມ່ນມາຈາກປະເທດລາວ.",
+  "My birthday is in January.": "ວັນເກີດຂອງຂ້ອຍແມ່ນໃນເດືອນມັງກອນ.",
+  "My brother comes here today.": "ອ້າຍ/ນ້ອງຊາຍຂອງຂ້ອຍມາທີ່ນີ້ມື້ນີ້.",
+  "My brother studies English.": "ອ້າຍ/ນ້ອງຊາຍຂອງຂ້ອຍຮຽນພາສາອັງກິດ.",
+  "My computer is big.": "ຄອມພິວເຕີຂອງຂ້ອຍໜ່ວຍໃຫຍ່.",
+  "My father works at a bank.": "ພໍ່ຂອງຂ້ອຍເຮັດວຽກຢູ່ທະນາຄານ.",
+  "My grandfather is still young.": "ພໍ່ເຖົ້າ/ປູ່ຂອງຂ້ອຍຍັງໜຸ່ມຢູ່.",
+  "My mom goes to the market.": "ແມ່ຂອງຂ້ອຍໄປຕະຫຼາດ.",
+  "My mother cooks dinner.": "ແມ່ຂອງຂ້ອຍແຕ່ງກິນເຂົ້າແລງ.",
+  "My mother eats pizza.": "ແມ່ຂອງຂ້ອຍກິນພິດຊ່າ.",
+  "My mother has five children.": "ແມ່ຂອງຂ້ອຍມີລູກຫ້າຄົນ.",
+  "My mother often sleeps late.": "ແມ່ຂອງຂ້ອຍມັກນອນເດິກ.",
+  "My sister is a doctor.": "ເອື້ອຍ/ນ້ອງສາວຂອງຂ້ອຍເປັນທ່ານໝໍ.",
+  "My son does his homework.": "ລູກຊາຍຂອງຂ້ອຍເຮັດວຽກບ້ານຂອງລາວ.",
+  "No one loves me.": "ບໍ່ມີໃຜຮັກຂ້ອຍເລີຍ.",
+  "Normally, I study at home.": "ປົກກະຕິແລ້ວຂ້ອຍຮຽນຢູ່ເຮືອນ.",
+  "Our school has many students.": "ໂຮງຮຽນຂອງພວກເຮົາມີນັກຮຽນຫຼາຍ.",
+  "Peter won't help you.": "ປີເຕີ້ຈະບໍ່ຊ່ວຍເຈົ້າ.",
+  "Please buy ice-cream for me.": "ກະລຸນາຊື້ກະແລ້ມໃຫ້ຂ້ອຍແດ່.",
+  "Please help me.": "ກະລຸນາຊ່ວຍຂ້ອຍແດ່.",
+  "School ends in June.": "ໂຮງຮຽນປິດໃນເດືອນມິຖຸນາ.",
+  "She buys a brush.": "ລາວ(ຜຍ)ຊື້ແປງຖູ.",
+  "She comes in August.": "ລາວ(ຜຍ)ມາໃນເດືອນສິງຫາ.",
+  "She does housework in the evening.": "ລາວ(ຜຍ)ເຮັດວຽກເຮືອນໃນຕອນແລງ.",
+  "She goes home with me.": "ລາວ(ຜຍ)ເມືອເຮືອນກັບຂ້ອຍ.",
+  "She goes to work every day.": "ລາວ(ຜຍ)ໄປວຽກທຸກໆມື້.",
+  "She has a car.": "ລາວ(ຜຍ)ມີລົດໃຫຍ່ຄັນໜຶ່ງ.",
+  "She has a few friends.": "ລາວ(ຜຍ)ມີໝູ່ສອງສາມຄົນ.",
+  "She has a lot of money.": "ລາວ(ຜຍ)ມີເງິນຫຼາຍ.",
+  "She has to follow the rule.": "ລາວ(ຜຍ)ຕ້ອງປະຕິບັດກົດລະບຽບ.",
+  "She is a doctor.": "ລາວ(ຜຍ)ເປັນທ່ານໝໍ.",
+  "She is a student.": "ລາວ(ຜຍ)ເປັນນັກຮຽນ.",
+  "She is a teacher.": "ລາວ(ຜຍ)ແມ່ນອາຈານ.",
+  "She is a vendor.": "ລາວ(ຜຍ)ແມ່ນແມ່ຄ້າ.",
+  "She is at school. / at 7:00": "ລາວ(ຜຍ)ຢູ່ໂຮງຮຽນ. / ຕອນ 7:00 ໂມງ.",
+  "She is coming here now.": "ລາວ(ຜຍ)ກຳລັງມາທີ່ນີ້ຕອນນີ້.",
+  "She is my daughter.": "ລາວ(ຜຍ)ແມ່ນລູກສາວຂອງຂ້ອຍ.",
+  "She is my mother.": "ລາວ(ຜຍ)ແມ່ນແມ່ຂອງຂ້ອຍ.",
+  "She is my younger sister.": "ລາວ(ຜຍ)ແມ່ນນ້ອງສາວຂອງຂ້ອຍ.",
+  "She is tired.": "ລາວ(ຜຍ)ເມື່ອຍ.",
+  "She is under the table.": "ລາວ(ຜຍ)ຢູ່ກ້ອງໂຕະ.",
+  "She listens to me.": "ລາວ(ຜຍ)ຟັງຂ້ອຍ.",
+  "She listens to music every night.": "ລາວ(ຜຍ)ຟັງເພງທຸກໆຄືນ.",
+  "She makes a cake.": "ລາວ(ຜຍ)ເຮັດເຄັກ.",
+  "She makes up her face.": "ລາວ(ຜຍ)ແຕ່ງໜ້າຂອງລາວ.",
+  "She studies on the weekend.": "ລາວ(ຜຍ)ຮຽນໃນວັນທ້າຍອາທິດ.",
+  "She understands me.": "ລາວ(ຜຍ)ເຂົ້າໃຈຂ້ອຍ.",
+  "She works at the bank.": "ລາວ(ຜຍ)ເຮັດວຽກຢູ່ທະນາຄານ.",
+  "Some people sell food here.": "ບາງຄົນຂາຍອາຫານຢູ່ທີ່ນີ້.",
+  "That is Jane's uncle.": "ນັ້ນແມ່ນລຸງຂອງເຈນ.",
+  "That is a woman.": "ນັ້ນແມ່ນຜູ້ຍິງຄົນໜຶ່ງ.",
+  "The apple is near the book.": "ໝາກແອັບເປີ້ນຢູ່ໃກ້ປຶ້ມ.",
+  "The ball is in the box.": "ໝາກບານຢູ່ໃນກ່ອງ.",
+  "The ball is on the box.": "ໝາກບານຢູ່ເທິງກ່ອງ.",
+  "The bird is far from the house.": "ນົກຢູ່ໄກຈາກເຮືອນ.",
+  "The cat is behind the box.": "ແມວຢູ່ທາງຫຼັງກ່ອງ.",
+  "The cat is next to the box.": "ແມວຢູ່ທາງຂ້າງກ່ອງ.",
+  "The color of your car.": "ສີຂອງລົດໃຫຍ່ຂອງເຈົ້າ.",
+  "The dog is between the balls.": "ໝາຢູ່ລະຫວ່າງໝາກບານ.",
+  "The elephant is in front of the chair.": "ຊ້າງຢູ່ທາງໜ້າຕັ່ງ.",
+  "The flower is dying.": "ດອກໄມ້ກຳລັງຈະຕາຍ/ຫ່ຽວ.",
+  "The movie will start at 7.": "ໜັງຈະເລີ່ມຕອນ 7 ໂມງ.",
+  "There are five students.": "ມີນັກຮຽນຫ້າຄົນ.",
+  "There are many students.": "ມີນັກຮຽນຫຼາຍຄົນ.",
+  "There are over 20 students.": "ມີນັກຮຽນຫຼາຍກວ່າ 20 ຄົນ.",
+  "There are two people.": "ມີຄົນສອງຄົນ.",
+  "There is a pen.": "ມີບິກກ້ານໜຶ່ງ.",
+  "There is much coffee.": "ມີກາເຟຫຼາຍ.",
+  "There is rice on the table.": "ມີເຂົ້າຢູ່ເທິງໂຕະ.",
+  "There is some water.": "ມີນ້ຳຈຳນວນໜຶ່ງ.",
+  "There is someone over there.": "ມີໃຜບາງຄົນຢູ່ທາງນັ້ນ.",
+  "These are animals.": "ເຫຼົ່ານີ້ແມ່ນສັດ.",
+  "They are not leaving tomorrow.": "ພວກເຂົາຈະບໍ່ອອກເດີນທາງມື້ອື່ນ.",
+  "They are single.": "ພວກເຂົາໂສດ.",
+  "They are students.": "ພວກເຂົາເປັນນັກຮຽນ.",
+  "They are swimming now.": "ພວກເຂົາກຳລັງລອຍນ້ຳຕອນນີ້.",
+  "They close the door.": "ພວກເຂົາປິດປະຕູ.",
+  "They need us.": "ພວກເຂົາຕ້ອງການພວກເຮົາ.",
+  "They stay at a hotel.": "ພວກເຂົາພັກຢູ່ໂຮງແຮມ.",
+  "They talk about English.": "ພວກເຂົາໂອ້ລົມກ່ຽວກັບພາສາອັງກິດ.",
+  "They usually give me money.": "ປົກກະຕິພວກເຂົາເອົາເງິນໃຫ້ຂ້ອຍ.",
+  "They will finish soon.": "ພວກເຂົາຈະສຳເລັດໄວໆນີ້.",
+  "This is a cat.": "ນີ້ແມ່ນແມວໂຕໜຶ່ງ.",
+  "This is a man.": "ນີ້ແມ່ນຜູ້ຊາຍຄົນໜຶ່ງ.",
+  "This is her aunt.": "ນີ້ແມ່ນປ້າ/ນ້າສາວຂອງລາວ.",
+  "This is my new phone.": "ນີ້ແມ່ນໂທລະສັບໃໝ່ຂອງຂ້ອຍ.",
+  "This pizza is around $20.": "ພິດຊ່ານີ້ລາຄາປະມານ $20.",
+  "Those are students.": "ເຫຼົ່ານັ້ນແມ່ນນັກຮຽນ.",
+  "Today, I see them.": "ມື້ນີ້ຂ້ອຍເຫັນພວກເຂົາ.",
+  "We all like her.": "ພວກເຮົາທຸກຄົນມັກລາວ(ຜຍ).",
+  "We are hanging out tonight.": "ຄືນນີ້ພວກເຮົາຈະອອກໄປຫຼິ້ນນອກ.",
+  "We are happy.": "ພວກເຮົາມີຄວາມສຸກ.",
+  "We are waiting for Peter.": "ພວກເຮົາກຳລັງລໍຖ້າປີເຕີ້ຢູ່.",
+  "We go for a walk in the evening.": "ພວກເຮົາໄປຍ່າງຫຼິ້ນໃນຕອນແລງ.",
+  "We go to school from Monday to Friday.": "ພວກເຮົາໄປໂຮງຮຽນຕັ້ງແຕ່ວັນຈັນຫາວັນສຸກ.",
+  "We have a party in December.": "ພວກເຮົາມີງານລ້ຽງໃນເດືອນທັນວາ.",
+  "We have lunch at 12:00.": "ພວກເຮົາກິນເຂົ້າສວາຍຕອນ 12:00 ໂມງ.",
+  "We live in Laos.": "ພວກເຮົາອາໄສຢູ່ປະເທດລາວ.",
+  "We open the window.": "ພວກເຮົາເປີດປ່ອງຢ້ຽມ.",
+  "We study on Wednesday.": "ພວກເຮົາຮຽນໃນວັນພຸດ.",
+  "We travel in February.": "ພວກເຮົາເດີນທາງໃນເດືອນກຸມພາ.",
+  "What do you want?": "ເຈົ້າຕ້ອງການຫຍັງ?",
+  "What is your name?": "ເຈົ້າຊື່ຫຍັງ?",
+  "What time do you get up?": "ເຈົ້າຕື່ນນອນຈັກໂມງ?",
+  "When I drive, I listen to music.": "ຕອນຂ້ອຍຂັບລົດ ຂ້ອຍຟັງເພງ.",
+  "When is he arriving?": "ລາວ(ຜຊ)ຈະມາຮອດຕອນໃດ?",
+  "Where do you live?": "ເຈົ້າອາໄສຢູ່ໃສ?",
+  "Who do you go to school with?": "ເຈົ້າໄປໂຮງຮຽນກັບໃຜ?",
+  "Why do people follow dreams?": "ເປັນຫຍັງຜູ້ຄົນຈຶ່ງເດີນຕາມຄວາມຝັນ?",
+  "Why do you study English?": "ເປັນຫຍັງເຈົ້າຈຶ່ງຮຽນພາສາອັງກິດ?",
+  "You are my friend.": "ເຈົ້າເປັນໝູ່ຂອງຂ້ອຍ.",
+  "You can't smoke here.": "ເຈົ້າບໍ່ສາມາດສູບຢາຢູ່ທີ່ນີ້ໄດ້.",
+  "You have to wear a uniform.": "ເຈົ້າຕ້ອງນຸ່ງເຄື່ອງແບບນັກຮຽນ.",
+  "You like cake.": "ເຈົ້າມັກເຄັກ.",
+  "You should see the doctor.": "ເຈົ້າຄວນໄປພົບທ່ານໝໍ.",
+  "You should take a rest.": "ເຈົ້າຄວນພັກຜ່ອນ.",
+  "You shouldn't play loud music.": "ເຈົ້າບໍ່ຄວນເປີດເພງດັງ."
+};
+
+function getExTranslation(exStr) {
+  if (!exStr) return "";
+  const s = String(exStr).trim();
+  if (EX_LO[s]) return EX_LO[s];
+  // Dynamic pattern for Lesson 6 numbers: "I have <number> books."
+  const numM = s.match(/^I have (.+) books\.$/i);
+  if (numM) return "ຂ້ອຍມີປຶ້ມ " + numM[1] + " ຫົວ.";
+  // Dynamic pattern for Lesson 35 -ing labels: "-ing: playing"
+  const ingM = s.match(/^-ing:\s*(.+)$/i);
+  if (ingM) return "ຮູບກຳລັງເຮັດ (-ing): " + ingM[1];
+  return "";
+}
+
 function getVocabUsage(en, lessonId) {
   if (!en) return "";
   const raw = String(en).trim();
@@ -5337,6 +5754,13 @@ function updateHeader() {
   document.getElementById("statStreak").textContent = store.streak;
   document.getElementById("statXp").textContent = store.xp;
   document.getElementById("langToggle").textContent = store.lang === "lo" ? "ລາວ" : "ไทย";
+  applyDarkMode();
+  const spBtn = document.getElementById("speedBtn");
+  if (spBtn) spBtn.textContent = (store.speechRate || 1) + "×";
+  const dkBtn = document.getElementById("darkBtn");
+  if (dkBtn) dkBtn.innerHTML = store.darkMode
+    ? `<i data-lucide="sun" class="w-4 h-4 text-amber-400"></i>`
+    : `<i data-lucide="moon" class="w-4 h-4"></i>`;
   document.getElementById("muteBtn").innerHTML = store.muted
     ? `<i data-lucide="volume-x" class="w-4 h-4 text-rose-500"></i>`
     : `<i data-lucide="volume-2" class="w-4 h-4"></i>`;
@@ -5344,6 +5768,8 @@ function updateHeader() {
   const labels = {
     roadmap: t("navRoadmap"),
     flashcards: t("navFlashcards"),
+    practice: t("navPractice"),
+    progress: t("navProgress"),
     tools: t("navTools"),
     dict: t("navDict"),
   };
@@ -5384,6 +5810,9 @@ function render() {
   else if (view === "lesson") renderLesson(root);
   else if (view === "flashcards") renderFlashcards(root);
   else if (view === "tools") renderTools(root);
+  else if (view === "write") { view = "practice"; prTab = "write"; renderPractice(root); }
+  else if (view === "practice") renderPractice(root);
+  else if (view === "progress") renderProgress(root);
   else if (view === "dict") renderDict(root);
   if (window.lucide) lucide.createIcons();
 }
@@ -6018,6 +6447,10 @@ function renderFlashcards(root) {
               <div class="mt-2 w-full max-w-md bg-white/15 rounded-xl px-3.5 py-2.5 border border-white/20 text-left space-y-1">
                 ${uTxt ? `<div class="text-xs sm:text-sm leading-snug text-white">${escapeHtml(uTxt)}</div>` : ""}
                 ${(exTxt && !uTxt.includes(exTxt)) ? `<div class="text-xs sm:text-sm italic text-indigo-100">Ex: ${escapeHtml(exTxt)}</div>` : ""}
+                ${(() => {
+                  const exLo = getExTranslation(speakEx);
+                  return exLo ? `<div class="text-[11px] sm:text-xs font-semibold text-amber-200 bg-white/10 rounded-lg px-2.5 py-1 mt-1">ແປ: ${escapeHtml(exLo)}</div>` : "";
+                })()}
                 <div class="pt-1 flex justify-end">
                   <button type="button" id="fcExSpeakBtn" data-ex="${escapeHtml(speakEx)}" class="btn-tap px-2.5 py-1 rounded-full bg-white/20 hover:bg-white/30 text-white text-[11px] font-bold inline-flex items-center gap-1">
                     <i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>ຟັງຕົວຢ່າງ</span>
@@ -6369,6 +6802,217 @@ function renderVocabCard(v) {
         <i data-lucide="volume-2" class="w-4 h-4"></i>
       </button>
     </div>`;
+}
+
+// ============================================================
+// VIEW: VOCABULARY WRITING PRACTICE (EN → LA & LA → EN)
+// ============================================================
+function _getWriteSourcePool() {
+  const combined = getAllFlashcards();
+  if (wrCat === "custom") return getCustomCards();
+  if (wrCat === "mistakes") return getMistakeCards();
+  if (wrCat === "verbs50") return ALL_VOCAB.filter(v => v.tags && v.tags.includes("verbs50"));
+  if (wrCat !== "all") return ALL_VOCAB.filter(v => getVocabCategory(v) === wrCat);
+  return combined;
+}
+
+function _shuffleArr(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function _ensureWritePool(forceShuffle) {
+  if (forceShuffle || !wrPool.length) {
+    wrPool = _shuffleArr(_getWriteSourcePool());
+    wrIndex = 0;
+    wrAnswered = null;
+    wrHint = false;
+  }
+}
+
+function _normAns(s) {
+  return String(s || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/[.!?。，、]+$/g, "").replace(/\s+/g, " ").trim();
+}
+
+function _checkWriteMatch(userRaw, targetRaw, isEnTarget) {
+  const u = _normAns(userRaw);
+  if (!u) return false;
+  const cleanFull = _normAns(targetRaw);
+  if (u === cleanFull) return true;
+  const parts = String(targetRaw || "")
+    .replace(/\([^)]*\)/g, isEnTarget ? " " : ",")
+    .split(/[/,;]+/)
+    .map(p => _normAns(p))
+    .filter(Boolean);
+  if (parts.some(p => p === u)) return true;
+  if (isEnTarget) {
+    const stripArticle = s => s.replace(/^(a|an|the|to)\s+/i, "").trim();
+    if (stripArticle(u) && parts.some(p => stripArticle(p) === stripArticle(u))) return true;
+    if (stripArticle(u) && stripArticle(cleanFull) === stripArticle(u)) return true;
+  }
+  return false;
+}
+
+function renderWrite(root) {
+  _ensureWritePool(false);
+  const srcCount = _getWriteSourcePool().length;
+  const card = wrPool[wrIndex];
+  const isEn2Lo = wrMode === "en2lo";
+
+  root.innerHTML = `
+  <div class="max-w-xl mx-auto space-y-4 fade-in">
+    <div class="text-center space-y-1">
+      <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">ຝຶກຂຽນຄຳສັບ (Writing Practice)</h1>
+      <p class="text-xs sm:text-sm text-slate-500">ພິມຄຳແປເພື່ອຝຶກຈື່ໃຫ້ແມ່ນ — ເລືອກໄດ້ທັງ ອັງກິດ→ລາວ ແລະ ລາວ→ອັງກິດ</p>
+    </div>
+
+    <!-- Mode Switch -->
+    <div class="flex gap-2 p-1 rounded-2xl bg-slate-100 border border-slate-200/70">
+      <button type="button" data-wrmode="en2lo" class="wr-mode-btn flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${isEn2Lo ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+        ອັງກິດ → ລາວ (EN→LA)
+      </button>
+      <button type="button" data-wrmode="lo2en" class="wr-mode-btn flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${!isEn2Lo ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+        ລາວ → ອັງກິດ (LA→EN)
+      </button>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+      <button type="button" data-wrcat="all" class="wr-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${wrCat==='all'?'bg-slate-900 text-white border-slate-900':'bg-white text-slate-600 border-slate-200'}">ທັງໝົດ (${getAllFlashcards().length})</button>
+      <button type="button" data-wrcat="custom" class="wr-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${wrCat==='custom'?'bg-emerald-600 text-white border-emerald-600':'bg-emerald-50 text-emerald-700 border-emerald-200'}">ຄຳສັບຂອງຂ້ອຍ (${getCustomCards().length})</button>
+      <button type="button" data-wrcat="mistakes" class="wr-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${wrCat==='mistakes'?'bg-rose-600 text-white border-rose-600':'bg-rose-50 text-rose-700 border-rose-200'}">ຄຳທີ່ຜິດບ່ອຍ (${getMistakeCards().length})</button>
+      ${DICT_CATEGORIES.map(c => `<button type="button" data-wrcat="${c.id}" class="wr-cat-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${wrCat===c.id? c.pill + ' text-white border-transparent':'bg-white text-slate-600 border-slate-200'}">${escapeHtml(c.label.split(' (')[0])}</button>`).join("")}
+    </div>
+
+    <!-- Score Bar -->
+    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold">
+      <div class="flex items-center gap-3">
+        <span class="text-emerald-700">✓ ${wrScoreOk}</span>
+        <span class="text-rose-600">✗ ${wrScoreErr}</span>
+        <span class="text-amber-600">🔥 ${wrStreak}</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-500">${srcCount ? (wrIndex + 1) + ' / ' + wrPool.length : '0 / 0'}</span>
+        <button type="button" id="wrShuffleBtn" class="btn-tap px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 inline-flex items-center gap-1">
+          <i data-lucide="shuffle" class="w-3.5 h-3.5"></i><span>ສະຫຼັບ</span>
+        </button>
+      </div>
+    </div>
+
+    ${card ? `
+    <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-5">
+      <div class="text-center space-y-2">
+        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full ${card.isCustom ? 'bg-emerald-50 text-emerald-700' : 'bg-indigo-50 text-indigo-700'}">
+          ${card.isCustom ? 'ຄຳສັບເອງ' : 'Lesson ' + String(card.lessonId).padStart(2,"0")} · ${isEn2Lo ? 'ແປເປັນພາສາລາວ' : 'ແປເປັນພາສາອັງກິດ'}
+        </div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 pt-1">
+          ${escapeHtml(isEn2Lo ? card.en : card.lo)}
+        </div>
+        ${isEn2Lo ? `
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <button type="button" id="wrSpeakBtn" class="btn-tap px-3.5 py-1.5 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="volume-2" class="w-4 h-4"></i><span>ຟັງສຽງ</span>
+            </button>
+          </div>` : ""}
+        ${wrHint ? `
+          <div class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 inline-block">
+            💡 ໃບ້: ${escapeHtml(isEn2Lo ? ('ຄຳອ່ານ: ' + (card.rd || '—')) : ('ຂຶ້ນຕົ້ນດ້ວຍ "' + (card.en.slice(0, Math.min(2, card.en.length))) + '..."' + (card.rd ? ' · (' + card.rd + ')' : '')))}
+          </div>` : ""}
+      </div>
+
+      <form id="wrForm" class="space-y-3">
+        <input id="wrInput" type="text" autocomplete="off" ${wrAnswered ? 'disabled' : ''} value="${wrAnswered ? escapeHtml(wrAnswered.userVal) : ''}"
+          placeholder="${isEn2Lo ? 'ພິມຄຳແປພາສາລາວ...' : 'Type the English word...'}"
+          class="w-full px-4 py-3 rounded-2xl border text-base font-semibold text-center focus:outline-none focus:ring-2 ${wrAnswered ? (wrAnswered.ok ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-rose-50 border-rose-400 text-rose-900') : 'bg-slate-50 border-slate-300 focus:ring-indigo-500/30'}" />
+
+        ${wrAnswered ? `
+          <div class="rounded-2xl p-4 space-y-1.5 ${wrAnswered.ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+            <div class="font-extrabold text-sm">${wrAnswered.ok ? '✓ ຖືກຕ້ອງແລ້ວ! (+5 XP)' : '✗ ຍັງບໍ່ຖືກ — ຄຳຕອບທີ່ຖືກຄື:'}</div>
+            <div class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(isEn2Lo ? card.lo : card.en)} ${card.rd ? `<span class="text-xs text-indigo-600 font-semibold">(${escapeHtml(card.rd)})</span>` : ''}</div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-xs text-slate-600">${escapeHtml(isEn2Lo ? card.en : card.lo)}</span>
+              <button type="button" id="wrAnsSpeakBtn" class="btn-tap px-2.5 py-1 rounded-full bg-white border border-slate-200 text-indigo-600 text-[11px] font-bold inline-flex items-center gap-1">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>ຟັງອັງກິດ</span>
+              </button>
+            </div>
+          </div>
+          <button type="button" id="wrNextBtn" class="btn-tap w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm">
+            ຄຳຕໍ່ໄປ →
+          </button>
+        ` : `
+          <div class="flex gap-2">
+            <button type="button" id="wrHintBtn" class="btn-tap px-4 py-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-xs sm:text-sm hover:bg-amber-100">💡 ໃບ້</button>
+            <button type="submit" class="btn-tap flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm">ກວດຄຳຕອບ</button>
+            <button type="button" id="wrSkipBtn" class="btn-tap px-4 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-200">ຂ້າມ</button>
+          </div>
+        `}
+      </form>
+    </div>
+    ` : `
+    <div class="rounded-3xl bg-white border border-slate-200 p-10 text-center space-y-2">
+      <div class="text-3xl">✍️</div>
+      <div class="font-bold text-slate-900">ຍັງບໍ່ມີຄຳສັບໃນໝວດນີ້</div>
+      <button type="button" id="wrResetCatBtn" class="mt-2 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">ເລືອກທັງໝົດ</button>
+    </div>`}
+  </div>`;
+
+  document.querySelectorAll(".wr-mode-btn").forEach(b => b.addEventListener("click", () => {
+    wrMode = b.dataset.wrmode; wrAnswered = null; wrHint = false; renderWrite(root); if (window.lucide) lucide.createIcons();
+  }));
+  document.querySelectorAll(".wr-cat-btn").forEach(b => b.addEventListener("click", () => {
+    wrCat = b.dataset.wrcat; _ensureWritePool(true); renderWrite(root); if (window.lucide) lucide.createIcons();
+  }));
+  const shuf = document.getElementById("wrShuffleBtn");
+  if (shuf) shuf.addEventListener("click", () => {
+    _ensureWritePool(true); renderWrite(root); if (window.lucide) lucide.createIcons();
+  });
+  const sp = document.getElementById("wrSpeakBtn");
+  if (sp && card) sp.addEventListener("click", () => speak(card.en, 0.9));
+  const spAns = document.getElementById("wrAnsSpeakBtn");
+  if (spAns && card) spAns.addEventListener("click", () => speak(card.en, 0.9));
+  const hb = document.getElementById("wrHintBtn");
+  if (hb) hb.addEventListener("click", () => { wrHint = true; renderWrite(root); if (window.lucide) lucide.createIcons(); });
+  const sk = document.getElementById("wrSkipBtn");
+  if (sk) sk.addEventListener("click", () => {
+    wrIndex = wrPool.length ? (wrIndex + 1) % wrPool.length : 0;
+    wrAnswered = null; wrHint = false; renderWrite(root); if (window.lucide) lucide.createIcons();
+  });
+  const nx = document.getElementById("wrNextBtn");
+  if (nx) {
+    nx.addEventListener("click", () => {
+      wrIndex = wrPool.length ? (wrIndex + 1) % wrPool.length : 0;
+      wrAnswered = null; wrHint = false; renderWrite(root); if (window.lucide) lucide.createIcons();
+      const inp = document.getElementById("wrInput"); if (inp) inp.focus();
+    });
+    nx.focus();
+  }
+  const rc = document.getElementById("wrResetCatBtn");
+  if (rc) rc.addEventListener("click", () => { wrCat = "all"; _ensureWritePool(true); renderWrite(root); if (window.lucide) lucide.createIcons(); });
+  const fm = document.getElementById("wrForm");
+  if (fm && card && !wrAnswered) {
+    fm.addEventListener("submit", e => {
+      e.preventDefault();
+      const val = (document.getElementById("wrInput").value || "").trim();
+      if (!val) return;
+      const target = isEn2Lo ? card.lo : card.en;
+      const ok = _checkWriteMatch(val, target, !isEn2Lo);
+      wrAnswered = { ok, userVal: val, target };
+      if (ok) {
+        wrScoreOk++; wrStreak++; addXp(5); playSfx("ok");
+        if (wrCat === "mistakes") clearMistake(card.en);
+      } else {
+        wrScoreErr++; wrStreak = 0; playSfx("err");
+        recordMistake(card, "write");
+      }
+      renderWrite(root);
+      if (window.lucide) lucide.createIcons();
+    });
+    const inp = document.getElementById("wrInput"); if (inp) inp.focus();
+  }
 }
 
 const TENSES_12 = [
@@ -7447,6 +8091,932 @@ function renderDict(root) {
   document.querySelectorAll("[data-speak]").forEach(b => b.addEventListener("click", () => speak(b.dataset.speak, 0.9)));
 }
 
+
+// ============================================================
+// NEW MODULES: PRACTICE HUB (Listen, Speak, Scramble, Blank, Unit Quiz)
+//            + PROGRESS HUB (Dashboard, Mistake Bank, Backup/Sync)
+// ============================================================
+let prTab = "listen"; // listen | speak | scramble | blank | unitquiz
+
+// Listening state
+let lsMode = "quiz"; // quiz | dict
+let lsCat = "all"; // all | custom | mistakes
+let lsPool = [];
+let lsIndex = 0;
+let lsOpts = [];
+let lsAns = null; // null | { ok, picked, target }
+let lsOk = 0, lsErr = 0, lsStreak = 0;
+
+// Speaking state
+let spkPool = [];
+let spkIndex = 0;
+let spkListening = false;
+let spkResult = null; // null | { transcript, pct, ok } | { error }
+let spkRec = null;
+
+// Sentence Scramble state
+let scPool = [];
+let scIndex = 0;
+let scTokens = [];
+let scChosen = []; // array of token indices
+let scAns = null; // null | { ok, target }
+let scOk = 0, scErr = 0;
+
+// Fill-in-the-Blank state
+let blPool = [];
+let blIndex = 0;
+let blOpts = [];
+let blAns = null;
+let blOk = 0, blErr = 0;
+
+// Unit Quiz state
+let uqUnitId = 1;
+let uqQuestions = [];
+let uqIndex = 0;
+let uqScore = 0;
+let uqPicked = null;
+let uqDone = false;
+
+function _getExampleItems() {
+  const out = [];
+  const seen = new Set();
+  for (const w of ALL_VOCAB) {
+    const u = getVocabUsage(w.en, w.lessonId);
+    if (!u || !u.includes("Ex:")) continue;
+    let exRaw = u.split("Ex:")[1].trim();
+    const exLo = getExTranslation(exRaw) || "";
+    const exEn = exRaw.replace(/[\u0E00-\u0EFF]+/g, "").replace(/\s+/g, " ").trim();
+    const words = exEn.replace(/[.!?]+$/, "").split(/\s+/).filter(Boolean);
+    if (words.length < 3 || words.length > 10) continue;
+    const key = exEn.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      enWord: w.en,
+      loWord: w.lo,
+      rd: w.rd || "",
+      lessonId: w.lessonId,
+      sentence: exEn,
+      sentenceLo: exLo,
+    });
+  }
+  return out;
+}
+
+function _getListenSource() {
+  if (lsCat === "custom") return getCustomCards();
+  if (lsCat === "mistakes") return getMistakeCards();
+  return getAllFlashcards();
+}
+
+function _ensureListenPool(force = false) {
+  const src = _getListenSource();
+  if (force || lsPool.length === 0 || lsIndex >= lsPool.length) {
+    lsPool = _shuffleArr(src);
+    lsIndex = 0;
+    lsAns = null;
+    _buildListenOpts();
+  }
+}
+
+function _buildListenOpts() {
+  const card = lsPool[lsIndex];
+  if (!card) { lsOpts = []; return; }
+  const pool = getAllFlashcards().filter(x => x.en.toLowerCase() !== card.en.toLowerCase());
+  const distractors = _shuffleArr(pool).slice(0, 3);
+  lsOpts = _shuffleArr([card, ...distractors]);
+}
+
+function _ensureScramblePool(force = false) {
+  if (force || scPool.length === 0 || scIndex >= scPool.length) {
+    scPool = _shuffleArr(_getExampleItems());
+    scIndex = 0;
+    scAns = null;
+    _setupScrambleItem();
+  }
+}
+
+function _setupScrambleItem() {
+  const item = scPool[scIndex];
+  if (!item) { scTokens = []; scChosen = []; return; }
+  const clean = item.sentence.replace(/[.!?]+$/, "").trim();
+  const toks = clean.split(/\s+/).filter(Boolean);
+  let shuffled = _shuffleArr(toks);
+  if (shuffled.join(" ") === toks.join(" ") && toks.length > 1) {
+    shuffled = shuffled.slice(1).concat(shuffled[0]);
+  }
+  scTokens = shuffled;
+  scChosen = [];
+}
+
+function _getBlankItems() {
+  const out = [];
+  for (const it of _getExampleItems()) {
+    const cleanWord = it.enWord.split(/[\/,(→]/)[0].trim();
+    if (cleanWord.length < 2) continue;
+    const esc = cleanWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp("\\b" + esc + "\\b", "i");
+    const m = it.sentence.match(re);
+    if (!m) continue;
+    out.push({
+      ...it,
+      targetWord: m[0],
+      masked: it.sentence.replace(re, "______"),
+    });
+  }
+  return out;
+}
+
+function _ensureBlankPool(force = false) {
+  if (force || blPool.length === 0 || blIndex >= blPool.length) {
+    blPool = _shuffleArr(_getBlankItems());
+    blIndex = 0;
+    blAns = null;
+    _buildBlankOpts();
+  }
+}
+
+function _buildBlankOpts() {
+  const it = blPool[blIndex];
+  if (!it) { blOpts = []; return; }
+  const others = _shuffleArr(ALL_VOCAB.filter(w => w.en.toLowerCase() !== it.enWord.toLowerCase()))
+    .map(w => w.en.split(/[\/,(→]/)[0].trim())
+    .filter(w => w && w.toLowerCase() !== it.targetWord.toLowerCase());
+  const uniq = [];
+  for (const o of others) { if (!uniq.some(x => x.toLowerCase() === o.toLowerCase())) uniq.push(o); if (uniq.length >= 3) break; }
+  blOpts = _shuffleArr([it.targetWord, ...uniq]);
+}
+
+function _startUnitQuiz(unitId) {
+  uqUnitId = Number(unitId) || 1;
+  const lessonIds = new Set(LESSONS.filter(l => l.unit === uqUnitId).map(l => l.id));
+  const unitWords = ALL_VOCAB.filter(w => lessonIds.has(w.lessonId));
+  const selected = _shuffleArr(unitWords).slice(0, Math.min(10, unitWords.length));
+  uqQuestions = selected.map((w, i) => {
+    const dir = (i % 2 === 0) ? "en2lo" : "la2en";
+    const others = _shuffleArr(ALL_VOCAB.filter(x => x.en.toLowerCase() !== w.en.toLowerCase())).slice(0, 3);
+    const opts = _shuffleArr([w, ...others]);
+    return { word: w, dir, opts };
+  });
+  uqIndex = 0;
+  uqScore = 0;
+  uqPicked = null;
+  uqDone = false;
+}
+
+function _wordSimilarity(a, b) {
+  const ca = String(a || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
+  const cb = String(b || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
+  if (!ca || !cb) return 0;
+  if (ca === cb) return 100;
+  // Simple Levenshtein distance
+  const m = ca.length, n = cb.length;
+  const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = ca[i - 1] === cb[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+    }
+  }
+  const dist = dp[m][n];
+  return Math.max(0, Math.round((1 - dist / Math.max(m, n)) * 100));
+}
+
+function renderPractice(root) {
+  const tabs = [
+    { id: "listen", icon: "headphones", label: "ຟັງ & ພິມ" },
+    { id: "speak", icon: "mic", label: "ຝຶກເວົ້າ" },
+    { id: "write", icon: "pen-tool", label: "ຝຶກຂຽນ" },
+    { id: "scramble", icon: "shuffle", label: "ລຽງປະໂຫຍກ" },
+    { id: "blank", icon: "text-cursor-input", label: "ຕື່ມຄຳ" },
+    { id: "unitquiz", icon: "award", label: "ສອບທ້າຍຢູນິດ" },
+  ];
+
+  let bodyHtml = "";
+  if (prTab === "listen") bodyHtml = _renderListenTab();
+  else if (prTab === "speak") bodyHtml = _renderSpeakTab();
+  else if (prTab === "scramble") bodyHtml = _renderScrambleTab();
+  else if (prTab === "blank") bodyHtml = _renderBlankTab();
+  else if (prTab === "unitquiz") bodyHtml = _renderUnitQuizTab();
+
+  root.innerHTML = `
+  <div class="max-w-2xl mx-auto space-y-4 fade-in">
+    <div class="text-center space-y-1">
+      <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">ສູນຝຶກທັກສະຄົບວົງຈອນ</h1>
+      <p class="text-xs sm:text-sm text-slate-500">ຝຶກຟັງ · ຝຶກເວົ້າ · ຝຶກຂຽນ · ລຽງປະໂຫຍກ · ຕື່ມຄຳ · ສອບທ້າຍຢູນິດ</p>
+    </div>
+    <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1 bg-slate-100 p-1.5 rounded-2xl border border-slate-200/70">
+      ${tabs.map(tb => `
+        <button type="button" data-prtab="${tb.id}" class="pr-tab-btn shrink-0 flex-1 py-2 px-3 rounded-xl text-xs font-extrabold transition flex items-center justify-center gap-1.5 whitespace-nowrap ${prTab === tb.id ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+          <i data-lucide="${tb.icon}" class="w-3.5 h-3.5"></i><span>${tb.label}</span>
+        </button>`).join("")}
+    </div>
+    <div id="prBody">${bodyHtml}</div>
+  </div>`;
+
+  document.querySelectorAll(".pr-tab-btn").forEach(b => b.addEventListener("click", () => {
+    if (spkRec && spkListening) { try { spkRec.stop(); } catch (e) {} spkListening = false; }
+    prTab = b.dataset.prtab;
+    renderPractice(root);
+    if (window.lucide) lucide.createIcons();
+  }));
+
+  if (prTab === "listen") _bindListenEvents(root);
+  else if (prTab === "speak") _bindSpeakEvents(root);
+  else if (prTab === "scramble") _bindScrambleEvents(root);
+  else if (prTab === "write") {
+    const prBody = document.getElementById("prBody");
+    if (prBody) renderWrite(prBody);
+  }
+  else if (prTab === "blank") _bindBlankEvents(root);
+  else if (prTab === "unitquiz") _bindUnitQuizEvents(root);
+}
+
+// --- Sub-tab 1: Listening & Dictation ---
+function _renderListenTab() {
+  _ensureListenPool(false);
+  const card = lsPool[lsIndex];
+  const rates = [0.75, 1, 1.25];
+  if (!card) {
+    return `<div class="rounded-3xl bg-white border border-slate-200 p-8 text-center space-y-2">
+      <div class="text-3xl">🎧</div>
+      <div class="font-bold text-slate-900">ບໍ່ມີຄຳສັບໃນໝວດນີ້</div>
+      <button type="button" id="lsResetBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">ເລືອກທັງໝົດ</button>
+    </div>`;
+  }
+  return `
+  <div class="space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex gap-1.5">
+        <button type="button" data-lsmode="quiz" class="ls-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold border ${lsMode==='quiz'?'bg-indigo-600 text-white border-indigo-600':'bg-white text-slate-600 border-slate-200'}">ຟັງແລ້ວເລືອກ</button>
+        <button type="button" data-lsmode="dict" class="ls-mode-btn px-3 py-1.5 rounded-xl text-xs font-bold border ${lsMode==='dict'?'bg-emerald-600 text-white border-emerald-600':'bg-white text-slate-600 border-slate-200'}">ຟັງແລ້ວພິມ (Dictation)</button>
+      </div>
+      <div class="flex gap-1">
+        ${rates.map(r => `<button type="button" data-rate="${r}" class="ls-rate-btn px-2 py-1 rounded-lg text-[11px] font-bold border ${(store.speechRate||1)===r?'bg-slate-900 text-white border-slate-900':'bg-white text-slate-600 border-slate-200'}">${r}×</button>`).join("")}
+      </div>
+    </div>
+
+    <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+      <button type="button" data-lscat="all" class="ls-cat-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold border ${lsCat==='all'?'bg-slate-900 text-white border-slate-900':'bg-white text-slate-600 border-slate-200'}">ທັງໝົດ (${getAllFlashcards().length})</button>
+      <button type="button" data-lscat="custom" class="ls-cat-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold border ${lsCat==='custom'?'bg-emerald-600 text-white border-emerald-600':'bg-emerald-50 text-emerald-700 border-emerald-200'}">ຄຳສັບຂອງຂ້ອຍ (${getCustomCards().length})</button>
+      <button type="button" data-lscat="mistakes" class="ls-cat-btn shrink-0 px-3 py-1 rounded-full text-xs font-bold border ${lsCat==='mistakes'?'bg-rose-600 text-white border-rose-600':'bg-rose-50 text-rose-700 border-rose-200'}">ຄຳທີ່ຜິດບ່ອຍ (${getMistakeCards().length})</button>
+    </div>
+
+    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold">
+      <div class="flex items-center gap-3"><span class="text-emerald-700">✓ ${lsOk}</span><span class="text-rose-600">✗ ${lsErr}</span><span class="text-amber-600">🔥 ${lsStreak}</span></div>
+      <span class="text-slate-500">${lsIndex + 1} / ${lsPool.length}</span>
+    </div>
+
+    <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-5 text-center">
+      <div class="text-xs font-bold text-indigo-600">ກົດປຸ່ມເພື່ອຟັງສຽງແລ້ວ${lsMode === 'quiz' ? 'ເລືອກຄຳແປທີ່ຖືກ' : 'ພິມຄຳສັບພາສາອັງກິດ'}</div>
+      <div class="flex items-center justify-center gap-3">
+        <button type="button" id="lsPlayBtn" class="btn-tap px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm inline-flex items-center gap-2 shadow-sm">
+          <i data-lucide="volume-2" class="w-5 h-5"></i><span>ຟັງສຽງ</span>
+        </button>
+        <button type="button" id="lsSlowBtn" class="btn-tap px-4 py-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-bold text-xs inline-flex items-center gap-1.5">
+          <i data-lucide="turtle" class="w-4 h-4"></i><span>ຟັງຊ້າ</span>
+        </button>
+      </div>
+
+      ${lsMode === 'quiz' ? `
+        <div class="grid sm:grid-cols-2 gap-2.5 text-left">
+          ${lsOpts.map((o, i) => {
+            let cls = "bg-slate-50 border-slate-200 text-slate-800 hover:bg-indigo-50 hover:border-indigo-300";
+            if (lsAns) {
+              const isTarget = o.en.toLowerCase() === card.en.toLowerCase();
+              const isPicked = lsAns.picked === o.en;
+              if (isTarget) cls = "bg-emerald-50 border-emerald-500 text-emerald-900";
+              else if (isPicked) cls = "bg-rose-50 border-rose-500 text-rose-900";
+              else cls = "bg-slate-50 border-slate-200 text-slate-400";
+            }
+            return `<button type="button" data-opt="${escapeHtml(o.en)}" ${lsAns?'disabled':''} class="ls-opt-btn btn-tap p-3.5 rounded-2xl border font-bold text-sm transition ${cls}">
+              ${escapeHtml(o.lo)}
+            </button>`;
+          }).join("")}
+        </div>
+      ` : `
+        <form id="lsDictForm" class="space-y-3">
+          <input id="lsDictInput" type="text" autocomplete="off" ${lsAns?'disabled':''} value="${lsAns ? escapeHtml(lsAns.picked) : ''}"
+            placeholder="ພິມຄຳສັບພາສາອັງກິດທີ່ໄດ້ຍິນ..."
+            class="w-full px-4 py-3 rounded-2xl border text-base font-bold text-center focus:outline-none focus:ring-2 ${lsAns ? (lsAns.ok ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : 'bg-rose-50 border-rose-400 text-rose-900') : 'bg-slate-50 border-slate-300 focus:ring-indigo-500/30'}" />
+          ${!lsAns ? `<button type="submit" class="btn-tap w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">ກວດຄຳຕອບ</button>` : ""}
+        </form>
+      `}
+
+      ${lsAns ? `
+        <div class="rounded-2xl p-4 text-left space-y-1 ${lsAns.ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+          <div class="font-extrabold text-sm">${lsAns.ok ? '✓ ຖືກຕ້ອງ! (+' + (lsMode==='dict'?8:5) + ' XP)' : '✗ ຍັງບໍ່ຖືກ — ຄຳຕອບຄື:'}</div>
+          <div class="text-base font-extrabold text-slate-900">${escapeHtml(card.en)} ${card.rd ? `<span class="text-xs text-indigo-600 font-semibold">(${escapeHtml(card.rd)})</span>` : ''}</div>
+          <div class="text-sm text-slate-700">${escapeHtml(card.lo)}</div>
+        </div>
+        <button type="button" id="lsNextBtn" class="btn-tap w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm">ຂໍ້ຕໍ່ໄປ →</button>
+      ` : ""}
+    </div>
+  </div>`;
+}
+
+function _bindListenEvents(root) {
+  const rb = document.getElementById("lsResetBtn");
+  if (rb) rb.addEventListener("click", () => { lsCat = "all"; _ensureListenPool(true); renderPractice(root); if (window.lucide) lucide.createIcons(); });
+  document.querySelectorAll(".ls-mode-btn").forEach(b => b.addEventListener("click", () => {
+    lsMode = b.dataset.lsmode; lsAns = null; _buildListenOpts(); renderPractice(root); if (window.lucide) lucide.createIcons();
+  }));
+  document.querySelectorAll(".ls-cat-btn").forEach(b => b.addEventListener("click", () => {
+    lsCat = b.dataset.lscat; _ensureListenPool(true); renderPractice(root); if (window.lucide) lucide.createIcons();
+  }));
+  document.querySelectorAll(".ls-rate-btn").forEach(b => b.addEventListener("click", () => {
+    store.speechRate = Number(b.dataset.rate); saveStore(); updateHeader(); renderPractice(root); if (window.lucide) lucide.createIcons();
+  }));
+  const card = lsPool[lsIndex];
+  const play = document.getElementById("lsPlayBtn");
+  if (play && card) play.addEventListener("click", () => speak(card.en, 0.95));
+  const slow = document.getElementById("lsSlowBtn");
+  if (slow && card) slow.addEventListener("click", () => speak(card.en, 0.65));
+  document.querySelectorAll(".ls-opt-btn").forEach(b => b.addEventListener("click", () => {
+    if (!card || lsAns) return;
+    const picked = b.dataset.opt;
+    const ok = picked.toLowerCase() === card.en.toLowerCase();
+    lsAns = { ok, picked, target: card.en };
+    if (ok) { lsOk++; lsStreak++; addXp(5); playSfx("ok"); if (lsCat === "mistakes") clearMistake(card.en); }
+    else { lsErr++; lsStreak = 0; playSfx("err"); recordMistake(card, "listen"); }
+    renderPractice(root); if (window.lucide) lucide.createIcons();
+  }));
+  const df = document.getElementById("lsDictForm");
+  if (df && card && !lsAns) {
+    df.addEventListener("submit", e => {
+      e.preventDefault();
+      const val = (document.getElementById("lsDictInput").value || "").trim();
+      if (!val) return;
+      const ok = _checkWriteMatch(val, card.en, true);
+      lsAns = { ok, picked: val, target: card.en };
+      if (ok) { lsOk++; lsStreak++; addXp(8); playSfx("ok"); if (lsCat === "mistakes") clearMistake(card.en); }
+      else { lsErr++; lsStreak = 0; playSfx("err"); recordMistake(card, "dictation"); }
+      renderPractice(root); if (window.lucide) lucide.createIcons();
+    });
+  }
+  const nx = document.getElementById("lsNextBtn");
+  if (nx) nx.addEventListener("click", () => {
+    lsIndex = (lsIndex + 1) % lsPool.length;
+    lsAns = null;
+    _buildListenOpts();
+    renderPractice(root);
+    if (window.lucide) lucide.createIcons();
+  });
+}
+
+// --- Sub-tab 2: Speaking / Pronunciation Check ---
+function _renderSpeakTab() {
+  if (spkPool.length === 0) spkPool = _shuffleArr(ALL_VOCAB);
+  const card = spkPool[spkIndex];
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  return `
+  <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-5 text-center">
+    <div class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">
+      Lesson ${String(card.lessonId).padStart(2,"0")} · ຂໍ້ ${spkIndex + 1} / ${spkPool.length}
+    </div>
+    <div class="space-y-1">
+      <div class="text-3xl font-extrabold text-slate-900">${escapeHtml(card.en)}</div>
+      ${card.rd ? `<div class="text-sm font-semibold text-indigo-600">${escapeHtml(card.rd)}</div>` : ""}
+      <div class="text-sm text-slate-600">${escapeHtml(card.lo)}</div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <button type="button" id="spkModelBtn" class="btn-tap px-5 py-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold text-sm inline-flex items-center gap-2">
+        <i data-lucide="volume-2" class="w-4 h-4"></i><span>ຟັງຕົວຢ່າງ</span>
+      </button>
+      <button type="button" id="spkMicBtn" class="btn-tap px-6 py-3 rounded-2xl ${spkListening ? 'bg-rose-600 text-white pulse-ring' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} font-extrabold text-sm inline-flex items-center gap-2">
+        <i data-lucide="mic" class="w-4 h-4"></i><span>${spkListening ? 'ກຳລັງຟັງ... ແຕະເພື່ອຢຸດ' : 'ກົດແລ້ວອອກສຽງ'}</span>
+      </button>
+    </div>
+
+    ${!SpeechRec ? `
+      <div class="rounded-2xl p-3.5 bg-amber-50 border border-amber-200 text-amber-800 text-xs text-left">
+        ⚠️ Browser ນີ້ຍັງບໍ່ຮອງຮັບການກວດສຽງຜ່ານໄມຄ໌ (ແນະນຳໃຊ້ Google Chrome ຫຼື Safari ເວີຊັນໃໝ່). ທ່ານຍັງສາມາດກົດ "ຟັງຕົວຢ່າງ" ແລ້ວຝຶກອອກສຽງຕາມໄດ້ປົກກະຕິ!
+      </div>
+    ` : ""}
+
+    ${spkResult ? (spkResult.error ? `
+      <div class="rounded-2xl p-3.5 bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold">${escapeHtml(spkResult.error)}</div>
+    ` : `
+      <div class="rounded-2xl p-4 space-y-1.5 ${spkResult.pct >= 80 ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : spkResult.pct >= 50 ? 'bg-amber-50 border border-amber-200 text-amber-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+        <div class="text-2xl font-extrabold">${spkResult.pct}% ${spkResult.pct >= 80 ? '🎉' : spkResult.pct >= 50 ? '👍' : '🔁'}</div>
+        <div class="text-xs font-bold">ສຽງທີ່ໄດ້ຍິນ: "${escapeHtml(spkResult.transcript)}"</div>
+        <div class="text-xs">${spkResult.pct >= 80 ? 'ອອກສຽງຊັດເຈນດີຫຼາຍ! (+6 XP)' : 'ລອງຟັງຕົວຢ່າງອີກຄັ້ງແລ້ວອອກສຽງຊ້າໆ ເບິ່ງເດີ້'}</div>
+      </div>
+    `) : ""}
+
+    <div class="flex gap-2 justify-center pt-1">
+      <button type="button" id="spkPrevBtn" class="btn-tap px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">← ກ່ອນໜ້າ</button>
+      <button type="button" id="spkNextBtn" class="btn-tap px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">ຄຳຕໍ່ໄປ →</button>
+    </div>
+  </div>`;
+}
+
+function _bindSpeakEvents(root) {
+  const card = spkPool[spkIndex];
+  const mBtn = document.getElementById("spkModelBtn");
+  if (mBtn && card) mBtn.addEventListener("click", () => speak(card.en, 0.9));
+  const pBtn = document.getElementById("spkPrevBtn");
+  if (pBtn) pBtn.addEventListener("click", () => {
+    spkIndex = (spkIndex - 1 + spkPool.length) % spkPool.length; spkResult = null; renderPractice(root); if (window.lucide) lucide.createIcons();
+  });
+  const nBtn = document.getElementById("spkNextBtn");
+  if (nBtn) nBtn.addEventListener("click", () => {
+    spkIndex = (spkIndex + 1) % spkPool.length; spkResult = null; renderPractice(root); if (window.lucide) lucide.createIcons();
+  });
+  const mic = document.getElementById("spkMicBtn");
+  if (mic && card) mic.addEventListener("click", () => {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) { toast("Browser ນີ້ບໍ່ຮອງຮັບໄມຄ໌"); return; }
+    if (spkListening && spkRec) {
+      try { spkRec.stop(); } catch (e) {}
+      spkListening = false; renderPractice(root); if (window.lucide) lucide.createIcons(); return;
+    }
+    try {
+      const rec = new SpeechRec();
+      spkRec = rec;
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      spkListening = true;
+      spkResult = null;
+      renderPractice(root); if (window.lucide) lucide.createIcons();
+      rec.onresult = ev => {
+        const transcript = (ev.results && ev.results[0] && ev.results[0][0]) ? ev.results[0][0].transcript : "";
+        const target = card.en.split(/[\/,(→]/)[0].trim();
+        const pct = _wordSimilarity(transcript, target);
+        spkResult = { transcript, pct, ok: pct >= 80 };
+        spkListening = false;
+        if (pct >= 80) { addXp(6); playSfx("ok"); } else { playSfx("err"); }
+        renderPractice(root); if (window.lucide) lucide.createIcons();
+      };
+      rec.onerror = err => {
+        spkListening = false;
+        spkResult = { error: "ບໍ່ສາມາດຮັບສຽງໄດ້ (" + (err.error || "unknown") + ") — ກະລຸນາອະນຸຍາດການໃຊ້ໄມຄ໌" };
+        renderPractice(root); if (window.lucide) lucide.createIcons();
+      };
+      rec.onend = () => { if (spkListening) { spkListening = false; renderPractice(root); if (window.lucide) lucide.createIcons(); } };
+      rec.start();
+    } catch (e) {
+      spkListening = false;
+      spkResult = { error: "ເປີດໄມຄ໌ບໍ່ສຳເລັດ ກະລຸນາລອງໃໝ່" };
+      renderPractice(root); if (window.lucide) lucide.createIcons();
+    }
+  });
+}
+
+// --- Sub-tab 3: Sentence Scramble ---
+function _renderScrambleTab() {
+  _ensureScramblePool(false);
+  const item = scPool[scIndex];
+  if (!item) return `<div class="rounded-3xl bg-white border border-slate-200 p-8 text-center">ບໍ່ພົບປະໂຫຍກຕົວຢ່າງ</div>`;
+  const chosenWords = scChosen.map(idx => scTokens[idx]).join(" ");
+  return `
+  <div class="space-y-3">
+    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold">
+      <div class="flex items-center gap-3"><span class="text-emerald-700">✓ ${scOk}</span><span class="text-rose-600">✗ ${scErr}</span></div>
+      <div class="flex items-center gap-2">
+        <span class="text-slate-500">${scIndex + 1} / ${scPool.length}</span>
+        <button type="button" id="scShuffleBtn" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">ສະຫຼັບ</button>
+      </div>
+    </div>
+    <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-5">
+      <div class="text-center space-y-2">
+        <div class="text-xs font-bold text-indigo-600">ແຕະຄຳສັບເພື່ອລຽງເປັນປະໂຫຍກໃຫ້ຖືກຕ້ອງ</div>
+        <div class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(item.sentenceLo || item.loWord)}</div>
+        <button type="button" id="scListenBtn" class="btn-tap px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold inline-flex items-center gap-1">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>ຟັງໃບ້</span>
+        </button>
+      </div>
+
+      <div class="min-h-[60px] p-3 rounded-2xl border-2 border-dashed ${scAns ? (scAns.ok ? 'border-emerald-400 bg-emerald-50' : 'border-rose-400 bg-rose-50') : 'border-slate-300 bg-slate-50'} flex flex-wrap gap-2 items-center justify-center">
+        ${scChosen.length ? scChosen.map((ti, pos) => `<button type="button" data-pos="${pos}" ${scAns?'disabled':''} class="sc-picked-btn px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-sm font-bold shadow-sm">${escapeHtml(scTokens[ti])}</button>`).join("") : `<span class="text-xs text-slate-400">ແຕະຄຳສັບດ້ານລ່າງເພື່ອລຽງ...</span>`}
+      </div>
+
+      <div class="flex flex-wrap gap-2 justify-center">
+        ${scTokens.map((tok, i) => {
+          const used = scChosen.includes(i);
+          return `<button type="button" data-ti="${i}" ${used || scAns ? 'disabled' : ''} class="sc-tok-btn px-3 py-1.5 rounded-xl border text-sm font-bold transition ${used ? 'bg-slate-100 border-slate-200 text-slate-300' : 'bg-white border-slate-300 text-slate-800 hover:bg-indigo-50 hover:border-indigo-400'}">${escapeHtml(tok)}</button>`;
+        }).join("")}
+      </div>
+
+      ${scAns ? `
+        <div class="rounded-2xl p-4 space-y-1 ${scAns.ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+          <div class="font-extrabold text-sm">${scAns.ok ? '✓ ຖືກຕ້ອງ! (+8 XP)' : '✗ ລຳດັບຍັງບໍ່ຖືກ — ປະໂຫຍກທີ່ຖືກຄື:'}</div>
+          <div class="font-bold text-slate-900 text-sm">${escapeHtml(scAns.target)}</div>
+        </div>
+        <button type="button" id="scNextBtn" class="btn-tap w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm">ປະໂຫຍກຕໍ່ໄປ →</button>
+      ` : `
+        <div class="flex gap-2">
+          <button type="button" id="scClearBtn" class="btn-tap px-4 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-xs">ລ້າງ</button>
+          <button type="button" id="scCheckBtn" class="btn-tap flex-1 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm">ກວດຄຳຕອບ</button>
+          <button type="button" id="scSkipBtn" class="btn-tap px-4 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-xs">ຂ້າມ</button>
+        </div>
+      `}
+    </div>
+  </div>`;
+}
+
+function _bindScrambleEvents(root) {
+  const item = scPool[scIndex];
+  const lb = document.getElementById("scListenBtn");
+  if (lb && item) lb.addEventListener("click", () => speak(item.sentence, 0.9));
+  const sh = document.getElementById("scShuffleBtn");
+  if (sh) sh.addEventListener("click", () => { _ensureScramblePool(true); renderPractice(root); if (window.lucide) lucide.createIcons(); });
+  document.querySelectorAll(".sc-tok-btn").forEach(b => b.addEventListener("click", () => {
+    const ti = Number(b.dataset.ti);
+    if (!scChosen.includes(ti)) { scChosen.push(ti); renderPractice(root); if (window.lucide) lucide.createIcons(); }
+  }));
+  document.querySelectorAll(".sc-picked-btn").forEach(b => b.addEventListener("click", () => {
+    const pos = Number(b.dataset.pos);
+    scChosen.splice(pos, 1); renderPractice(root); if (window.lucide) lucide.createIcons();
+  }));
+  const clr = document.getElementById("scClearBtn");
+  if (clr) clr.addEventListener("click", () => { scChosen = []; renderPractice(root); if (window.lucide) lucide.createIcons(); });
+  const sk = document.getElementById("scSkipBtn");
+  if (sk) sk.addEventListener("click", () => { scIndex = (scIndex + 1) % scPool.length; scAns = null; _setupScrambleItem(); renderPractice(root); if (window.lucide) lucide.createIcons(); });
+  const chk = document.getElementById("scCheckBtn");
+  if (chk && item) chk.addEventListener("click", () => {
+    if (scChosen.length === 0) return;
+    const built = scChosen.map(i => scTokens[i]).join(" ").toLowerCase().trim();
+    const targetClean = item.sentence.replace(/[.!?]+$/, "").toLowerCase().trim();
+    const ok = built === targetClean;
+    scAns = { ok, target: item.sentence };
+    if (ok) { scOk++; addXp(8); playSfx("ok"); }
+    else { scErr++; playSfx("err"); recordMistake({ en: item.enWord, lo: item.loWord, rd: item.rd, lessonId: item.lessonId }, "scramble"); }
+    renderPractice(root); if (window.lucide) lucide.createIcons();
+  });
+  const nx = document.getElementById("scNextBtn");
+  if (nx) nx.addEventListener("click", () => { scIndex = (scIndex + 1) % scPool.length; scAns = null; _setupScrambleItem(); renderPractice(root); if (window.lucide) lucide.createIcons(); });
+}
+
+// --- Sub-tab 4: Fill-in-the-Blank ---
+function _renderBlankTab() {
+  _ensureBlankPool(false);
+  const it = blPool[blIndex];
+  if (!it) return `<div class="rounded-3xl bg-white border border-slate-200 p-8 text-center">ບໍ່ພົບປະໂຫຍກ</div>`;
+  return `
+  <div class="space-y-3">
+    <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold">
+      <div class="flex items-center gap-3"><span class="text-emerald-700">✓ ${blOk}</span><span class="text-rose-600">✗ ${blErr}</span></div>
+      <span class="text-slate-500">${blIndex + 1} / ${blPool.length}</span>
+    </div>
+    <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-5 text-center">
+      <div class="text-xs font-bold text-indigo-600">ເລືອກຄຳສັບຕື່ມໃສ່ຊ່ອງວ່າງໃຫ້ຖືກຕ້ອງ</div>
+      <div class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-relaxed">${escapeHtml(it.masked)}</div>
+      <div class="text-sm text-slate-600">${escapeHtml(it.sentenceLo || it.loWord)}</div>
+      <div class="grid grid-cols-2 gap-2.5">
+        ${blOpts.map(o => {
+          let cls = "bg-slate-50 border-slate-200 text-slate-800 hover:bg-indigo-50 hover:border-indigo-300";
+          if (blAns) {
+            const isTarget = o.toLowerCase() === it.targetWord.toLowerCase();
+            const isPicked = blAns.picked.toLowerCase() === o.toLowerCase();
+            if (isTarget) cls = "bg-emerald-50 border-emerald-500 text-emerald-900";
+            else if (isPicked) cls = "bg-rose-50 border-rose-500 text-rose-900";
+            else cls = "bg-slate-50 border-slate-200 text-slate-400";
+          }
+          return `<button type="button" data-bopt="${escapeHtml(o)}" ${blAns?'disabled':''} class="bl-opt-btn btn-tap py-3 px-3 rounded-2xl border font-extrabold text-sm transition ${cls}">${escapeHtml(o)}</button>`;
+        }).join("")}
+      </div>
+      ${blAns ? `
+        <div class="rounded-2xl p-4 space-y-1 ${blAns.ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'}">
+          <div class="font-extrabold text-sm">${blAns.ok ? '✓ ຖືກຕ້ອງ! (+6 XP)' : '✗ ຍັງບໍ່ຖືກ — ຄຳຕອບຄື: ' + escapeHtml(it.targetWord)}</div>
+          <div class="text-xs font-semibold text-slate-800">${escapeHtml(it.sentence)}</div>
+          <button type="button" id="blListenBtn" class="mt-1 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-indigo-600 text-[11px] font-bold">🔊 ຟັງປະໂຫຍກ</button>
+        </div>
+        <button type="button" id="blNextBtn" class="btn-tap w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm">ຂໍ້ຕໍ່ໄປ →</button>
+      ` : ""}
+    </div>
+  </div>`;
+}
+
+function _bindBlankEvents(root) {
+  const it = blPool[blIndex];
+  document.querySelectorAll(".bl-opt-btn").forEach(b => b.addEventListener("click", () => {
+    if (!it || blAns) return;
+    const picked = b.dataset.bopt;
+    const ok = picked.toLowerCase() === it.targetWord.toLowerCase();
+    blAns = { ok, picked };
+    if (ok) { blOk++; addXp(6); playSfx("ok"); }
+    else { blErr++; playSfx("err"); recordMistake({ en: it.enWord, lo: it.loWord, rd: it.rd, lessonId: it.lessonId }, "blank"); }
+    renderPractice(root); if (window.lucide) lucide.createIcons();
+  }));
+  const lb = document.getElementById("blListenBtn");
+  if (lb && it) lb.addEventListener("click", () => speak(it.sentence, 0.9));
+  const nx = document.getElementById("blNextBtn");
+  if (nx) nx.addEventListener("click", () => {
+    blIndex = (blIndex + 1) % blPool.length; blAns = null; _buildBlankOpts(); renderPractice(root); if (window.lucide) lucide.createIcons();
+  });
+}
+
+// --- Sub-tab 5: Unit Quiz ---
+function _renderUnitQuizTab() {
+  if (uqQuestions.length === 0) _startUnitQuiz(uqUnitId);
+  const unit = UNITS.find(u => u.id === uqUnitId) || UNITS[0];
+  const best = store.unitScores && store.unitScores[uqUnitId];
+
+  const pills = `<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+    ${UNITS.map(u => {
+      const b = store.unitScores && store.unitScores[u.id];
+      return `<button type="button" data-uq="${u.id}" class="uq-unit-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${uqUnitId===u.id?'bg-indigo-600 text-white border-indigo-600':'bg-white text-slate-600 border-slate-200'}">
+        Unit ${u.id}${b !== undefined ? ` (${b}/10)` : ''}
+      </button>`;
+    }).join("")}
+  </div>`;
+
+  if (uqDone) {
+    const pct = Math.round((uqScore / Math.max(1, uqQuestions.length)) * 100);
+    return `<div class="space-y-4">${pills}
+      <div class="rounded-3xl bg-white border border-slate-200 p-8 text-center space-y-3 shadow-sm">
+        <div class="text-4xl">${pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '💪'}</div>
+        <h2 class="text-xl font-extrabold text-slate-900">ຜົນສອບ Unit ${uqUnitId}: ${uqScore} / ${uqQuestions.length} (${pct}%)</h2>
+        <p class="text-xs text-slate-500">${pct >= 80 ? 'ຍອດຢ້ຽມ! ທ່ານຜ່ານຢູນິດນີ້ແລ້ວ (+20 XP)' : 'ທົບທວນຄຳທີ່ຜິດໄດ້ໃນແທັບ ຄວາມຄືບໜ້າ ຫຼື ລອງສອບໃໝ່'}</p>
+        <button type="button" id="uqRetryBtn" class="btn-tap px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm">ສອບໃໝ່</button>
+      </div>
+    </div>`;
+  }
+
+  const q = uqQuestions[uqIndex];
+  const pctBar = Math.round(((uqIndex) / Math.max(1, uqQuestions.length)) * 100);
+  return `<div class="space-y-4">${pills}
+    <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-sm space-y-5">
+      <div class="space-y-1.5">
+        <div class="flex justify-between text-xs font-bold text-slate-500">
+          <span>Unit ${unit.id}: ຂໍ້ ${uqIndex + 1} / ${uqQuestions.length}</span>
+          <span>ຄະແນນ: ${uqScore}${best !== undefined ? ' · ດີສຸດ: ' + best : ''}</span>
+        </div>
+        <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-indigo-600 transition-all" style="width:${pctBar}%"></div></div>
+      </div>
+
+      <div class="text-center space-y-1">
+        <div class="text-xs font-bold text-indigo-600">${q.dir === 'en2lo' ? 'ແປເປັນພາສາລາວ' : 'ແປເປັນພາສາອັງກິດ'}</div>
+        <div class="text-2xl font-extrabold text-slate-900">${escapeHtml(q.dir === 'en2lo' ? q.word.en : q.word.lo)}</div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-2.5">
+        ${q.opts.map(o => {
+          const isTarget = o.en.toLowerCase() === q.word.en.toLowerCase();
+          const isPicked = uqPicked && uqPicked.toLowerCase() === o.en.toLowerCase();
+          let cls = "bg-slate-50 border-slate-200 text-slate-800 hover:bg-indigo-50 hover:border-indigo-300";
+          if (uqPicked) {
+            if (isTarget) cls = "bg-emerald-50 border-emerald-500 text-emerald-900";
+            else if (isPicked) cls = "bg-rose-50 border-rose-500 text-rose-900";
+            else cls = "bg-slate-50 border-slate-200 text-slate-400";
+          }
+          return `<button type="button" data-uopt="${escapeHtml(o.en)}" ${uqPicked?'disabled':''} class="uq-opt-btn btn-tap p-3.5 rounded-2xl border font-bold text-sm text-left transition ${cls}">
+            ${escapeHtml(q.dir === 'en2lo' ? o.lo : o.en)}
+          </button>`;
+        }).join("")}
+      </div>
+
+      ${uqPicked ? `<button type="button" id="uqNextBtn" class="btn-tap w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm">${uqIndex + 1 >= uqQuestions.length ? 'ເບິ່ງຄະແນນລວມ' : 'ຂໍ້ຕໍ່ໄປ →'}</button>` : ""}
+    </div>
+  </div>`;
+}
+
+function _bindUnitQuizEvents(root) {
+  document.querySelectorAll(".uq-unit-btn").forEach(b => b.addEventListener("click", () => {
+    _startUnitQuiz(Number(b.dataset.uq)); renderPractice(root); if (window.lucide) lucide.createIcons();
+  }));
+  const q = uqQuestions[uqIndex];
+  document.querySelectorAll(".uq-opt-btn").forEach(b => b.addEventListener("click", () => {
+    if (!q || uqPicked) return;
+    uqPicked = b.dataset.uopt;
+    const ok = uqPicked.toLowerCase() === q.word.en.toLowerCase();
+    if (ok) { uqScore++; playSfx("ok"); }
+    else { playSfx("err"); recordMistake(q.word, "unitquiz"); }
+    renderPractice(root); if (window.lucide) lucide.createIcons();
+  }));
+  const nx = document.getElementById("uqNextBtn");
+  if (nx) nx.addEventListener("click", () => {
+    if (uqIndex + 1 >= uqQuestions.length) {
+      uqDone = true;
+      if (!store.unitScores) store.unitScores = {};
+      if ((store.unitScores[uqUnitId] || 0) < uqScore) store.unitScores[uqUnitId] = uqScore;
+      saveStore();
+      if (uqScore / Math.max(1, uqQuestions.length) >= 0.8) {
+        addXp(20);
+        if (window.confetti) confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+      }
+    } else {
+      uqIndex++; uqPicked = null;
+    }
+    renderPractice(root); if (window.lucide) lucide.createIcons();
+  });
+  const rt = document.getElementById("uqRetryBtn");
+  if (rt) rt.addEventListener("click", () => { _startUnitQuiz(uqUnitId); renderPractice(root); if (window.lucide) lucide.createIcons(); });
+}
+
+// ============================================================
+// PROGRESS DASHBOARD + MISTAKE BANK + BACKUP / SYNC
+// ============================================================
+function renderProgress(root) {
+  const doneCount = store.completed.length;
+  const totalLessons = LESSONS.length;
+  const pctAll = Math.round((doneCount / totalLessons) * 100);
+  const srsVals = Object.values(store.srs || {});
+  const masteredCount = srsVals.filter(s => (s && s.interval >= 6)).length;
+  const mistakes = getMistakeCards();
+
+  // Last 7 days XP log
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+    days.push({ label: d.slice(5), xp: (store.xpLog && store.xpLog[d]) || 0 });
+  }
+  const maxXp = Math.max(50, ...days.map(d => d.xp));
+
+  root.innerHTML = `
+  <div class="max-w-4xl mx-auto space-y-5 fade-in">
+    <div>
+      <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">ຄວາມຄືບໜ້າ & ຄັງຄຳທີ່ຜິດບ່ອຍ</h1>
+      <p class="text-xs sm:text-sm text-slate-500">ສະຖິຕິການຮຽນ, ທົບທວນຈຸດອ່ອນ ແລະ ສຳຮອງຂໍ້ມູນຂ້າມອຸປະກອນ</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="rounded-2xl bg-white border border-slate-200 p-4">
+        <div class="text-xs font-bold text-slate-500">ບົດຮຽນຈົບ</div>
+        <div class="text-2xl font-extrabold text-indigo-700 mt-1">${doneCount} / ${totalLessons}</div>
+        <div class="text-[11px] font-semibold text-slate-500">${pctAll}% ທັງໝົດ</div>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-4">
+        <div class="text-xs font-bold text-slate-500">ຄຳສັບຈື່ແມ່ນ (SRS)</div>
+        <div class="text-2xl font-extrabold text-emerald-700 mt-1">${masteredCount}</div>
+        <div class="text-[11px] font-semibold text-slate-500">ຈາກ ${getAllFlashcards().length} ຄຳ</div>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-4">
+        <div class="text-xs font-bold text-slate-500">ຄຳທີ່ຜິດບ່ອຍ</div>
+        <div class="text-2xl font-extrabold text-rose-600 mt-1">${mistakes.length}</div>
+        <div class="text-[11px] font-semibold text-slate-500">ລໍຖ້າທົບທວນ</div>
+      </div>
+      <div class="rounded-2xl bg-white border border-slate-200 p-4">
+        <div class="text-xs font-bold text-slate-500">XP / Streak</div>
+        <div class="text-2xl font-extrabold text-amber-600 mt-1">⚡ ${store.xp}</div>
+        <div class="text-[11px] font-semibold text-slate-500">🔥 ${store.streak} ມື້ຕິດຕໍ່ກັນ</div>
+      </div>
+    </div>
+
+    <!-- 7-day XP chart -->
+    <section class="rounded-3xl bg-white border border-slate-200 p-5 space-y-3">
+      <div class="font-extrabold text-slate-900 text-sm">ກິດຈະກຳ XP 7 ມື້ລ່າສຸດ</div>
+      <div class="flex items-end justify-between gap-2 h-32 pt-4">
+        ${days.map(d => {
+          const h = Math.max(4, Math.round((d.xp / maxXp) * 100));
+          return `<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+            <span class="text-[10px] font-bold text-indigo-600">${d.xp > 0 ? d.xp : ''}</span>
+            <div class="w-full max-w-[36px] rounded-t-lg bg-gradient-to-t from-indigo-600 to-violet-500 transition-all" style="height:${h}%"></div>
+            <span class="text-[10px] text-slate-500 font-semibold">${d.label}</span>
+          </div>`;
+        }).join("")}
+      </div>
+    </section>
+
+    <!-- Unit Progress -->
+    <section class="rounded-3xl bg-white border border-slate-200 p-5 space-y-3">
+      <div class="font-extrabold text-slate-900 text-sm">ຄວາມຄືບໜ້າແຍກຕາມ Unit</div>
+      <div class="space-y-3">
+        ${UNITS.map(u => {
+          const uLessons = LESSONS.filter(l => l.unit === u.id);
+          const uDone = uLessons.filter(l => store.completed.includes(l.id)).length;
+          const uPct = Math.round((uDone / Math.max(1, uLessons.length)) * 100);
+          const best = store.unitScores && store.unitScores[u.id];
+          return `<div class="space-y-1">
+            <div class="flex items-center justify-between text-xs gap-2">
+              <span class="font-bold text-slate-800 truncate">Unit ${u.id}: ${escapeHtml(u.title)}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-slate-500 font-semibold">${uDone}/${uLessons.length} (${uPct}%)</span>
+                <button type="button" data-go-uq="${u.id}" class="pg-uq-btn px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-[11px] hover:bg-indigo-100">${best !== undefined ? 'Quiz: ' + best + '/10' : 'ສອບ Unit'}</button>
+              </div>
+            </div>
+            <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-indigo-600 rounded-full" style="width:${uPct}%"></div></div>
+          </div>`;
+        }).join("")}
+      </div>
+    </section>
+
+    <!-- Mistake Bank -->
+    <section class="rounded-3xl bg-white border border-slate-200 p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="font-extrabold text-slate-900 text-sm">ຄັງຄຳທີ່ຜິດບ່ອຍ (Mistake Bank · ${mistakes.length})</div>
+          <div class="text-xs text-slate-500">ເກັບອັດຕະໂນມັດເມື່ອຕອບຜິດໃນແບບຝຶກຂຽນ, ຟັງ, ລຽງປະໂຫຍກ, ຕື່ມຄຳ ແລະ Unit Quiz</div>
+        </div>
+        ${mistakes.length ? `
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="pgPracticeWriteBtn" class="btn-tap px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">ຝຶກຂຽນຄຳເຫຼົ່ານີ້</button>
+            <button type="button" id="pgPracticeListenBtn" class="btn-tap px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">ຝຶກຟັງຄຳເຫຼົ່ານີ້</button>
+            <button type="button" id="pgClearMistakesBtn" class="btn-tap px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">ລ້າງທັງໝົດ</button>
+          </div>` : ""}
+      </div>
+      ${mistakes.length ? `
+        <div class="grid sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1">
+          ${mistakes.map(m => `
+            <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="min-w-0">
+                <div class="font-bold text-slate-900 text-sm truncate">${escapeHtml(m.en)} <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700">ຜິດ ${m.count}×</span></div>
+                <div class="text-xs text-slate-600 truncate">${escapeHtml(m.lo)}</div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-mspeak="${escapeHtml(m.en)}" class="ms-speak p-1.5 rounded-lg bg-white border border-slate-200 text-indigo-600"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+                <button type="button" data-mdel="${escapeHtml(m.en)}" class="ms-del p-1.5 rounded-lg bg-white border border-slate-200 text-emerald-600" title="ຈື່ໄດ້ແລ້ວ (ເອົາອອກ)"><i data-lucide="check" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>`).join("")}
+        </div>
+      ` : `<div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center text-emerald-800 text-xs font-bold">🎉 ຍັງບໍ່ມີຄຳທີ່ຕອບຜິດ — ເຮັດໄດ້ດີຫຼາຍ!</div>`}
+    </section>
+
+    <!-- Backup & Sync -->
+    <section class="rounded-3xl bg-white border border-slate-200 p-5 space-y-3">
+      <div>
+        <div class="font-extrabold text-slate-900 text-sm">ສຳຮອງ & ຍ້າຍຂໍ້ມູນຂ້າມອຸປະກອນ (Export / Import)</div>
+        <div class="text-xs text-slate-500">ບັນທຶກຄະແນນ XP, Streak, ບົດຮຽນທີ່ຈົບ, ແຟລຊກາດເອງ ແລະ ຄັງຄຳຜິດ ເປັນໄຟລ໌ .json ເພື່ອຍ້າຍໄປມືຖື / iPad / ຄອມພິວເຕີ</div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="pgExportBtn" class="btn-tap px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5">
+          <i data-lucide="download" class="w-4 h-4"></i><span>ດາວໂຫຼດສຳຮອງ (.json)</span>
+        </button>
+        <label class="btn-tap px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="upload" class="w-4 h-4"></i><span>ນຳເຂົ້າຂໍ້ມູນ (.json)</span>
+          <input id="pgImportInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <button type="button" id="pgResetAllBtn" class="btn-tap px-4 py-2.5 rounded-xl bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-bold inline-flex items-center gap-1.5">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i><span>ຣີເຊັດຄວາມຄືບໜ້າ</span>
+        </button>
+      </div>
+    </section>
+  </div>`;
+
+  document.querySelectorAll(".pg-uq-btn").forEach(b => b.addEventListener("click", () => {
+    _startUnitQuiz(Number(b.dataset.goUq)); prTab = "unitquiz"; view = "practice"; render(); window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+  const pw = document.getElementById("pgPracticeWriteBtn");
+  if (pw) pw.addEventListener("click", () => { wrCat = "mistakes"; _ensureWritePool(true); prTab = "write"; view = "practice"; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  const pl = document.getElementById("pgPracticeListenBtn");
+  if (pl) pl.addEventListener("click", () => { lsCat = "mistakes"; _ensureListenPool(true); prTab = "listen"; view = "practice"; render(); });
+  const cm = document.getElementById("pgClearMistakesBtn");
+  if (cm) cm.addEventListener("click", () => { store.mistakes = {}; saveStore(); toast("ລ້າງຄັງຄຳທີ່ຜິດບ່ອຍແລ້ວ"); renderProgress(root); if (window.lucide) lucide.createIcons(); });
+  document.querySelectorAll(".ms-speak").forEach(b => b.addEventListener("click", () => speak(b.dataset.mspeak, 0.9)));
+  document.querySelectorAll(".ms-del").forEach(b => b.addEventListener("click", () => {
+    clearMistake(b.dataset.mdel); toast("ເອົາອອກຈາກຄັງແລ້ວ ✓"); renderProgress(root); if (window.lucide) lucide.createIcons();
+  }));
+  const exBtn = document.getElementById("pgExportBtn");
+  if (exBtn) exBtn.addEventListener("click", () => {
+    try {
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "lao-english-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      toast("ດາວໂຫຼດໄຟລ໌ສຳຮອງແລ້ວ!");
+    } catch (e) { toast("ສົ່ງອອກບໍ່ສຳເລັດ"); }
+  });
+  const impInp = document.getElementById("pgImportInput");
+  if (impInp) impInp.addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result || "{}"));
+        if (typeof data !== "object" || data === null) throw new Error("invalid");
+        store = {
+          ...defaultState,
+          ...data,
+          completed: Array.isArray(data.completed) ? data.completed : [],
+          srs: data.srs || {},
+          customCards: Array.isArray(data.customCards) ? data.customCards : [],
+          mistakes: data.mistakes || {},
+          unitScores: data.unitScores || {},
+          xpLog: data.xpLog || {},
+          speechRate: [0.75, 1, 1.25].includes(Number(data.speechRate)) ? Number(data.speechRate) : 1,
+          darkMode: Boolean(data.darkMode),
+        };
+        saveStore();
+        toast("ນຳເຂົ້າຂໍ້ມູນສຳເລັດແລ້ວ!");
+        render();
+      } catch (err) {
+        toast("ໄຟລ໌ .json ບໍ່ຖືກຕ້ອງ");
+      }
+    };
+    reader.readAsText(file);
+  });
+  const rst = document.getElementById("pgResetAllBtn");
+  if (rst) rst.addEventListener("click", () => {
+    if (!confirm("ຕ້ອງການຣີເຊັດຄະແນນ, ບົດຮຽນທີ່ຈົບ ແລະ ຄັງຄຳທີ່ຜິດບ່ອຍທັງໝົດບໍ?")) return;
+    const keepLang = store.lang;
+    const keepDark = store.darkMode;
+    store = { ...defaultState, lang: keepLang, darkMode: keepDark, lastDay: new Date().toISOString().slice(0,10) };
+    saveStore();
+    toast("ຣີເຊັດຂໍ້ມູນແລ້ວ");
+    render();
+  });
+}
+
 // ============================================================
 // GLOBAL EVENT BINDINGS
 // ============================================================
@@ -7454,6 +9024,19 @@ document.getElementById("brandHomeBtn").addEventListener("click", () => { view =
 document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => {
   view = btn.dataset.nav; render(); window.scrollTo({ top: 0, behavior: "smooth" });
 }));
+document.getElementById("speedBtn").addEventListener("click", () => {
+  const order = [0.75, 1, 1.25];
+  const idx = order.indexOf(Number(store.speechRate) || 1);
+  store.speechRate = order[(idx + 1) % order.length];
+  saveStore();
+  updateHeader();
+  toast("ຄວາມໄວສຽງ: " + store.speechRate + "×");
+});
+document.getElementById("darkBtn").addEventListener("click", () => {
+  store.darkMode = !store.darkMode;
+  saveStore();
+  updateHeader();
+});
 document.getElementById("muteBtn").addEventListener("click", () => {
   store.muted = !store.muted; saveStore(); updateHeader();
 });
@@ -7461,7 +9044,15 @@ document.getElementById("langToggle").addEventListener("click", () => {
   store.lang = store.lang === "lo" ? "th" : "lo"; saveStore(); render();
 });
 
+// Register PWA Service Worker (safe on http/https only)
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
 // Boot
+applyDarkMode();
 render();
 </script>
 </body>

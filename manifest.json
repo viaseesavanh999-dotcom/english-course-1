@@ -1,0 +1,24 @@
+{
+  "name": "Lao-Fancy English Course 1",
+  "short_name": "Lao-Fancy EN",
+  "description": "ແອັບຮຽນພາສາອັງກິດສຳລັບຄົນລາວ 43 ບົດຮຽນ ຄົບທັງ ຟັງ ເວົ້າ ອ່ານ ຂຽນ ແລະ SRS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
