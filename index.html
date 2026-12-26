@@ -1727,6 +1727,7 @@ const defaultState = {
   lastDay: new Date().toISOString().slice(0,10),
   completed: [], // lesson ids
   srs: {},       // wordKey -> { interval, due, ease, reps }
+  customCards: [],
 };
 
 let store = loadStore();
@@ -1740,6 +1741,10 @@ let dictCat = "all";
 let fcFilter = "all";
 let fcIndex = 0;
 let fcFlipped = false;
+let fcShowAdd = false;
+let fcShowPick = false;
+let fcPickQuery = "";
+let fcPickCat = "all";
 let wbState = {}; // quizIndex -> chosen words array
 let numToolVal = 365;
 let timeH = 20, timeM = 15;
@@ -5848,15 +5853,36 @@ function bindQuizHandlers(l, root) {
 // ============================================================
 // VIEW 3: FLASHCARDS (SRS)
 // ============================================================
+function getCustomCards() {
+  const list = Array.isArray(store.customCards) ? store.customCards : [];
+  return list.map(c => ({
+    key: "custom_" + c.id,
+    id: c.id,
+    lessonId: 0,
+    unit: 0,
+    en: c.en || "",
+    rd: c.rd || "",
+    lo: c.lo || "",
+    ex: c.ex || "",
+    isCustom: true
+  }));
+}
+
+function getAllFlashcards() {
+  return ALL_VOCAB.concat(getCustomCards());
+}
+
 function getFilteredCards() {
   const now = Date.now();
-  if (fcFilter === "due") return ALL_VOCAB.filter(v => !store.srs[v.key] || store.srs[v.key].due <= now);
+  const combined = getAllFlashcards();
+  if (fcFilter === "custom") return getCustomCards();
+  if (fcFilter === "due") return combined.filter(v => !store.srs[v.key] || store.srs[v.key].due <= now);
   if (fcFilter === "verbs") return ALL_VOCAB.filter(v => v.tags && v.tags.includes("verbs50"));
   if (fcFilter.startsWith("u")) {
     const uid = Number(fcFilter.slice(1));
     return ALL_VOCAB.filter(v => v.unit === uid);
   }
-  return ALL_VOCAB;
+  return combined;
 }
 
 function renderFlashcards(root) {
@@ -5867,14 +5893,90 @@ function renderFlashcards(root) {
 
   root.innerHTML = `
   <div class="max-w-xl mx-auto space-y-5 fade-in">
-    <div class="text-center space-y-1">
+    <div class="text-center space-y-2">
       <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">${t("flashTitle")}</h1>
       <p class="text-xs sm:text-sm text-slate-500">${t("flashDesc")}</p>
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-0.5">
+        <button id="fcToggleAddBtn" type="button" class="btn-tap inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">
+          <i data-lucide="${fcShowAdd ? 'x' : 'plus'}" class="w-4 h-4"></i>
+          <span>${fcShowAdd ? 'ປິດຟອມ' : 'ເພີ່ມຄຳສັບເອງ'}</span>
+        </button>
+        <button id="fcTogglePickBtn" type="button" class="btn-tap inline-flex items-center gap-1.5 px-4 py-2 rounded-full ${fcShowPick ? 'bg-slate-800 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} text-xs font-bold shadow-sm">
+          <i data-lucide="${fcShowPick ? 'x' : 'list-plus'}" class="w-4 h-4"></i>
+          <span>${fcShowPick ? 'ປິດຄັງຄຳສັບ' : 'ເລືອກຈາກຄຳສັບ & ກິລິຍາ'}</span>
+        </button>
+      </div>
     </div>
 
+    ${fcShowAdd ? `
+    <form id="fcAddForm" class="rounded-2xl bg-white border border-indigo-200 p-4 shadow-sm space-y-3">
+      <div class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+        <i data-lucide="bookmark-plus" class="w-4 h-4 text-indigo-600"></i>
+        <span>ເພີ່ມກາດຄຳສັບສຳລັບທົບທວນເອງ</span>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-2.5">
+        <input id="fcNewEn" type="text" required placeholder="ຄຳສັບພາສາອັງກິດ * (ເຊັ່ນ: coffee)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+        <input id="fcNewRd" type="text" placeholder="ຄຳອ່ານ (ເຊັ່ນ: ຄອຟ ຟີ)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+      </div>
+      <input id="fcNewLo" type="text" required placeholder="ຄຳແປ * (ເຊັ່ນ: ກາເຟ)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+      <input id="fcNewEx" type="text" placeholder="ຕົວຢ່າງປະໂຫຍກ (ເຊັ່ນ: I drink coffee every morning.)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button id="fcCancelAddBtn" type="button" class="btn-tap px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200">ຍົກເລີກ</button>
+        <button type="submit" class="btn-tap px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">ບັນທຶກກາດ</button>
+      </div>
+    </form>` : ""}
+
+    ${fcShowPick ? (() => {
+      const pq = fcPickQuery.trim().toLowerCase();
+      const customEns = new Set((store.customCards || []).map(c => (c.en || "").toLowerCase()));
+      const pickItems = ALL_VOCAB.filter(v => {
+        if (fcPickCat !== "all" && getVocabCategory(v) !== fcPickCat) return false;
+        if (!pq) return true;
+        return v.en.toLowerCase().includes(pq) || (v.lo || "").toLowerCase().includes(pq) || (v.rd || "").toLowerCase().includes(pq);
+      });
+      return `
+      <div class="rounded-2xl bg-white border border-emerald-200 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="library" class="w-4 h-4 text-emerald-600"></i>
+            <span>ເລືອກຄຳສັບຈາກຄັງ (ຄຳສັບ & ກິລິຍາ)</span>
+          </div>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">ເລືອກແລ້ວ ${getCustomCards().length}</span>
+        </div>
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="fcPickSearch" type="text" value="${escapeHtml(fcPickQuery)}" placeholder="ຄົ້ນຫາຄຳສັບ..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-fpc="all" class="fpc-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border ${fcPickCat==='all'?'bg-slate-900 text-white border-slate-900':'bg-white text-slate-600 border-slate-200'}">ທັງໝົດ</button>
+          ${DICT_CATEGORIES.map(c => `<button type="button" data-fpc="${c.id}" class="fpc-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border ${fcPickCat===c.id? c.pill + ' text-white border-transparent':'bg-white text-slate-600 border-slate-200'}">${escapeHtml(c.label.split(' (')[0])}</button>`).join("")}
+        </div>
+        <div class="max-h-64 overflow-y-auto divide-y divide-slate-100 rounded-xl border border-slate-200">
+          ${pickItems.length ? pickItems.slice(0, 120).map(v => {
+            const added = customEns.has((v.en || "").toLowerCase());
+            return `
+              <button type="button" data-pick-key="${escapeHtml(v.key)}" class="fc-pick-item w-full px-3 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-50 transition ${added ? 'bg-emerald-50/70' : 'bg-white'}">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(v.en)}</span>
+                    <span class="text-[11px] text-indigo-600 font-semibold">(${escapeHtml(v.rd)})</span>
+                  </div>
+                  <div class="text-[11px] text-slate-600 truncate">${escapeHtml(v.lo)}</div>
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold ${added ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}">${added ? 'ເພີ່ມແລ້ວ ✓' : '+ ເພີ່ມ'}</span>
+              </button>`;
+          }).join("") : `<div class="p-4 text-center text-xs text-slate-500">ບໍ່ພົບຄຳສັບ</div>`}
+        </div>
+        <div class="flex justify-end">
+          <button type="button" id="fcPickDoneBtn" class="btn-tap px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">ເບິ່ງກາດທີ່ເລືອກ</button>
+        </div>
+      </div>`;
+    })() : ""}
+
     <div class="flex gap-1.5 overflow-x-auto no-scrollbar justify-start sm:justify-center pb-1">
-      <button data-fcf="all" class="fcf-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${fcFilter==='all'?'bg-slate-900 text-white border-slate-900':'bg-white text-slate-600 border-slate-200'}">ທັງໝົດ (${ALL_VOCAB.length})</button>
-      <button data-fcf="due" class="fcf-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${fcFilter==='due'?'bg-indigo-600 text-white border-indigo-600':'bg-white text-slate-600 border-slate-200'}">ລໍຖ້າທົບທວນ (${getDueCount()})</button>
+      <button data-fcf="all" class="fcf-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${fcFilter==='all'?'bg-slate-900 text-white border-slate-900':'bg-white text-slate-600 border-slate-200'}">ທັງໝົດ (${getAllFlashcards().length})</button>
+      <button data-fcf="custom" class="fcf-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${fcFilter==='custom'?'bg-emerald-600 text-white border-emerald-600':'bg-emerald-50 text-emerald-700 border-emerald-200'}">ຄຳສັບຂອງຂ້ອຍ (${getCustomCards().length})</button>
+      <button data-fcf="due" class="fcf-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${fcFilter==='due'?'bg-indigo-600 text-white border-indigo-600':'bg-white text-slate-600 border-slate-200'}">ລໍຖ້າທົບທວນ (${getAllFlashcards().filter(v => !store.srs[v.key] || store.srs[v.key].due <= Date.now()).length})</button>
       <button data-fcf="verbs" class="fcf-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${fcFilter==='verbs'?'bg-rose-600 text-white border-rose-600':'bg-white text-slate-600 border-slate-200'}">50 ຄຳກຳມະ</button>
       ${UNITS.map(u => `<button data-fcf="u${u.id}" class="fcf-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border ${fcFilter==='u'+u.id?'bg-indigo-600 text-white border-indigo-600':'bg-white text-slate-600 border-slate-200'}">Unit ${u.id}</button>`).join("")}
     </div>
@@ -5889,7 +5991,10 @@ function renderFlashcards(root) {
       <div class="flip-inner ${fcFlipped ? 'is-flipped' : ''}" id="flashcardInner">
         <!-- Front -->
         <div class="flip-face bg-white border border-slate-200 shadow-lg flex flex-col items-center justify-center p-6 text-center gap-3">
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Lesson ${String(card.lessonId).padStart(2,"0")}</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${card.isCustom ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-indigo-50 text-indigo-700'}">${card.isCustom ? 'ຄຳສັບເອງ' : 'Lesson ' + String(card.lessonId).padStart(2,"0")}</span>
+            ${card.isCustom ? `<button type="button" id="fcDelCustomBtn" class="btn-tap px-2 py-1 rounded-full bg-rose-50 text-rose-600 hover:bg-rose-100 text-[11px] font-bold inline-flex items-center gap-1" title="ລົບກາດ"><i data-lucide="trash-2" class="w-3 h-3"></i><span>ລົບ</span></button>` : ""}
+          </div>
           <div class="text-3xl sm:text-4xl font-extrabold text-slate-900">${escapeHtml(card.en)}</div>
           <button id="fcSpeakBtn" class="btn-tap px-4 py-2 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold inline-flex items-center gap-1.5">
             <i data-lucide="volume-2" class="w-4 h-4"></i><span>${t("listenNormal")}</span>
@@ -5904,8 +6009,11 @@ function renderFlashcards(root) {
             const uTxt = getVocabUsage(card.en, card.lessonId);
             const exTxt = card.ex ? card.ex : "";
             const showLine = exTxt || uTxt;
-            const exMatch = showLine.match(/Ex:\s*(.+)$/i);
-            const speakEx = exTxt ? exTxt : (exMatch ? exMatch[1] : card.en);
+            const exMatch = (exTxt || "").match(/Ex:\s*(.+)$/i) || (uTxt || "").match(/Ex:\s*(.+)$/i);
+            let speakEx = exMatch ? exMatch[1] : (exTxt || card.en);
+            // Strip any Lao/Thai characters & extra symbols so Flashcard audio reads ONLY English
+            speakEx = String(speakEx || "").replace(/[\u0E00-\u0EFF]+/g, " ").replace(/[()·|•]+/g, " ").replace(/\s+/g, " ").trim();
+            if (!speakEx || !/[A-Za-z]/.test(speakEx)) speakEx = card.en;
             return showLine ? `
               <div class="mt-2 w-full max-w-md bg-white/15 rounded-xl px-3.5 py-2.5 border border-white/20 text-left space-y-1">
                 ${uTxt ? `<div class="text-xs sm:text-sm leading-snug text-white">${escapeHtml(uTxt)}</div>` : ""}
@@ -5940,7 +6048,7 @@ function renderFlashcards(root) {
   const stage = document.getElementById("flashcardStage");
   if (stage) {
     stage.addEventListener("click", e => {
-      if (e.target.closest("#fcSpeakBtn") || e.target.closest("#fcExSpeakBtn")) return;
+      if (e.target.closest("#fcSpeakBtn") || e.target.closest("#fcExSpeakBtn") || e.target.closest("#fcDelCustomBtn")) return;
       fcFlipped = !fcFlipped;
       document.getElementById("flashcardInner").classList.toggle("is-flipped", fcFlipped);
     });
@@ -5952,6 +6060,89 @@ function renderFlashcards(root) {
 
   const allR = document.getElementById("fcAllReset");
   if (allR) allR.addEventListener("click", () => { fcFilter = "all"; fcIndex = 0; renderFlashcards(root); if (window.lucide) lucide.createIcons(); });
+
+  const toggleAdd = document.getElementById("fcToggleAddBtn");
+  if (toggleAdd) toggleAdd.addEventListener("click", () => {
+    fcShowAdd = !fcShowAdd; if (fcShowAdd) fcShowPick = false;
+    renderFlashcards(root); if (window.lucide) lucide.createIcons();
+    if (fcShowAdd) { const inp = document.getElementById("fcNewEn"); if (inp) inp.focus(); }
+  });
+  const togglePick = document.getElementById("fcTogglePickBtn");
+  if (togglePick) togglePick.addEventListener("click", () => {
+    fcShowPick = !fcShowPick; if (fcShowPick) fcShowAdd = false;
+    renderFlashcards(root); if (window.lucide) lucide.createIcons();
+  });
+  const pickSearch = document.getElementById("fcPickSearch");
+  if (pickSearch) pickSearch.addEventListener("input", e => {
+    fcPickQuery = e.target.value; renderFlashcards(root);
+    const inp = document.getElementById("fcPickSearch"); if (inp) { inp.focus(); inp.setSelectionRange(fcPickQuery.length, fcPickQuery.length); }
+    if (window.lucide) lucide.createIcons();
+  });
+  document.querySelectorAll(".fpc-btn").forEach(b => b.addEventListener("click", () => {
+    fcPickCat = b.dataset.fpc; renderFlashcards(root); if (window.lucide) lucide.createIcons();
+  }));
+  document.querySelectorAll(".fc-pick-item").forEach(b => b.addEventListener("click", () => {
+    const v = ALL_VOCAB.find(x => x.key === b.dataset.pickKey);
+    if (!v) return;
+    if (!Array.isArray(store.customCards)) store.customCards = [];
+    const idx = store.customCards.findIndex(c => (c.en || "").toLowerCase() === (v.en || "").toLowerCase());
+    if (idx >= 0) {
+      const removed = store.customCards.splice(idx, 1)[0];
+      if (store.srs && store.srs["custom_" + removed.id]) delete store.srs["custom_" + removed.id];
+      toast("ເອົາອອກແລ້ວ: " + v.en);
+    } else {
+      const uTxt = (typeof getVocabUsage === "function") ? getVocabUsage(v.en, v.lessonId) : "";
+      const _exM = uTxt.match(/Ex:\s*(.+)$/i);
+      const _cleanEx = v.ex || (_exM ? _exM[1].replace(/[\u0E00-\u0EFF]+/g, " ").replace(/\s+/g, " ").trim() : "");
+      store.customCards.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2,5), en: v.en, rd: v.rd || "", lo: v.lo || "", ex: _cleanEx });
+      playSfx("ok");
+      toast("ເພີ່ມແລ້ວ: " + v.en + " ✓");
+    }
+    saveStore();
+    renderFlashcards(root);
+    if (window.lucide) lucide.createIcons();
+  }));
+  const pickDone = document.getElementById("fcPickDoneBtn");
+  if (pickDone) pickDone.addEventListener("click", () => {
+    fcShowPick = false; fcFilter = "custom"; fcIndex = 0; fcFlipped = false;
+    renderFlashcards(root); if (window.lucide) lucide.createIcons();
+  });
+  const cancelAdd = document.getElementById("fcCancelAddBtn");
+  if (cancelAdd) cancelAdd.addEventListener("click", () => {
+    fcShowAdd = false; renderFlashcards(root); if (window.lucide) lucide.createIcons();
+  });
+  const addForm = document.getElementById("fcAddForm");
+  if (addForm) addForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const en = (document.getElementById("fcNewEn").value || "").trim();
+    const rd = (document.getElementById("fcNewRd").value || "").trim();
+    const lo = (document.getElementById("fcNewLo").value || "").trim();
+    const ex = (document.getElementById("fcNewEx").value || "").trim();
+    if (!en || !lo) { toast("ກະລຸນາໃສ່ຄຳສັບ ແລະ ຄຳແປ"); return; }
+    if (!Array.isArray(store.customCards)) store.customCards = [];
+    store.customCards.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2,5), en, rd, lo, ex });
+    saveStore();
+    fcShowAdd = false;
+    fcFilter = "custom";
+    fcIndex = 0;
+    fcFlipped = false;
+    toast("ເພີ່ມກາດຄຳສັບແລ້ວ ✓");
+    playSfx("ok");
+    renderFlashcards(root);
+    if (window.lucide) lucide.createIcons();
+  });
+  const delBtn = document.getElementById("fcDelCustomBtn");
+  if (delBtn && card && card.isCustom) delBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    store.customCards = (store.customCards || []).filter(c => c.id !== card.id);
+    if (store.srs && store.srs[card.key]) delete store.srs[card.key];
+    saveStore();
+    fcIndex = 0;
+    fcFlipped = false;
+    toast("ລົບກາດແລ້ວ");
+    renderFlashcards(root);
+    if (window.lucide) lucide.createIcons();
+  });
 
   document.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => {
     rateCard(card, b.dataset.rate, root);
